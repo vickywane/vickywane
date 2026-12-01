@@ -1,22 +1,12 @@
 "use client"
 import React from "react"
 import Layout from "@/styles/Layout"
-import PostHog from "posthog-js"
 import Project from "../projects/Project"
 import { Projects } from "@/data/schema"
 import { Typography } from "@/components/ui/Typography"
 
+// Shown behind the `home-engineering-projects` flag (see app/page.tsx).
 const ProjectSummary = ({ projects }: { projects: Projects[] }) => {
-  if (
-    PostHog.__loaded &&
-    !PostHog.isFeatureEnabled("home-engineering-projects", {
-      send_event: true,
-    }) &&
-    process.env.NODE_ENV === "production"
-  ) {
-    return null
-  }
-
   return (
     <Layout classNames="grid gap-8" bg={"#fff8f0"} id="projects">
       <div className="grid gap-2">

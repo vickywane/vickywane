@@ -13,6 +13,7 @@ import TechnicalArticleSummary from "@/components/Summaries/TechnicalArticleSumm
 import ProjectsSummary from "@/components/Summaries/ProjectsSummary"
 import TalkSummary from "@/components/Summaries/EngagementSummary"
 import Footer from "@/components/Footer"
+import FlaggedSection, { HOME_SECTION_FLAGS } from "@/components/FlaggedSection"
 import { SanityClient } from "@/utils/Sanity"
 import { HOME_QUERY, VACATION_PREVIEW_QUERY } from "@/data/gqols"
 import {
@@ -58,9 +59,13 @@ export default async function Page() {
         compactTop={notification !== null}
       />
 
-      <JobSummary
-        experiences={(pageData.experiences as unknown) as WorkExperience[]}
-      />
+      {/* Every section between the hero and the footer is behind a PostHog
+          flag; see HOME_SECTION_FLAGS. */}
+      <FlaggedSection flag={HOME_SECTION_FLAGS.experience}>
+        <JobSummary
+          experiences={(pageData.experiences as unknown) as WorkExperience[]}
+        />
+      </FlaggedSection>
 
       {/* <PersonalBio human_text={pageData.human_description} /> */}
 
@@ -70,17 +75,23 @@ export default async function Page() {
         experiences={(pageData.experiences as unknown) as WorkExperience[]}
       /> */}
 
-      <ProjectsSummary
-        projects={(pageData.projects as unknown) as Projects[]}
-      />
+      <FlaggedSection flag={HOME_SECTION_FLAGS.projects}>
+        <ProjectsSummary
+          projects={(pageData.projects as unknown) as Projects[]}
+        />
+      </FlaggedSection>
 
-      <TechnicalArticleSummary
-        articles={(pageData.articles as unknown) as Article[]}
-      />
+      <FlaggedSection flag={HOME_SECTION_FLAGS.writing}>
+        <TechnicalArticleSummary
+          articles={(pageData.articles as unknown) as Article[]}
+        />
+      </FlaggedSection>
 
-      <TalkSummary
-        engagements={(pageData.engagements as unknown) as Engagement[]}
-      />
+      <FlaggedSection flag={HOME_SECTION_FLAGS.talks}>
+        <TalkSummary
+          engagements={(pageData.engagements as unknown) as Engagement[]}
+        />
+      </FlaggedSection>
 
       <Footer />
     </div>
