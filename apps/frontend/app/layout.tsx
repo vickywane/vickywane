@@ -9,7 +9,7 @@ import * as Sentry from "@sentry/nextjs"
 
 const font = Space_Grotesk({
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
   style: ["normal"],
   variable: "--font-space-grotesk",
 })

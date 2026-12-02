@@ -1,66 +1,152 @@
-"use client";
+"use client"
 
-import { Flex, H2Heading, Text } from "@/styles";
-import styled from "styled-components";
-import React from "react";
-import Layout from "@/styles/Layout";
-import { navigation_links } from "@/data/static";
+import React, { useRef } from "react"
+import Link from "next/link"
+import cn from "classnames"
+import { social_links } from "@/data/static"
+import ArrowUpRightIcon from "@/assets/svg/icons/arrow-up-right-15.svg"
+/*
+  Footer · C "Big wordmark" (Figma "Portfolio" → Components & assets →
+  Footer · redesign explorations → C).
+  Ink block: sign-off line on the left ("6 years" is an underlined link to
+  /history), Pages and Socials link groups on the
+  right, the name set large and centred, then a © / Back to top bar at the
+  bottom. The wordmark is sized in container units so it scales with the
+  content width.
+*/
 
-const FooterLayout = styled.footer`
-  position: relative;
-  width: 100%;
+const focusRing =
+  "outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
 
-  .container {
-    position: absolute;
-    background: red;
-    width: inherit;
-    top: -50px;
+const linkClass = cn(
+  "inline-flex items-center gap-1.5 font-display text-[18px] font-medium underline-offset-4 hover:underline",
+  focusRing
+)
+
+type FooterLink = { label: string; href: string; external?: boolean }
+
+const groups: { title: string; links: FooterLink[] }[] = [
+  {
+    title: "Pages",
+    links: [
+      { label: "Writing", href: "/blog" },
+      { label: "Projects", href: "/#projects" },
+    ],
+  },
+  {
+    title: "Socials",
+    links: [
+      { label: "GitHub", href: social_links.github, external: true },
+      { label: "LinkedIn", href: social_links.linkedin, external: true },
+    ],
+  },
+]
+
+const FooterAnchor = ({ label, href, external }: FooterLink) =>
+  external ? (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={linkClass}
+    >
+      {label}
+      <ArrowUpRightIcon aria-hidden="true" />
+    </a>
+  ) : (
+    <Link href={href} className={linkClass}>
+      {label}
+    </Link>
+  )
+
+/** The page scrolls inside the root layout's wrapper, not the window. */
+const scrollToTop = (from: HTMLElement | null) => {
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+  const behavior: ScrollBehavior = reduce ? "auto" : "smooth"
+
+  let el = from?.parentElement ?? null
+  while (el) {
+    const { overflowY } = getComputedStyle(el)
+    if (
+      (overflowY === "auto" || overflowY === "scroll") &&
+      el.scrollHeight > el.clientHeight
+    ) {
+      el.scrollTo({ top: 0, behavior })
+      return
+    }
+    el = el.parentElement
   }
+  window.scrollTo({ top: 0, behavior })
+}
 
-  //.card {
-  //  height: 300px;
-  //  background: #fff;
-  //  border-radius: 30px;
-  //  position: absolute;
-  //  width: 100%;
-  //}
-`;
+const Footer = () => {
+  const ref = useRef<HTMLElement>(null)
 
-const ListContainer = styled.ul`
-  list-style: square;
-  display: flex;
-  justify-content: space-between;
-  color: #fff;
-  margin: 0 15px;
-`;
+  return (
+    <footer
+      ref={ref}
+      className="@container flex flex-col gap-14 overflow-hidden bg-ink px-6 pt-16 pb-10 text-white md:gap-24 md:px-20 md:pt-28 md:pb-16"
+    >
+      <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
+        <p className="max-w-[420px] font-display text-[22px] font-light leading-[1.25] md:text-[28px]">
+          Crafted with love and optimism for over{" "}
+          {/* Highlighted: links to the site's version history. */}
+          <Link
+            href="/history"
+            className={cn(
+              "whitespace-nowrap underline decoration-2 underline-offset-[6px] hover:decoration-white/60",
+              focusRing
+            )}
+          >
+            6 years
+          </Link>
+        </p>
 
-const Footer = () => (
-  <FooterLayout>
-    <Layout bg={"#115F66"}>
-      {/*<div className={"container"}>*/}
-      {/*  <Flex placeItems={"center"} justify={"center"}>*/}
-      {/*    <H2Heading> FOOTER COMPONENT HERE </H2Heading>*/}
-      {/*  </Flex>*/}
-      {/*</div>*/}
+        <nav aria-label="Footer" className="flex gap-16 md:gap-24">
+          {groups.map(({ title, links }) => (
+            <div key={title} className="flex flex-col gap-5">
+              <h2 className="font-code text-[12px] font-medium uppercase tracking-[0.08em] text-white/55">
+                {title}
+              </h2>
+              <ul className="flex flex-col gap-4">
+                {links.map((link) => (
+                  <li key={link.label}>
+                    <FooterAnchor {...link} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </div>
 
-      <Text align={"center"} color={"#fff"}> Crafted From Scratch With <b> Love And Optimism </b> By Victory Nwani
-      </Text>
-      <br />
-      <hr />
-      <br />
+      {/*
+        Sized as a share of the content width so it never overflows.
+        The letters sit 0.133em below the top of the line box and the "y"
+        tail hangs 0.047em below it; the margins cancel both so the visible
+        space above and below the name equals the footer's gap (56px, 96px
+        from md).
+      */}
+      <p
+        aria-hidden="true"
+        className="-mt-[0.133em] mb-[0.047em] whitespace-nowrap text-center font-display text-[13cqw] font-bold leading-none tracking-[-0.04em]"
+      >
+        Victory Nwani
+      </p>
 
-      <ListContainer>
-        {navigation_links.map(({ name, to }, idx) => (
-          <li key={idx}>
-            <a href={to}>
-              <Text align={"center"} color={"#fff"}> {name} </Text>
-            </a>
-          </li>
-        ))}
-      </ListContainer>
+      {/* Same space above (pt) and below (the footer's pb) the bar's text. */}
+      <div className="flex items-start justify-between border-t border-white/20 pt-10 font-code text-[13px] md:pt-16 text-white/60">
+        <p suppressHydrationWarning>© {new Date().getFullYear()}</p>
+        <button
+          type="button"
+          onClick={() => scrollToTop(ref.current)}
+          className={cn("cursor-pointer hover:text-white", focusRing)}
+        >
+          Back to top ↑
+        </button>
+      </div>
+    </footer>
+  )
+}
 
-    </Layout>
-  </FooterLayout>
-);
-
-export default Footer;
+export default Footer
