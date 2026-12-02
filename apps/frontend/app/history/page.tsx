@@ -4,6 +4,7 @@ import cn from "classnames"
 
 import Header from "@/components/headers"
 import Footer from "@/components/Footer"
+import { getFooterContent } from "@/data/siteSettings"
 
 /*
   /history: the site's version history. Not built yet, so for now the page
@@ -42,7 +43,9 @@ const TimelineEntry = () => (
   </li>
 )
 
-export default function HistoryPage() {
+export default async function HistoryPage() {
+  const footerContent = await getFooterContent()
+
   return (
     <div className="min-h-screen bg-cream">
       <Header />
@@ -70,7 +73,7 @@ export default function HistoryPage() {
         </ol>
       </main>
 
-      <Footer />
+      <Footer content={footerContent} />
     </div>
   )
 }

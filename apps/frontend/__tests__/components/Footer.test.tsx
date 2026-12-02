@@ -8,10 +8,31 @@ beforeEach(() => {
 })
 
 describe("Footer", () => {
-  it("links the years in the tagline to the history page", () => {
+  it("shows the Sanity sign-off and links the years to the history page", () => {
+    render(<Footer content={{ signOff: "Made with care for", years: 7 }} />)
+
+    expect(screen.getByRole("contentinfo")).toHaveTextContent(
+      "Made with care for 7 years"
+    )
+    expect(screen.getByRole("link", { name: "7 years" })).toHaveAttribute(
+      "href",
+      "/history"
+    )
+  })
+
+  it("says year, not years, for one", () => {
+    render(<Footer content={{ signOff: "Building for", years: 1 }} />)
+
+    expect(screen.getByRole("link", { name: "1 year" })).toBeInTheDocument()
+  })
+
+  it("falls back to the shipped sign-off without content", () => {
     render(<Footer />)
 
-    expect(screen.getByRole("link", { name: "6 years" })).toHaveAttribute(
+    expect(
+      screen.getByText(/crafted with love and optimism for over/i)
+    ).toBeInTheDocument()
+    expect(screen.getByRole("link", { name: /\d+ years?/ })).toHaveAttribute(
       "href",
       "/history"
     )

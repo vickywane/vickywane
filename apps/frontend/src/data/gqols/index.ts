@@ -213,3 +213,11 @@ export const GET_CATEGORY_QUERY = ({ slug }: QueryTypeProps) => {
   }
 `
 }
+
+// Site-wide copy (the footer sign-off). One document, id "siteSettings".
+export const SITE_SETTINGS_QUERY = `
+    *[_id == "siteSettings"][0]{
+      footer_sign_off,
+      career_start_date
+    }
+`

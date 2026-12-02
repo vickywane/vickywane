@@ -5,6 +5,7 @@ import Link from "next/link"
 import cn from "classnames"
 import { social_links } from "@/data/static"
 import ArrowUpRightIcon from "@/assets/svg/icons/arrow-up-right-15.svg"
+import { FOOTER_FALLBACK, FooterContent, fullYearsSince } from "@/data/footerContent"
 /*
   Footer · C "Big wordmark" (Figma "Portfolio" → Components & assets →
   Footer · redesign explorations → C).
@@ -13,6 +14,8 @@ import ArrowUpRightIcon from "@/assets/svg/icons/arrow-up-right-15.svg"
   right, the name set large and centred, then a © / Back to top bar at the
   bottom. The wordmark is sized in container units so it scales with the
   content width.
+  The sign-off and the years come from Sanity's "Site settings" document;
+  pages fetch them with getFooterContent() (src/data/siteSettings.ts).
 */
 
 const focusRing =
@@ -79,8 +82,14 @@ const scrollToTop = (from: HTMLElement | null) => {
   window.scrollTo({ top: 0, behavior })
 }
 
-const Footer = () => {
+const DEFAULT_CONTENT: FooterContent = {
+  signOff: FOOTER_FALLBACK.signOff,
+  years: fullYearsSince(FOOTER_FALLBACK.careerStartDate) ?? 0,
+}
+
+const Footer = ({ content = DEFAULT_CONTENT }: { content?: FooterContent }) => {
   const ref = useRef<HTMLElement>(null)
+  const { signOff, years } = content
 
   return (
     <footer
@@ -89,7 +98,7 @@ const Footer = () => {
     >
       <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
         <p className="max-w-[420px] font-display text-[22px] font-light leading-[1.25] md:text-[28px]">
-          Crafted with love and optimism for over{" "}
+          {signOff}{" "}
           {/* Highlighted: links to the site's version history. */}
           <Link
             href="/history"
@@ -98,7 +107,7 @@ const Footer = () => {
               focusRing
             )}
           >
-            6 years
+            {years} {years === 1 ? "year" : "years"}
           </Link>
         </p>
 

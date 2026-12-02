@@ -12,9 +12,11 @@ import BlogCategory from './blogCategory'
 import { Youtube } from './youtube/type'
 import VacationPreview from './vacationPreview'
 import Project from './projects'
+import SiteSettings from './siteSettings'
 
 export const schemaTypes = [
   HomePage,
+  SiteSettings,
   Article,
   BlogCategory,
   Notification,
