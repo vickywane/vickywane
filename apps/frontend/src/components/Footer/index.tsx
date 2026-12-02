@@ -33,7 +33,7 @@ const groups: { title: string; links: FooterLink[] }[] = [
     title: "Pages",
     links: [
       { label: "Writing", href: "/blog" },
-      { label: "Projects", href: "/#projects" },
+      { label: "Projects", href: "/projects" },
     ],
   },
   {

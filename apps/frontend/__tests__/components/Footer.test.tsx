@@ -64,7 +64,7 @@ describe("Footer", () => {
     )
     expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute(
       "href",
-      "/#projects"
+      "/projects"
     )
     expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute(
       "href",
