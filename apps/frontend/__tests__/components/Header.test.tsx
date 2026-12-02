@@ -4,13 +4,6 @@ import { social_links } from "@/data/static"
 import { mockMatchMedia } from "../../test-utils/browserMocks"
 import { MENU_TOGGLE_EVENT } from "@/components/headers/menuEvents"
 
-const addSection = (id: string) => {
-  const section = document.createElement("section")
-  section.id = id
-  document.body.appendChild(section)
-  return section
-}
-
 beforeEach(() => {
   mockMatchMedia([])
 })
@@ -90,38 +83,27 @@ describe("Header", () => {
     expect(menuButton()).toHaveAttribute("aria-expanded", "false")
   })
 
-  it("lists the home sections, without About, and links them back to Home", () => {
+  it("lists the section pages, without About", () => {
     render(<Header />)
     fireEvent.click(menuButton())
 
     const nav = screen.getByRole("navigation", { name: "Page sections" })
     const links = within(nav).getAllByRole("link")
 
-    expect(links.map(link => link.textContent)).toEqual([
-      "Experience",
-      "Projects",
-      "Writing",
-      "Talks"
+    expect(
+      links.map(link => [link.textContent, link.getAttribute("href")])
+    ).toEqual([
+      ["Projects", "/projects"],
+      ["Writing", "/blog"],
     ])
-    expect(links[0]).toHaveAttribute("href", "/#experience")
   })
 
   it("closes the menu when a section link is followed", () => {
-    addSection("about")
-    const experience = addSection("experience")
-    // The menu must already be collapsed when the scroll starts, or the
-    // section lands under the header by the menu's height.
-    let expandedWhenScrolled: string | null = null
-    experience.scrollIntoView = jest.fn(() => {
-      expandedWhenScrolled = menuButton().getAttribute("aria-expanded")
-    })
     render(<Header />)
 
     fireEvent.click(menuButton())
-    fireEvent.click(screen.getByRole("link", { name: "Experience" }))
+    fireEvent.click(screen.getByRole("link", { name: "Projects" }))
 
-    expect(experience.scrollIntoView).toHaveBeenCalled()
-    expect(expandedWhenScrolled).toBe("false")
     expect(menuButton()).toHaveAttribute("aria-expanded", "false")
   })
 
@@ -184,14 +166,13 @@ describe("Header", () => {
   })
 
   it("closes without the slide when a section link is followed", () => {
-    addSection("experience").scrollIntoView = jest.fn()
     render(<Header />)
     const menu = document.getElementById(
       menuButton().getAttribute("aria-controls")!
     )!
 
     fireEvent.click(menuButton())
-    fireEvent.click(screen.getByRole("link", { name: "Experience" }))
+    fireEvent.click(screen.getByRole("link", { name: "Projects" }))
     expect(menu).toHaveClass("transition-none")
 
     // Opening again slides as usual.
