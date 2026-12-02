@@ -173,7 +173,7 @@ const Header = () => {
           <div className="border-b border-ink px-6 pt-5 pb-7">
             <HeroSectionNav
               variant="menu"
-              exclude={["about"]}
+              exclude={["About"]}
               // Collapse the menu before the page scrolls, or the section
               // lands under the header by the menu's height.
               onNavigate={() =>

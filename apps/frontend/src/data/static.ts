@@ -28,11 +28,18 @@ export const social_links = {
   contact: "https://www.linkedin.com/in/victory-nwani",
 }
 
-// Home hero in-page navigation. `target` is the id of the section on the home page.
-export const hero_section_links = [
-  { label: "About", target: "about" },
-  { label: "Experience", target: "experience" },
-  { label: "Projects", target: "projects" },
-  { label: "Writing", target: "writing" },
-  { label: "Talks", target: "engagements" },
+// Home hero navigation. About is the hero itself (`target` is its id on the
+// home page); every other link opens its own page. Sections without a page
+// (Experience, Talks) stay out of the list until they have one.
+export const hero_section_links: HeroNavLink[] = [
+  { label: "About", target: "about", href: "/#about" },
+  { label: "Projects", href: "/projects" },
+  { label: "Writing", href: "/blog" },
 ]
+
+export interface HeroNavLink {
+  label: string
+  href: string
+  /** Set for an in-page link: the id of the element to scroll to on Home. */
+  target?: string
+}

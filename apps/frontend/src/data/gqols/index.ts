@@ -213,3 +213,20 @@ export const GET_CATEGORY_QUERY = ({ slug }: QueryTypeProps) => {
   }
 `
 }
+
+// The projects picked on the homepage document, for /projects.
+export const PROJECTS_QUERY = `
+    *[_type == 'homepage'][0]{
+      "projects": projects[] -> {
+        publish_date,
+        _id,
+        name,
+        description,
+        teaser,
+        github_url,
+        url,
+        project_tools,
+        cover
+      }
+    }
+`
