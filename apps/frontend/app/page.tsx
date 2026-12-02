@@ -15,6 +15,7 @@ import TalkSummary from "@/components/Summaries/EngagementSummary"
 import Footer from "@/components/Footer"
 import FlaggedSection, { HOME_SECTION_FLAGS } from "@/components/FlaggedSection"
 import { SanityClient } from "@/utils/Sanity"
+import { getFooterContent } from "@/data/siteSettings"
 import { HOME_QUERY, VACATION_PREVIEW_QUERY } from "@/data/gqols"
 import {
   Article,
@@ -25,18 +26,21 @@ import {
 import ChatBot from "@/components/ChatBot/"
 
 const getData = async () => {
-  const pageData = await SanityClient().fetch(HOME_QUERY)
-
-  const vacationPreviews = await SanityClient().fetch(VACATION_PREVIEW_QUERY)
+  const [pageData, vacationPreviews, footerContent] = await Promise.all([
+    SanityClient().fetch(HOME_QUERY),
+    SanityClient().fetch(VACATION_PREVIEW_QUERY),
+    getFooterContent(),
+  ])
 
   return {
     pageData,
     vacationPreviews,
+    footerContent,
   }
 }
 
 export default async function Page() {
-  const { pageData, vacationPreviews } = await getData()
+  const { pageData, vacationPreviews, footerContent } = await getData()
   // Same check the banner uses, so the hero only trims its padding when the
   // banner really renders.
   const notification = pickNotification(pageData.notifications)
@@ -93,7 +97,7 @@ export default async function Page() {
         />
       </FlaggedSection>
 
-      <Footer />
+      <Footer content={footerContent} />
     </div>
   )
 }

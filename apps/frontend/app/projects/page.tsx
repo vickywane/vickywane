@@ -5,6 +5,7 @@ import Header from "@/components/headers"
 import Footer from "@/components/Footer"
 import ProjectsSummary from "@/components/Summaries/ProjectsSummary"
 import { SanityClient } from "@/utils/Sanity"
+import { getFooterContent } from "@/data/siteSettings"
 import { PROJECTS_QUERY } from "@/data/gqols"
 import { Projects } from "@/data/schema"
 
@@ -26,7 +27,10 @@ const getProjects = async (): Promise<Projects[]> => {
 }
 
 export default async function ProjectsPage() {
-  const projects = await getProjects()
+  const [projects, footerContent] = await Promise.all([
+    getProjects(),
+    getFooterContent(),
+  ])
 
   return (
     <div>
@@ -34,7 +38,7 @@ export default async function ProjectsPage() {
       <main>
         <ProjectsSummary projects={projects} headingAs="h1" />
       </main>
-      <Footer />
+      <Footer content={footerContent} />
     </div>
   )
 }

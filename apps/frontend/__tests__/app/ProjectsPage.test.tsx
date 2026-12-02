@@ -3,6 +3,9 @@ import { mockMatchMedia } from "../../test-utils/browserMocks"
 
 const fetch = jest.fn()
 jest.mock("../../src/utils/Sanity", () => ({ SanityClient: () => ({ fetch }) }))
+jest.mock("../../src/data/siteSettings", () => ({
+  getFooterContent: async () => ({ signOff: "Built for", years: 3 }),
+}))
 jest.mock("../../src/components/projects/Project", () => ({
   __esModule: true,
   default: ({ name }: { name: string }) => <article>{name}</article>,
@@ -37,6 +40,14 @@ describe("Projects page", () => {
 
     expect(screen.queryAllByRole("article")).toHaveLength(0)
     expect(screen.getByRole("main")).toBeInTheDocument()
+  })
+
+  it("passes the Sanity footer copy to the footer", async () => {
+    fetch.mockResolvedValue({ projects: [] })
+
+    render(await ProjectsPage())
+
+    expect(screen.getByRole("contentinfo")).toHaveTextContent("Built for 3 years")
   })
 
   it("has a title", () => {
