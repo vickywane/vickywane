@@ -17,7 +17,11 @@ export default defineType({
       type: 'string',
       description:
         'Line at the top of the footer. The site adds "N years" after it, linked to /history, so end it where the years should follow, e.g. "Crafted with love and optimism for over".',
-      validation: Rule => Rule.required().max(80).warning('Keep the sign-off under 80 characters'),
+      // Separate rules: .warning() would otherwise downgrade required() too.
+      validation: Rule => [
+        Rule.required(),
+        Rule.max(80).warning('Keep the sign-off under 80 characters'),
+      ],
     }),
     defineField({
       name: 'career_start_date',

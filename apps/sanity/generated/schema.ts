@@ -709,6 +709,29 @@ export interface Projects extends SanityDocument {
   publish_date?: string;
 }
 
+/**
+ * Site settings
+ *
+ * One document (id "siteSettings") for copy shown on every page.
+ */
+export interface SiteSettings extends SanityDocument {
+  _type: "siteSettings";
+
+  /**
+   * Footer sign-off — `string`
+   *
+   * Line at the top of the footer. The site adds "N years" after it, linked to /history.
+   */
+  footer_sign_off?: string;
+
+  /**
+   * Career start date — `date`
+   *
+   * The footer counts the full years since this date.
+   */
+  career_start_date?: string;
+}
+
 export type Youtube = {
   _type: "youtube";
   /**
@@ -741,7 +764,8 @@ export type Documents =
   | Review
   | CompaniesList
   | VacationPreview
-  | Projects;
+  | Projects
+  | SiteSettings;
 
 /**
  * This interface is a stub. It was referenced in your sanity schema but
