@@ -1,14 +1,14 @@
 import { act, fireEvent, render, screen } from "@testing-library/react"
+import { usePathname } from "next/navigation"
 import HeroSectionNav from "@/components/heros/home/HeroSectionNav"
-import {
-  mockMatchMedia,
-  triggerIntersection,
-} from "../../test-utils/browserMocks"
+import { mockMatchMedia } from "../../test-utils/browserMocks"
+
+jest.mock("next/navigation", () => ({ usePathname: jest.fn(() => "/") }))
 
 /*
-  The nav reads the real page: which sections exist, where the hero (#about)
-  sits, and which section crosses the middle of the viewport. jsdom has no
-  layout, so each test places the hero by stubbing its bounding box.
+  About scrolls to the hero (#about) on Home; every other link opens its own
+  page. jsdom has no layout, so each test places the hero by stubbing its
+  bounding box.
 */
 
 const SCROLL_MARGIN = 90 // matches scroll-mt-[90px] on the hero
@@ -23,18 +23,12 @@ const addSection = (id: string) => {
   return section
 }
 
-const setup = ({ withProjects = false, initialTop = 145 } = {}) => {
-  const hero = addSection("about")
-  hero.style.scrollMarginTop = `${SCROLL_MARGIN}px`
-  heroTop = initialTop
-  hero.getBoundingClientRect = () => ({ top: heroTop }) as DOMRect
-
-  const sections = {
-    hero,
-    experience: addSection("experience"),
-    projects: withProjects ? addSection("projects") : null,
-    writing: addSection("writing"),
-    engagements: addSection("engagements"),
+const setup = ({ initialTop = 145, withHero = true } = {}) => {
+  const hero = withHero ? addSection("about") : null
+  if (hero) {
+    hero.style.scrollMarginTop = `${SCROLL_MARGIN}px`
+    heroTop = initialTop
+    hero.getBoundingClientRect = () => ({ top: heroTop }) as DOMRect
   }
 
   render(<HeroSectionNav />)
@@ -42,7 +36,7 @@ const setup = ({ withProjects = false, initialTop = 145 } = {}) => {
     jest.runOnlyPendingTimers() // flush the requestAnimationFrame measure
   })
 
-  return sections
+  return { hero }
 }
 
 /** Moves the hero and fires the scroll event the nav listens for. */
@@ -57,11 +51,12 @@ const scrollHeroTo = (top: number) => {
 const activeLink = () =>
   screen
     .queryAllByRole("link")
-    .find(link => link.getAttribute("aria-current") === "location")
-    ?.textContent ?? null
+    .find(link => link.hasAttribute("aria-current"))?.textContent ?? null
 
 beforeEach(() => {
   jest.useFakeTimers()
+  mockMatchMedia([])
+  jest.mocked(usePathname).mockReturnValue("/")
 })
 
 afterEach(() => {
@@ -70,47 +65,32 @@ afterEach(() => {
 })
 
 describe("HeroSectionNav", () => {
-  it("lists About first and drops links whose section isn't on the page", () => {
-    setup({ withProjects: false })
+  it("links About to the hero and the rest to their pages", () => {
+    setup()
 
-    expect(screen.getAllByRole("link").map(link => link.textContent)).toEqual([
-      "About",
-      "Experience",
-      "Writing",
-      "Talks",
+    expect(
+      screen
+        .getAllByRole("link")
+        .map(link => [link.textContent, link.getAttribute("href")])
+    ).toEqual([
+      ["About", "/#about"],
+      ["Projects", "/projects"],
+      ["Writing", "/blog"],
     ])
   })
 
-  it("shows Projects when that section is rendered", () => {
-    setup({ withProjects: true })
+  // Home sections are behind PostHog flags; the list must not depend on them.
+  it("shows every link even when no Home section is rendered", () => {
+    setup({ withHero: false })
 
-    expect(screen.getByRole("link", { name: "Projects" })).toBeInTheDocument()
+    expect(screen.getAllByRole("link")).toHaveLength(3)
   })
 
-  // ProjectsSummary hides itself on the client once the PostHog flag loads.
-  it("drops the Projects link when the section is removed after load", async () => {
-    const { projects } = setup({ withProjects: true })
+  it("leaves out sections without a page", () => {
+    setup()
 
-    await act(async () => {
-      projects?.remove()
-    })
-
-    expect(screen.queryByRole("link", { name: "Projects" })).toBeNull()
-  })
-
-  it("adds the Projects link and tracks the section when it appears later", async () => {
-    setup({ withProjects: false })
-
-    let projects: HTMLElement | null = null
-    await act(async () => {
-      projects = addSection("projects")
-    })
-    expect(screen.getByRole("link", { name: "Projects" })).toBeInTheDocument()
-
-    scrollHeroTo(-2000)
-    act(() => triggerIntersection(projects as unknown as Element, true))
-
-    expect(activeLink()).toBe("Projects")
+    expect(screen.queryByRole("link", { name: "Experience" })).toBeNull()
+    expect(screen.queryByRole("link", { name: "Talks" })).toBeNull()
   })
 
   describe("About state", () => {
@@ -148,62 +128,41 @@ describe("HeroSectionNav", () => {
       expect(activeLink()).toBe("About")
     })
 
-    it("outranks a section that is also in view while the hero is at the top", () => {
-      const { experience } = setup()
-      act(() => triggerIntersection(experience, true))
-
-      expect(activeLink()).toBe("About")
-    })
-  })
-
-  describe("section state", () => {
-    it("highlights the section crossing the middle of the viewport", () => {
-      const { writing } = setup()
-      scrollHeroTo(-2000)
-      act(() => triggerIntersection(writing, true))
-
-      expect(activeLink()).toBe("Writing")
-    })
-
-    it("hands over to the next section", () => {
-      const { experience, writing } = setup()
-      scrollHeroTo(-2000)
-      act(() => triggerIntersection(experience, true))
-      act(() => {
-        triggerIntersection(experience, false)
-        triggerIntersection(writing, true)
-      })
-
-      expect(activeLink()).toBe("Writing")
-    })
-
-    it("clears when the active section leaves and nothing replaces it", () => {
-      const { experience } = setup()
-      scrollHeroTo(-2000)
-      act(() => triggerIntersection(experience, true))
-      act(() => triggerIntersection(experience, false))
+    it("is off on pages without the hero", () => {
+      jest.mocked(usePathname).mockReturnValue("/history")
+      setup({ withHero: false })
 
       expect(activeLink()).toBeNull()
     })
+  })
 
-    it("ignores a different section leaving", () => {
-      const { experience, writing } = setup()
-      scrollHeroTo(-2000)
-      act(() => triggerIntersection(writing, true))
-      act(() => triggerIntersection(experience, false))
+  describe("page state", () => {
+    it("marks the link for the current page", () => {
+      jest.mocked(usePathname).mockReturnValue("/projects")
+      setup({ withHero: false })
+
+      expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute(
+        "aria-current",
+        "page"
+      )
+    })
+
+    it("keeps Writing marked on an article under /blog", () => {
+      jest.mocked(usePathname).mockReturnValue("/blog/some-article")
+      setup({ withHero: false })
 
       expect(activeLink()).toBe("Writing")
     })
   })
 
-  describe("clicking a link", () => {
-    it("smooth-scrolls to the section and updates the hash without a jump", () => {
-      const { experience } = setup()
-      const scrollIntoView = jest.spyOn(experience, "scrollIntoView")
+  describe("clicking About", () => {
+    it("smooth-scrolls to the hero and updates the hash without a jump", () => {
+      const { hero } = setup()
+      const scrollIntoView = jest.spyOn(hero!, "scrollIntoView")
       const replaceState = jest.spyOn(window.history, "replaceState")
 
       const notPrevented = fireEvent.click(
-        screen.getByRole("link", { name: "Experience" })
+        screen.getByRole("link", { name: "About" })
       )
 
       expect(notPrevented).toBe(false) // the browser's own jump is cancelled
@@ -211,13 +170,13 @@ describe("HeroSectionNav", () => {
         behavior: "smooth",
         block: "start",
       })
-      expect(replaceState).toHaveBeenCalledWith(null, "", "#experience")
+      expect(replaceState).toHaveBeenCalledWith(null, "", "#about")
     })
 
     it("jumps instantly for users who prefer reduced motion", () => {
       mockMatchMedia(["(prefers-reduced-motion: reduce)"])
       const { hero } = setup()
-      const scrollIntoView = jest.spyOn(hero, "scrollIntoView")
+      const scrollIntoView = jest.spyOn(hero!, "scrollIntoView")
 
       fireEvent.click(screen.getByRole("link", { name: "About" }))
 
@@ -227,12 +186,11 @@ describe("HeroSectionNav", () => {
       })
     })
 
-    it("falls back to normal navigation if the section has gone", () => {
-      const { writing } = setup()
-      writing.remove()
+    it("navigates to /#about from pages without the hero", () => {
+      setup({ withHero: false })
 
       const notPrevented = fireEvent.click(
-        screen.getByRole("link", { name: "Writing" })
+        screen.getByRole("link", { name: "About" })
       )
 
       expect(notPrevented).toBe(true)
