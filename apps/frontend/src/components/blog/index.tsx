@@ -1,6 +1,15 @@
 "use client"
 
-import React, { useCallback, useMemo, useRef, useState } from "react"
+import React, {
+  Suspense,
+  useCallback,
+  useEffectEvent,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
+import { useSearchParams } from "next/navigation"
 import cn from "classnames"
 import ArchiveList from "./ArchiveList"
 import CompaniesTicker from "./CompaniesTicker"
@@ -8,6 +17,7 @@ import DesktopSearch from "./DesktopSearch"
 import FeaturedArticle from "./FeaturedArticle"
 import { Filters, FiltersDialog } from "./Filters"
 import MobileSearch from "./MobileSearch"
+import { CompanyLinks } from "./publishers"
 import {
   BlogFilters,
   BlogIndexData,
@@ -19,12 +29,31 @@ import {
   searchArticles,
 } from "./articles"
 import { container } from "./shared"
+import { FilterClick, trackFilter } from "./tracking"
+import { readFilters, writeFilters } from "./urlFilters"
+
+/**
+ * Reports the address when the page opens and whenever it changes. A component
+ * of its own because useSearchParams leaves everything up to the nearest
+ * Suspense out of the prerendered page.
+ */
+const AddressListener = ({ onChange }: { onChange: () => void }) => {
+  const params = useSearchParams()
+  const report = useEffectEvent(onChange)
+  useLayoutEffect(() => report(), [params])
+
+  return null
+}
 
 /*
   /blog (Figma → Live Site (Blog)). Search and filters run in the browser on
-  the articles the page was rendered with.
+  the articles the page was rendered with, and are kept in the address.
 */
-const BlogIndex = (data: BlogIndexData) => {
+interface BlogIndexProps extends BlogIndexData {
+  companyLinks: CompanyLinks
+}
+
+const BlogIndex = ({ companyLinks, ...data }: BlogIndexProps) => {
   const { articles, categories, featured } = data
   const [filters, setFilters] = useState(NO_FILTERS)
   // What is typed in the search. The list only follows it once the reader
@@ -33,7 +62,11 @@ const BlogIndex = (data: BlogIndexData) => {
   const [openDialog, setOpenDialog] = useState<"search" | "filters" | null>(
     null,
   )
+  const [openAt, setOpenAt] = useState<{ year: number } | null>(null)
+  /** The part of the address the page already shows. */
+  const shownSearch = useRef("")
   const bodyRef = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
 
   const publishers = useMemo(() => getPublisherOptions(articles), [articles])
   const topics = useMemo(() => getTopicOptions(articles), [articles])
@@ -43,6 +76,35 @@ const BlogIndex = (data: BlogIndexData) => {
     [articles, filters, categories],
   )
 
+  /** Shows the filters in an address that was opened, such as a shared link. */
+  const applyAddress = () => {
+    const { search } = window.location
+    if (search === shownSearch.current) return
+    shownSearch.current = search
+
+    const { filters, year } = readFilters(search, {
+      categories,
+      publishers,
+      topics,
+    })
+    setFilters(filters)
+    setQuery(filters.query)
+    setOpenAt(year ? { year } : null)
+    if (!year && hasFilters(filters)) scrollToBody()
+  }
+
+  /** Replaces the address, so Back still leaves the page in one step. */
+  const updateAddress = (filters: BlogFilters, year: number | null = null) => {
+    const { pathname, search, hash } = window.location
+    const next = writeFilters(search, { filters, year })
+    window.history.replaceState(null, "", `${pathname}${next}${hash}`)
+    shownSearch.current = window.location.search
+  }
+
+  // After the dialog closes and the hero has shrunk back.
+  const scrollToBody = () =>
+    requestAnimationFrame(() => bodyRef.current?.scrollIntoView())
+
   const closeFilters = useCallback(() => setOpenDialog(null), [])
 
   const cancelSearch = useCallback(() => {
@@ -50,28 +112,43 @@ const BlogIndex = (data: BlogIndexData) => {
     setQuery(filters.query)
   }, [filters.query])
 
-  const changeQuery = (value: string) => {
-    setQuery(value)
-    // Emptying the field drops the search from the list too.
-    if (!value) setFilters(current => ({ ...current, query: "" }))
-  }
-
-  // The sidebar's "All articles" resets the search with everything else.
-  const changeFilters = (next: BlogFilters) => {
+  const changeFilters = (next: BlogFilters, click?: FilterClick) => {
     setFilters(next)
+    updateAddress(next)
+    if (click) trackFilter(click)
+    // The sidebar's "All articles" resets the search with everything else.
     if (!next.query) setQuery("")
   }
 
+  const changeQuery = (value: string) => {
+    setQuery(value)
+    // Emptying the field drops the search from the list too.
+    if (!value && filters.query) changeFilters({ ...filters, query: "" })
+  }
+
+  /**
+   * The sidebar follows the reader down the list, so a filter picked there
+   * goes back to the first result. The sidebar itself doesn't move.
+   */
+  const changeSidebarFilters = (next: BlogFilters, click: FilterClick) => {
+    changeFilters(next, click)
+    requestAnimationFrame(() => {
+      const list = listRef.current
+      if (!list) return
+      const headerHeight = parseFloat(getComputedStyle(list).scrollMarginTop)
+      if (list.getBoundingClientRect().top < headerHeight) list.scrollIntoView()
+    })
+  }
+
   /** Swaps the list for a search result and brings it into view. */
-  const showInList = (next: Partial<BlogFilters>) => {
-    changeFilters({ ...NO_FILTERS, ...next })
+  const showInList = (next: Partial<BlogFilters>, click: FilterClick) => {
+    changeFilters({ ...NO_FILTERS, ...next }, click)
     setOpenDialog(null)
-    // After the dialog closes and the hero has shrunk back.
-    requestAnimationFrame(() => bodyRef.current?.scrollIntoView())
+    scrollToBody()
   }
 
   const names = [
-    ...categories.filter(({ id }) => id === filters.category),
+    ...categories.filter(({ id }) => filters.categories.includes(id)),
     ...publishers.filter(({ id }) => filters.publishers.includes(id)),
     ...topics.filter(({ id }) => filters.topics.includes(id)),
   ].map(({ name }) => name)
@@ -88,9 +165,9 @@ const BlogIndex = (data: BlogIndexData) => {
   const search = {
     query,
     onQueryChange: changeQuery,
-    total: articles.length,
     results,
-    onTopic: (id: string) => showInList({ topics: [id] }),
+    onTopic: (id: string) =>
+      showInList({ topics: [id] }, { type: "topic", value: id }),
   }
   const filterProps = {
     total: articles.length,
@@ -103,37 +180,45 @@ const BlogIndex = (data: BlogIndexData) => {
 
   return (
     <main className="bg-white">
+      <Suspense fallback={null}>
+        <AddressListener onChange={applyAddress} />
+      </Suspense>
+
       <div className="bg-cream">
+        {/* The page starts at the search; the heading is for screen readers. */}
+        <h1 className="sr-only">Blog</h1>
+
+        <DesktopSearch
+          {...search}
+          onPublisher={id =>
+            showInList(
+              { query: query.trim(), publishers: [id] },
+              { type: "company", value: id },
+            )
+          }
+        />
         <div
           className={cn(
             container,
-            "flex flex-col gap-7 pt-8 pb-10 lg:gap-12",
-            isTyping ? "lg:pt-14 lg:pb-[72px]" : "lg:pt-[72px] lg:pb-24",
+            "flex flex-col gap-7 pt-8 pb-10 lg:gap-12 lg:pt-12",
+            isTyping ? "lg:pb-[72px]" : "lg:pb-24",
           )}
         >
-          <h1 className="flex flex-wrap items-start gap-[7px] font-display text-[24px] leading-[1.1] text-dark-teal lg:gap-[9px] lg:text-[28px]">
-            Outputs of a{" "}
-            <span className="border-b-[5px] border-soft-yellow-green font-bold tracking-[-0.56px]">
-              Technical Writer
-            </span>
-          </h1>
-
-          <DesktopSearch
-            {...search}
-            onPublisher={id =>
-              showInList({ query: query.trim(), publishers: [id] })
-            }
-          />
           <MobileSearch
             {...search}
             isOpen={openDialog === "search"}
             onOpen={() => setOpenDialog("search")}
             onCancel={cancelSearch}
-            onSeeAll={() => showInList({ query: query.trim() })}
+            onSeeAll={() =>
+              showInList(
+                { query: query.trim() },
+                { type: "search", value: query.trim() },
+              )
+            }
           />
 
           {featured && <FeaturedArticle article={featured} />}
-          {!isTyping && <CompaniesTicker />}
+          {!isTyping && <CompaniesTicker links={companyLinks} />}
         </div>
       </div>
 
@@ -144,20 +229,36 @@ const BlogIndex = (data: BlogIndexData) => {
           "flex scroll-mt-[69px] gap-16 pt-8 pb-16 md:scroll-mt-24 lg:pt-14 lg:pb-28",
         )}
       >
+        {/*
+          Stays below the site header, and scrolls by itself once expanded
+          filters are taller than the screen. It reaches past the filters on
+          both sides, for their focus rings and for the scrollbar.
+        */}
         <aside
           aria-label="Filter articles"
-          className="hidden w-64 shrink-0 lg:block"
+          className="sticky top-24 -mr-6 -ml-1.5 hidden max-h-[calc(100vh-96px)] w-[286px] shrink-0 self-start overflow-y-auto pt-[11px] pb-3 pl-1.5 [scrollbar-color:var(--color-hairline)_transparent] [scrollbar-width:thin] lg:block"
         >
-          <Filters {...filterProps} />
+          <div className="w-64">
+            <Filters {...filterProps} onChange={changeSidebarFilters} />
+          </div>
         </aside>
 
-        <ArchiveList
-          title={title}
-          articles={filtered}
-          isFiltered={hasFilters(filters)}
-          onOpenFilters={() => setOpenDialog("filters")}
-          onClearFilters={() => changeFilters(NO_FILTERS)}
-        />
+        <div ref={listRef} className="min-w-0 flex-1 scroll-mt-24">
+          <ArchiveList
+            title={title}
+            articles={filtered}
+            isFiltered={hasFilters(filters)}
+            onOpenFilters={() => setOpenDialog("filters")}
+            openAt={openAt}
+            onYear={year => {
+              updateAddress(filters, year)
+              trackFilter({ type: "year", value: String(year) })
+            }}
+            onClearFilters={() =>
+              changeFilters(NO_FILTERS, { type: "category", value: "all" })
+            }
+          />
+        </div>
       </div>
 
       <FiltersDialog

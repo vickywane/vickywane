@@ -14,9 +14,9 @@ const FeaturedArticle = ({ article }: { article: BlogArticle }) => {
   const Arrow = isExternal ? FiArrowUpRight : FiArrowRight
 
   return (
-    <article className="group relative flex flex-col border border-ink bg-white lg:min-h-[300px] lg:flex-row">
+    <article className="group relative flex flex-col border-[0.5px] border-ink bg-white lg:border lg:min-h-[300px] lg:flex-row">
       {cover && (
-        <div className="relative aspect-[2/1] border-b border-ink lg:aspect-auto lg:w-1/2 lg:border-r lg:border-b-0">
+        <div className="relative aspect-[2/1] border-b-[0.5px] border-ink lg:aspect-auto lg:w-1/2 lg:border-r lg:border-b-0">
           <Image
             loader={ImageLoader}
             fill
@@ -31,27 +31,28 @@ const FeaturedArticle = ({ article }: { article: BlogArticle }) => {
 
       <div className="flex flex-1 flex-col justify-between gap-5 p-[19px] lg:px-8 lg:py-[27px]">
         <div className="flex flex-col gap-3">
-          <p className="font-code text-[13px] leading-[18px] text-body">
-            {fullDate}
-          </p>
-          <h2 className="font-display text-[22px] leading-[1.28] font-medium text-ink transition-colors group-hover:text-dark-teal lg:text-[26px]">
+          <h2 className="font-display text-[18px] leading-[1.28] font-medium text-ink transition-colors group-hover:text-dark-teal lg:text-[22px]">
             <ArticleLink
               article={article}
+              source="featured"
               className="outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-dark-teal"
             >
               {title}
             </ArticleLink>
           </h2>
+          <p className="font-code text-[12px] leading-[18px] text-body">
+            {fullDate}
+          </p>
           <TagList tags={tags} />
-          <p className="font-body text-[15px] leading-[1.55] text-body line-clamp-3 lg:line-clamp-2">
+          <p className="font-body text-[14px] leading-[1.55] text-body line-clamp-3 lg:line-clamp-2">
             {firstSentence(excerpt)}
           </p>
         </div>
 
-        <p className="flex items-center gap-2.5 font-display text-[16px] leading-[22px] font-medium text-dark-teal">
-          <PublisherIcon id={publisher?.id} size={20} />
+        <p className="flex items-center gap-2.5 font-display text-[14px] leading-5 font-medium text-dark-teal">
+          <PublisherIcon id={publisher?.id} size={18} />
           {publisher ? `Read on ${publisher.name}` : "Read article"}
-          <Arrow size={20} aria-hidden="true" />
+          <Arrow size={18} aria-hidden="true" />
         </p>
       </div>
     </article>

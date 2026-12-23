@@ -3,10 +3,10 @@
 import React, { useRef } from "react"
 import cn from "classnames"
 import { FiArrowRight, FiX } from "react-icons/fi"
+import ArticleRow from "./ArticleRow"
 import FullScreenDialog from "./FullScreenDialog"
 import { countLabel } from "./articles"
-import { getPublisher } from "./publishers"
-import { ArticleLink, focusRing, Highlight, PublisherIcon } from "./shared"
+import { focusRing, searchPlaceholder } from "./shared"
 import type { SearchProps } from "./DesktopSearch"
 
 const RESULTS_SHOWN = 4
@@ -27,7 +27,6 @@ interface MobileSearchProps extends SearchProps {
 const MobileSearch = ({
   query,
   onQueryChange,
-  total,
   results,
   onTopic,
   isOpen,
@@ -46,27 +45,27 @@ const MobileSearch = ({
         aria-haspopup="dialog"
         onClick={onOpen}
         className={cn(
-          "flex h-16 w-full cursor-pointer items-center gap-3 border-b-2 border-ink pb-1.5 text-left",
+          "flex h-14 w-full cursor-pointer items-center gap-3 border-b border-ink pb-1.5 text-left",
           focusRing,
         )}
       >
         <span
           aria-hidden="true"
-          className="h-7 w-0.5 shrink-0 animate-caret bg-dark-teal motion-reduce:animate-none"
+          className="-mr-2.5 h-6 w-0.5 shrink-0 animate-caret bg-dark-teal motion-reduce:animate-none"
         />
         <span
           className={cn(
-            "min-w-0 flex-1 truncate font-display text-[22px] leading-[1.2] font-medium tracking-[-0.02em]",
+            "min-w-0 flex-1 truncate font-display text-[18px] leading-[1.2] font-medium tracking-[-0.02em]",
             term ? "text-ink" : "text-placeholder",
           )}
         >
-          {term || `Search ${countLabel(total)}`}
+          {term || searchPlaceholder}
         </span>
         <span
           aria-hidden="true"
-          className="flex size-12 shrink-0 items-center justify-center bg-ink text-white"
+          className="flex size-10 shrink-0 items-center justify-center bg-ink text-white"
         >
-          <FiArrowRight size={22} />
+          <FiArrowRight size={18} />
         </span>
       </button>
 
@@ -83,7 +82,7 @@ const MobileSearch = ({
           }}
           className="flex h-[76px] shrink-0 items-center gap-4 bg-cream px-4 md:px-12"
         >
-          <div className="flex h-14 min-w-0 flex-1 items-center border-b-2 border-dark-teal">
+          <div className="flex h-14 min-w-0 flex-1 items-center border-b border-dark-teal">
             <input
               ref={inputRef}
               data-autofocus
@@ -94,9 +93,9 @@ const MobileSearch = ({
               autoCapitalize="none"
               spellCheck={false}
               value={query}
-              placeholder={`Search ${countLabel(total)}`}
+              placeholder={searchPlaceholder}
               onChange={event => onQueryChange(event.target.value)}
-              className="h-full min-w-0 flex-1 bg-transparent font-display text-[22px] leading-[1.35] font-medium tracking-[-0.02em] text-ink caret-dark-teal outline-none placeholder:text-placeholder placeholder:opacity-100"
+              className="h-full min-w-0 flex-1 bg-transparent font-display text-[18px] leading-[1.35] font-medium tracking-[-0.02em] text-ink caret-dark-teal outline-none placeholder:text-placeholder placeholder:opacity-100"
             />
             {query && (
               <button
@@ -119,7 +118,7 @@ const MobileSearch = ({
             type="button"
             onClick={onCancel}
             className={cn(
-              "h-11 shrink-0 cursor-pointer font-display text-[16px] font-medium text-dark-teal",
+              "h-11 shrink-0 cursor-pointer font-display text-[14px] font-medium text-dark-teal",
               focusRing,
             )}
           >
@@ -131,7 +130,7 @@ const MobileSearch = ({
           {term && results.total === 0 && (
             <p
               role="status"
-              className="px-4 py-6 font-display text-[16px] text-body md:px-12"
+              className="px-4 py-6 font-display text-[14px] text-body md:px-12"
             >
               No articles match “{term}”.
             </p>
@@ -142,13 +141,13 @@ const MobileSearch = ({
               type="button"
               onClick={() => onTopic(topic.id)}
               className={cn(
-                "flex h-12 w-full cursor-pointer items-center gap-2.5 border-b border-hairline px-4 text-left font-display text-[14px] text-body md:px-12",
+                "flex h-12 w-full cursor-pointer items-center gap-2.5 border-b-[0.5px] border-hairline px-4 text-left font-display text-[13px] text-body md:px-12",
                 focusRing,
               )}
             >
               Topic
-              <span className="flex-1 text-[15px] leading-5 text-ink">
-                <Highlight text={topic.name} query={query} />
+              <span className="flex-1 text-[13px] leading-5 text-ink">
+                {topic.name}
               </span>
               {countLabel(topic.count)}
             </button>
@@ -156,39 +155,20 @@ const MobileSearch = ({
 
           {term && results.total > 0 && (
             <>
-              <ul>
-                {results.articles.slice(0, RESULTS_SHOWN).map(article => {
-                  const publisher = getPublisher(article.publisherId)
-
-                  return (
-                    <li key={article.id} className="border-b border-hairline">
-                      <ArticleLink
-                        article={article}
-                        className={cn(
-                          "flex flex-col gap-1.5 px-4 pt-3 pb-[11px] md:px-12",
-                          focusRing,
-                        )}
-                      >
-                        <span className="font-display text-[17px] leading-[1.35] font-medium text-ink">
-                          <Highlight text={article.title} query={query} />
-                        </span>
-                        <span className="flex items-center gap-2 font-display text-[13px] leading-[18px] text-body">
-                          <PublisherIcon id={publisher?.id} size={16} />
-                          {publisher?.name}
-                          <span className="font-code text-[12px]">
-                            {article.fullDate}
-                          </span>
-                        </span>
-                      </ArticleLink>
-                    </li>
-                  )
-                })}
+              <ul className="px-4 md:px-12">
+                {results.articles.slice(0, RESULTS_SHOWN).map(article => (
+                  <ArticleRow
+                    key={article.id}
+                    article={article}
+                    source="search"
+                  />
+                ))}
               </ul>
               <button
                 type="button"
                 onClick={onSeeAll}
                 className={cn(
-                  "h-[52px] cursor-pointer px-4 font-display text-[16px] font-medium text-dark-teal md:px-12",
+                  "h-[52px] cursor-pointer px-4 font-display text-[14px] font-medium text-dark-teal md:px-12",
                   focusRing,
                 )}
               >

@@ -7,7 +7,8 @@ import {
   NO_FILTERS,
   searchArticles,
 } from "@/components/blog/articles"
-import { findPublisher } from "@/components/blog/publishers"
+import { findPublisher, getCompanyLinks } from "@/components/blog/publishers"
+import { Company } from "@/data/schema"
 import { blogCategories } from "../../../test-utils/blogFixtures"
 
 const data = getBlogIndex(blogCategories)
@@ -62,6 +63,20 @@ describe("getBlogIndex", () => {
   })
 })
 
+describe("getCompanyLinks", () => {
+  it("matches Sanity's companies by address, not name", () => {
+    const companies = [
+      { name: "Synk", company_link: "https://snyk.io/blog/pinning/" },
+      { name: "Unknown", company_link: "https://example.com" },
+      { name: "Okta" },
+    ] as Company[]
+
+    expect(getCompanyLinks(companies)).toEqual({
+      snyk: "https://snyk.io/blog/pinning/",
+    })
+  })
+})
+
 describe("filters", () => {
   const filter = (filters: object) =>
     ids(
@@ -73,12 +88,23 @@ describe("filters", () => {
     )
 
   it("combines categories, publishers and topics", () => {
-    expect(filter({ category: "frontend" })).toEqual(["eks", "hooks", "old"])
+    expect(filter({ categories: ["frontend"] })).toEqual([
+      "eks",
+      "hooks",
+      "old",
+    ])
+    expect(filter({ categories: ["cloud", "travel"] })).toEqual([
+      "hike",
+      "eks",
+      "ocr",
+    ])
     expect(filter({ publishers: ["okta", "adam-the-automator"] })).toEqual([
       "eks",
       "ocr",
     ])
-    expect(filter({ topics: ["aws"], category: "frontend" })).toEqual(["eks"])
+    expect(filter({ topics: ["aws"], categories: ["frontend"] })).toEqual([
+      "eks",
+    ])
     expect(filter({ topics: ["react"], publishers: ["okta"] })).toEqual([])
   })
 

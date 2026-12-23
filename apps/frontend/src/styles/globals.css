@@ -53,6 +53,22 @@
 }
 
 /*
+  Inside a blog article row (ArticleRow.tsx) that is hovered or focused. In the
+  desktop search the selected row counts instead, wherever the mouse is.
+*/
+@custom-variant row-active {
+  &:is(.article-row:focus-within *, .article-row[aria-selected="true"] *) {
+    @slot;
+  }
+
+  @media (hover: hover) {
+    &:is(.article-row:not([role="option"]):hover *) {
+      @slot;
+    }
+  }
+}
+
+/*
   v2 type styles. Sizes step down on small screens to match the mobile frames.
 */
 @utility type-display {

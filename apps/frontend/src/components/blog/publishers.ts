@@ -1,8 +1,11 @@
 /*
   Companies the articles were written for. Sanity's `company` documents only
   hold wide logo lockups, so the square icons in the design live in
-  public/images/publishers. The order is the order of the hero ticker.
+  public/images/publishers. The order is the order of the hero ticker, whose
+  links come from Sanity (see getCompanyLinks).
 */
+
+import { Company } from "@/data/schema"
 
 export interface Publisher {
   id: string
@@ -72,8 +75,13 @@ export const publishers: Publisher[] = [
     icon: icon("contentlab"),
     urls: ["contentlab.com", "contentlab.io"],
   },
-  { id: "buttercms", name: "ButterCMS", urls: ["buttercms.com"] },
-  { id: "suse", name: "SUSE", urls: ["suse.com"] },
+  {
+    id: "buttercms",
+    name: "ButterCMS",
+    icon: icon("buttercms"),
+    urls: ["buttercms.com"],
+  },
+  { id: "suse", name: "SUSE", icon: icon("suse"), urls: ["suse.com"] },
 ]
 
 const byId = new Map(publishers.map(publisher => [publisher.id, publisher]))
@@ -99,3 +107,18 @@ export const findPublisher = (url?: string): Publisher | undefined => {
     }),
   )
 }
+
+/** Where each company in the ticker links to, by publisher id. */
+export type CompanyLinks = Partial<Record<string, string>>
+
+/**
+ * Reads the links from Sanity's companies. They are matched by address because
+ * the names there differ ("Adeva.it" for Adeva).
+ */
+export const getCompanyLinks = (companies: Company[]): CompanyLinks =>
+  Object.fromEntries(
+    companies.flatMap(({ company_link }) => {
+      const publisher = findPublisher(company_link)
+      return publisher ? [[publisher.id, company_link]] : []
+    }),
+  )

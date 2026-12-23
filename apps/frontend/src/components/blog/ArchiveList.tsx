@@ -1,91 +1,24 @@
 "use client"
 
-import React, { useEffect, useRef, useState } from "react"
+import React, { useEffect, useEffectEvent, useRef, useState } from "react"
 import { flushSync } from "react-dom"
 import cn from "classnames"
-import {
-  FiArrowDown,
-  FiArrowRight,
-  FiArrowUpRight,
-  FiSliders,
-} from "react-icons/fi"
-import { BlogArticle, countLabel, groupByYear } from "./articles"
-import { ArticleLink, focusRing, TagList } from "./shared"
+import { FiChevronDown, FiSliders } from "react-icons/fi"
+import ArticleRow from "./ArticleRow"
+import { BlogArticle, groupByYear } from "./articles"
+import { focusRing } from "./shared"
 
-/** Years shown before "Show older articles". */
+/** Years shown at first. Scrolling to the end of the list adds the next one. */
 const YEARS_SHOWN = 3
-
-/*
-  Desktop: hovering or focusing a row turns the title teal, fills the arrow and
-  opens the excerpt. The date and arrow are centred by two flexible spacers;
-  the top one closes with the hover, so they slide up as the row grows.
-*/
-const Spacer = ({ closes = false }: { closes?: boolean }) => (
-  <span
-    className={cn(
-      "grow",
-      closes &&
-        "transition-[flex-grow] duration-200 ease-out group-focus-within:grow-0 group-hover:grow-0 motion-reduce:transition-none",
-    )}
-  />
-)
-
-const ArticleRow = ({ article }: { article: BlogArticle }) => {
-  const Arrow = article.isExternal ? FiArrowUpRight : FiArrowRight
-
-  return (
-    <li className="group relative flex flex-col gap-1.5 border-b border-hairline pt-4 pb-[15px] lg:flex-row lg:gap-5 lg:pt-[18px] lg:pb-[17px]">
-      <div className="flex shrink-0 flex-col lg:w-[62px]">
-        <Spacer closes />
-        <time
-          dateTime={article.date}
-          className="font-code text-[13px] leading-[1.4] text-body lg:text-[14px] lg:leading-[1.8]"
-        >
-          {article.day}
-        </time>
-        <Spacer />
-      </div>
-
-      <div className="min-w-0 flex-1 lg:self-center">
-        <div className="flex flex-col gap-2">
-          <h4 className="font-display text-[18px] leading-[1.35] font-medium text-ink transition-colors lg:text-[19px] lg:group-focus-within:text-dark-teal lg:group-hover:text-dark-teal">
-            <ArticleLink
-              article={article}
-              className="outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:outline-dark-teal"
-            >
-              {article.title}
-            </ArticleLink>
-          </h4>
-          <TagList tags={article.tags} />
-        </div>
-
-        {article.excerpt && (
-          <div className="hidden grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-out group-focus-within:grid-rows-[1fr] group-hover:grid-rows-[1fr] motion-reduce:transition-none lg:grid">
-            <div className="overflow-hidden">
-              <p className="mt-2 line-clamp-2 font-body text-[15px] leading-[1.55] text-body">
-                {article.excerpt}
-              </p>
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div aria-hidden="true" className="hidden shrink-0 flex-col lg:flex">
-        <Spacer closes />
-        <span className="flex size-10 items-center justify-center border border-ink bg-white text-ink transition-colors group-focus-within:bg-ink group-focus-within:text-white group-hover:bg-ink group-hover:text-white">
-          <Arrow size={18} />
-        </span>
-        <Spacer />
-      </div>
-    </li>
-  )
-}
 
 interface ArchiveListProps {
   title: string
   articles: BlogArticle[]
   /** A filtered list shows every year at once. */
   isFiltered: boolean
+  /** The year in the page address. A new object scrolls to it again. */
+  openAt: { year: number } | null
+  onYear: (year: number) => void
   onOpenFilters: () => void
   onClearFilters: () => void
 }
@@ -94,20 +27,22 @@ const ArchiveList = ({
   title,
   articles,
   isFiltered,
+  openAt,
+  onYear,
   onOpenFilters,
   onClearFilters,
 }: ArchiveListProps) => {
-  const [showOlder, setShowOlder] = useState(false)
+  const [yearsShown, setYearsShown] = useState(YEARS_SHOWN)
+  // Kept with the list it was made for: new results open every year again.
+  const [closed, setClosed] = useState({ articles, years: [] as number[] })
   const [scrolledYear, setScrolledYear] = useState<number | null>(null)
   const listRef = useRef<HTMLDivElement>(null)
+  const endRef = useRef<HTMLDivElement>(null)
 
   const groups = groupByYear(articles)
-  const hidden = isFiltered || showOlder ? [] : groups.slice(YEARS_SHOWN)
-  const shown = groups.slice(0, groups.length - hidden.length)
-  const hiddenCount = hidden.reduce(
-    (sum, { articles }) => sum + articles.length,
-    0,
-  )
+  const shown = isFiltered ? groups : groups.slice(0, yearsShown)
+  const hasMore = shown.length < groups.length
+  const closedYears = closed.articles === articles ? closed.years : []
   // A filter can remove the year that was scrolled to.
   const currentYear = groups.some(({ year }) => year === scrolledYear)
     ? scrolledYear
@@ -138,32 +73,76 @@ const ArchiveList = ({
     return () => document.removeEventListener("scroll", update, true)
   }, [shownYears])
 
-  const goToYear = (year: number, options?: ScrollIntoViewOptions) => {
-    const section = listRef.current?.querySelector(`[data-year="${year}"]`)
-    section?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true })
-    if (options) section?.scrollIntoView(options)
+  // Watches again after each year, in case the end is still on screen.
+  useEffect(() => {
+    if (!hasMore || !endRef.current) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setYearsShown(yearsShown + 1)
+    })
+    observer.observe(endRef.current)
+    return () => observer.disconnect()
+  }, [hasMore, yearsShown])
+
+  const findSection = (year: number) =>
+    listRef.current?.querySelector<HTMLElement>(`[data-year="${year}"]`)
+
+  const openYearList = (year: number) =>
+    setClosed({ articles, years: closedYears.filter(item => item !== year) })
+
+  const toggleYear = (year: number) => {
+    if (closedYears.includes(year)) return openYearList(year)
+
+    flushSync(() => setClosed({ articles, years: [...closedYears, year] }))
+    // Closed from halfway down its list: keep the heading where it was stuck.
+    const section = findSection(year)
+    if (!section) return
+    const headerHeight = parseFloat(getComputedStyle(section).scrollMarginTop)
+    if (section.getBoundingClientRect().top < headerHeight) {
+      section.scrollIntoView()
+    }
+  }
+
+  /**
+   * Scrolls to a year and opens its list. One that isn't shown yet brings all
+   * the others along, so the page is long enough for it to reach the top.
+   */
+  const goToYear = (year: number, behavior: ScrollBehavior) => {
+    const index = groups.findIndex(group => group.year === year)
+    flushSync(() => {
+      if (index >= shown.length) setYearsShown(groups.length)
+      if (closedYears.includes(year)) openYearList(year)
+    })
+
+    const section = findSection(year)
+    // Skips the slide of a list that just opened: the page has to be at its
+    // full height for the year to reach the top.
+    section
+      ?.querySelector(`#articles-${year}-list`)
+      ?.getAnimations?.()
+      .forEach(animation => animation.finish())
+    section?.scrollIntoView({ behavior })
+    return section
   }
 
   const onYearClick = (year: number) => {
-    if (hidden.some(group => group.year === year)) {
-      flushSync(() => setShowOlder(true))
-    }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    goToYear(year, { behavior: reduce ? "auto" : "smooth" })
+    goToYear(year, reduce ? "auto" : "smooth")
+      ?.querySelector<HTMLElement>("h3 button")
+      ?.focus({ preventScroll: true })
+    onYear(year)
   }
 
-  const onShowOlder = () => {
-    flushSync(() => setShowOlder(true))
-    goToYear(hidden[0].year)
-  }
+  const openYear = useEffectEvent((year: number) => goToYear(year, "auto"))
+  useEffect(() => {
+    if (!openAt) return
+    const frame = requestAnimationFrame(() => openYear(openAt.year))
+    return () => cancelAnimationFrame(frame)
+  }, [openAt])
 
   return (
-    <div
-      ref={listRef}
-      className="flex min-w-0 flex-1 flex-col gap-10 lg:gap-12"
-    >
+    <div ref={listRef} className="relative flex flex-col gap-10 lg:gap-12">
       <div className="flex items-center justify-between gap-4 lg:min-h-11">
-        <h2 className="font-display text-[28px] leading-[1.25] font-medium text-dark-teal">
+        <h2 className="font-display text-[20px] leading-[1.25] lg:text-[24px] font-medium text-dark-teal">
           {title}
         </h2>
 
@@ -172,7 +151,7 @@ const ArchiveList = ({
           aria-haspopup="dialog"
           onClick={onOpenFilters}
           className={cn(
-            "relative flex h-9 shrink-0 cursor-pointer items-center gap-2 border border-ink px-[9px] font-display text-[14px] font-medium text-ink after:absolute after:-inset-1 lg:hidden",
+            "relative flex h-9 shrink-0 cursor-pointer items-center gap-2 border-[0.5px] border-ink px-[9px] font-display text-[13px] font-medium text-ink after:absolute after:-inset-1 lg:hidden",
             focusRing,
           )}
         >
@@ -195,7 +174,7 @@ const ArchiveList = ({
                   aria-current={isCurrent || undefined}
                   onClick={() => onYearClick(year)}
                   className={cn(
-                    "h-[42px] cursor-pointer border-l border-ink px-3.5 font-display text-[15px] transition-colors first:border-l-0",
+                    "h-8 cursor-pointer border-l border-ink px-2.5 font-display text-[12px] transition-colors first:border-l-0",
                     isCurrent
                       ? "bg-ink font-medium text-white"
                       : "text-ink hover:bg-cream",
@@ -215,46 +194,68 @@ const ArchiveList = ({
           key={year}
           data-year={year}
           aria-labelledby={`articles-${year}`}
-          className="scroll-mt-[93px] lg:scroll-mt-[120px]"
+          className="-mt-4 scroll-mt-[69px] md:scroll-mt-24"
         >
-          <div className="flex items-end justify-between border-b-2 border-ink pb-2.5">
-            <h3
-              id={`articles-${year}`}
-              tabIndex={-1}
-              className="font-display text-[32px] leading-[1.1] font-bold tracking-[-0.02em] text-ink outline-none lg:text-[40px]"
+          {/* Stays below the site header until the next year pushes it away. */}
+          <h3
+            id={`articles-${year}`}
+            className="sticky top-[69px] z-10 border-b border-ink lg:border-b-2 bg-white font-display text-[18px] leading-[1.1] font-bold tracking-[-0.02em] text-ink md:top-24 lg:text-[20px]"
+          >
+            <button
+              type="button"
+              aria-expanded={!closedYears.includes(year)}
+              aria-controls={`articles-${year}-list`}
+              onClick={() => toggleYear(year)}
+              className={cn(
+                "flex w-full cursor-pointer items-center justify-between pt-4 pb-2.5 text-left",
+                focusRing,
+              )}
             >
               {year}
-            </h3>
-            <p className="font-display text-[15px] leading-5 text-body">
-              {countLabel(articles.length)}
-            </p>
+              <FiChevronDown
+                size={18}
+                aria-hidden="true"
+                className={cn(
+                  "transition-transform duration-300 ease-out motion-reduce:transition-none",
+                  !closedYears.includes(year) && "rotate-180",
+                )}
+              />
+            </button>
+          </h3>
+          {/* Slides by growing its only grid row; `inert` keeps a closed list
+              away from the keyboard and screen readers. */}
+          <div
+            id={`articles-${year}-list`}
+            inert={closedYears.includes(year)}
+            className={cn(
+              "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none",
+              closedYears.includes(year)
+                ? "grid-rows-[0fr]"
+                : "grid-rows-[1fr]",
+            )}
+          >
+            {/* Wider than the rows, so it doesn't cut off their focus ring. */}
+            <ul className="-mx-1 min-h-0 overflow-clip px-1">
+              {articles.map(article => (
+                <ArticleRow key={article.id} article={article} source="list" />
+              ))}
+            </ul>
           </div>
-          <ul>
-            {articles.map(article => (
-              <ArticleRow key={article.id} article={article} />
-            ))}
-          </ul>
         </section>
       ))}
 
-      {hidden.length > 0 && (
-        <button
-          type="button"
-          onClick={onShowOlder}
-          className={cn(
-            "flex h-[52px] w-full cursor-pointer items-center justify-center gap-3 border border-ink font-display text-[15px] font-medium text-ink transition-colors hover:bg-ink hover:text-white lg:h-[60px] lg:text-[17px]",
-            focusRing,
-          )}
-        >
-          Show {hiddenCount} older {hiddenCount === 1 ? "article" : "articles"},{" "}
-          {hidden.length > 1 && `${hidden[0].year} to `}
-          {hidden[hidden.length - 1].year}
-          <FiArrowDown size={18} aria-hidden="true" />
-        </button>
+      {/* Tall, so the next year is there before the reader reaches the end. */}
+      {hasMore && (
+        <div
+          ref={endRef}
+          aria-hidden="true"
+          data-testid="list-end"
+          className="pointer-events-none absolute bottom-0 h-[600px] w-px"
+        />
       )}
 
       {articles.length === 0 && (
-        <div className="font-display text-[16px] text-body">
+        <div className="font-display text-[14px] text-body">
           <p>No articles match these filters.</p>
           <button
             type="button"

@@ -47,26 +47,26 @@ export interface BlogIndexData {
 }
 
 export interface BlogFilters {
-  category: string | null
+  categories: string[]
   publishers: string[]
   topics: string[]
   query: string
 }
 
 export const NO_FILTERS: BlogFilters = {
-  category: null,
+  categories: [],
   publishers: [],
   topics: [],
   query: "",
 }
 
 export const hasFilters = ({
-  category,
+  categories,
   publishers,
   topics,
   query,
 }: BlogFilters) =>
-  Boolean(category || publishers.length || topics.length || query)
+  Boolean(categories.length || publishers.length || topics.length || query)
 
 // UTC, so the server and every browser print the same day.
 const formatDate = (date: Date, withYear: boolean) =>
@@ -161,20 +161,21 @@ const sameTopic = (a: string, b: string) => a.toLowerCase() === b.toLowerCase()
 export const filterArticles = (
   articles: BlogArticle[],
   filters: BlogFilters,
-  categories: FilterOption[],
+  categoryOptions: FilterOption[],
 ) => {
-  const { category, publishers, topics, query } = filters
+  const { categories, publishers, topics, query } = filters
 
   return articles.filter(
     article =>
-      (!category || article.categories.includes(category)) &&
+      (!categories.length ||
+        categories.some(id => article.categories.includes(id))) &&
       (!publishers.length ||
         publishers.includes(article.publisherId as string)) &&
       (!topics.length ||
         topics.some(topic =>
           article.tags.some(tag => sameTopic(tag, topic)),
         )) &&
-      (!query || matchesQuery(article, query, categories)),
+      (!query || matchesQuery(article, query, categoryOptions)),
   )
 }
 
