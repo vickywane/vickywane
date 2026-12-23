@@ -15,7 +15,8 @@ import CloseIcon from "@/assets/svg/icons/close-24.svg"
 import { announceMenuToggle } from "./menuEvents"
 
 /*
-  Header v2 · H4 (Figma "Portfolio" → Components & assets → Header v2).
+  Header v2 · H4 (design/portfolio.pen → Components & assets →
+  Header v2).
   Desktop: brand on the left, contact (Get in touch, GitHub, LinkedIn) on the
   right. Mobile: brand + menu button; the menu lists the home page sections,
   then the same contact links. The hero has no contact links of its own.

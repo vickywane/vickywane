@@ -46,8 +46,9 @@ const AddressListener = ({ onChange }: { onChange: () => void }) => {
 }
 
 /*
-  /blog (Figma → Live Site (Blog)). Search and filters run in the browser on
-  the articles the page was rendered with, and are kept in the address.
+  /blog (design/portfolio.pen → Live Site (Blog)). Search and filters run in the
+  browser on the articles the page was rendered with, and are kept in the
+  address.
 */
 interface BlogIndexProps extends BlogIndexData {
   companyLinks: CompanyLinks

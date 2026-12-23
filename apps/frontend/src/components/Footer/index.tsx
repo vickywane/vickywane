@@ -7,7 +7,7 @@ import { social_links } from "@/data/static"
 import ArrowUpRightIcon from "@/assets/svg/icons/arrow-up-right-15.svg"
 import { FOOTER_FALLBACK, FooterContent, fullYearsSince } from "@/data/footerContent"
 /*
-  Footer · C "Big wordmark" (Figma "Portfolio" → Components & assets →
+  Footer · C "Big wordmark" (design/portfolio.pen → Components & assets →
   Footer · redesign explorations → C).
   Ink block: sign-off line on the left ("6 years" is an underlined link to
   /history), Pages and Socials link groups on the
