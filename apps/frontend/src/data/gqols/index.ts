@@ -206,8 +206,12 @@ export const GET_CATEGORY_QUERY = ({ slug }: QueryTypeProps) => {
         _id,
         title, 
         summary,
+        seo_summary,
         cover,
         is_external,
+        url,
+        tags,
+        publish_date,
         slug
       }
   }

@@ -1,33 +1,26 @@
 import React from "react"
 import Header from "@/components/headers"
+import BlogIndex from "@/components/blog"
+import { getBlogIndex } from "@/components/blog/articles"
 import { SanityClient } from "@/utils/Sanity"
 import { GET_CATEGORY_QUERY } from "@/data/gqols"
 import { BlogCategory } from "@/data/schema"
-import ArticleListComponent from "@/components/lists/ArticleList"
-import ArticleListHero from "@/components/heros/ArticleListHero"
 
-interface PageProps {
-  blogCategories: BlogCategory[]
-}
+const getData = async () => {
+  const blogCategories: BlogCategory[] = await SanityClient().fetch(
+    GET_CATEGORY_QUERY({}),
+  )
 
-const getData = async (): Promise<PageProps> => {
-  const AllBlogCategories = await SanityClient().fetch(GET_CATEGORY_QUERY({}))
-
-  return {
-    blogCategories: AllBlogCategories.reverse(),
-  }
+  return getBlogIndex([...blogCategories].reverse())
 }
 
 const Page = async () => {
-  const { blogCategories }: PageProps = await getData()
+  const data = await getData()
 
   return (
     <div>
       <Header />
-
-      <ArticleListHero blogCategories={blogCategories} />
-
-      <ArticleListComponent {...{ blogCategories }} />
+      <BlogIndex {...data} />
     </div>
   )
 }
