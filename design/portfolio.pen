@@ -7154,31 +7154,6 @@
                                   ]
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "djF2b",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "Y22Cz7",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
-                                }
-                              ]
                             }
                           ]
                         }
@@ -7285,31 +7260,6 @@
                                   "content": "May 12"
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "vKEDK",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "BM5Bt",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
-                                }
-                              ]
                             }
                           ]
                         },
@@ -7363,31 +7313,6 @@
                                   "content": "May 12"
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "Pc56t",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "bj3Jl",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
-                                }
-                              ]
                             }
                           ]
                         },
@@ -7439,31 +7364,6 @@
                                   "fontWeight": "400",
                                   "lineHeight": 1.4,
                                   "content": "May 12"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "JoMka",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "u6e2I",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
                                 }
                               ]
                             }
@@ -7541,28 +7441,6 @@
                                   "textGrowth": "fixed-width"
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "n2m1k",
-                              "name": "Arrow arrow-right (solid)",
-                              "width": 40,
-                              "height": 40,
-                              "fill": "$color/brand/ink",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "i5pO1z",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/text/on-dark"
-                                }
-                              ]
                             }
                           ]
                         },
@@ -7614,31 +7492,6 @@
                                   "fontWeight": "400",
                                   "lineHeight": 1.4,
                                   "content": "Apr 11"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "lbt0h",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "MhzpY",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
                                 }
                               ]
                             }
@@ -7694,31 +7547,6 @@
                                   "content": "Apr 11"
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "CPHmK",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "iZ0Ss",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
-                                }
-                              ]
                             }
                           ]
                         },
@@ -7770,31 +7598,6 @@
                                   "fontWeight": "400",
                                   "lineHeight": 1.4,
                                   "content": "Apr 9"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "SoJoG",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "AoP3M",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
                                 }
                               ]
                             }
@@ -7850,31 +7653,6 @@
                                   "content": "Apr 8"
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "yw5SB",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "QV9xv",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
-                                }
-                              ]
                             }
                           ]
                         },
@@ -7928,31 +7706,6 @@
                                   "content": "Apr 5"
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "lVXvM",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "nBbyz",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
-                                }
-                              ]
                             }
                           ]
                         },
@@ -7999,31 +7752,6 @@
                                   "fontWeight": "400",
                                   "lineHeight": 1.4,
                                   "content": "Apr 3"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "baDYw",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "i4Zqq",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
                                 }
                               ]
                             }
@@ -8132,31 +7860,6 @@
                                   "content": "Dec 25"
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "bdp6i",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "cXr05",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
-                                }
-                              ]
                             }
                           ]
                         },
@@ -8210,31 +7913,6 @@
                                   "content": "Dec 21"
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "u3CqZS",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "RGs5x",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
-                                }
-                              ]
                             }
                           ]
                         },
@@ -8286,31 +7964,6 @@
                                   "fontWeight": "400",
                                   "lineHeight": 1.4,
                                   "content": "Dec 20"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "Xy3li",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "GA6Db",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
                                 }
                               ]
                             }
@@ -8484,31 +8137,6 @@
                                   ]
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "Sdte2",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "SwqGd",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
-                                }
-                              ]
                             }
                           ]
                         },
@@ -8637,31 +8265,6 @@
                                       ]
                                     }
                                   ]
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "tc4dM",
-                              "name": "Arrow arrow-up-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "It2PF",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-up-right",
-                                  "fill": "$color/brand/ink"
                                 }
                               ]
                             }
@@ -8821,31 +8424,6 @@
                                   ]
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "l1p37",
-                              "name": "Arrow arrow-up-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "DDrHE",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-up-right",
-                                  "fill": "$color/brand/ink"
-                                }
-                              ]
                             }
                           ]
                         },
@@ -8956,31 +8534,6 @@
                                       ]
                                     }
                                   ]
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "LGla6",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "b84Wjp",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
                                 }
                               ]
                             }
@@ -14784,31 +14337,6 @@
                                   ]
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "D5Dhs",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "V997s2",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
-                                }
-                              ]
                             }
                           ]
                         }
@@ -14915,31 +14443,6 @@
                                   "content": "May 12"
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "R8H4r",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "V7YMtA",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
-                                }
-                              ]
                             }
                           ]
                         },
@@ -14993,31 +14496,6 @@
                                   "content": "May 12"
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "V5h3R5",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "tg9Xy",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
-                                }
-                              ]
                             }
                           ]
                         },
@@ -15069,31 +14547,6 @@
                                   "fontWeight": "400",
                                   "lineHeight": 1.4,
                                   "content": "May 12"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "BvvSk",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "RK37N",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
                                 }
                               ]
                             }
@@ -15171,28 +14624,6 @@
                                   "textGrowth": "fixed-width"
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "IyH4B",
-                              "name": "Arrow arrow-right (solid)",
-                              "width": 40,
-                              "height": 40,
-                              "fill": "$color/brand/ink",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "SVfbX",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/text/on-dark"
-                                }
-                              ]
                             }
                           ]
                         },
@@ -15244,31 +14675,6 @@
                                   "fontWeight": "400",
                                   "lineHeight": 1.4,
                                   "content": "Apr 11"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "qMdry",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "MqRDc",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
                                 }
                               ]
                             }
@@ -15324,31 +14730,6 @@
                                   "content": "Apr 11"
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "zAvbX",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "WgREt",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
-                                }
-                              ]
                             }
                           ]
                         },
@@ -15400,31 +14781,6 @@
                                   "fontWeight": "400",
                                   "lineHeight": 1.4,
                                   "content": "Apr 9"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "tuBGA",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "s3xWP",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
                                 }
                               ]
                             }
@@ -15480,31 +14836,6 @@
                                   "content": "Apr 8"
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "tm3q2",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "E7Pun7",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
-                                }
-                              ]
                             }
                           ]
                         },
@@ -15558,31 +14889,6 @@
                                   "content": "Apr 5"
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "Xnfcl",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "O3o9WO",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
-                                }
-                              ]
                             }
                           ]
                         },
@@ -15629,31 +14935,6 @@
                                   "fontWeight": "400",
                                   "lineHeight": 1.4,
                                   "content": "Apr 3"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "MXuAf",
-                              "name": "Arrow arrow-right (outline)",
-                              "width": 40,
-                              "height": 40,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "fill": "$color/surface/white",
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "B2zgLT",
-                                  "name": "Icon arrow",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "arrow-right",
-                                  "fill": "$color/brand/ink"
                                 }
                               ]
                             }
@@ -16188,30 +15469,8 @@
                                       "fontSize": 13,
                                       "fontWeight": "400",
                                       "lineHeight": 1.55,
-                                      "content": "Since 2013 when it was released to the public, Docker has become an industry-standard tool for development teams to package applications into small executable containers. A year later, Kubernetes was released by Google to manage large amounts of containers and provide…",
+                                      "content": "Since 2013 when it was released to the public, Docker has become an industry-standard tool for development teams to package applications into small executable containers. A year later, Kubernetes was released by Google to manage large amounts of containers and provide features for high…",
                                       "textGrowth": "fixed-width"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "F91GB7",
-                                  "name": "Arrow arrow-up-right (solid)",
-                                  "width": 40,
-                                  "height": 40,
-                                  "fill": "$color/brand/ink",
-                                  "justifyContent": "center",
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "moioR",
-                                      "name": "Icon arrow",
-                                      "width": 18,
-                                      "height": 18,
-                                      "library": "feather",
-                                      "icon": "arrow-up-right",
-                                      "fill": "$color/text/on-dark"
                                     }
                                   ]
                                 }
@@ -16425,31 +15684,6 @@
                                       ]
                                     }
                                   ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "WbqCL",
-                                  "name": "Arrow arrow-up-right (outline)",
-                                  "width": 40,
-                                  "height": 40,
-                                  "stroke": "$color/brand/ink",
-                                  "strokeWidth": 1,
-                                  "strokeAlignment": "inner",
-                                  "fill": "$color/surface/white",
-                                  "justifyContent": "center",
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "OvEWi",
-                                      "name": "Icon arrow",
-                                      "width": 18,
-                                      "height": 18,
-                                      "library": "feather",
-                                      "icon": "arrow-up-right",
-                                      "fill": "$color/brand/ink"
-                                    }
-                                  ]
                                 }
                               ]
                             },
@@ -16632,31 +15866,6 @@
                                           ]
                                         }
                                       ]
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "mHScx",
-                                  "name": "Arrow arrow-up-right (outline)",
-                                  "width": 40,
-                                  "height": 40,
-                                  "stroke": "$color/brand/ink",
-                                  "strokeWidth": 1,
-                                  "strokeAlignment": "inner",
-                                  "fill": "$color/surface/white",
-                                  "justifyContent": "center",
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "E2HKT",
-                                      "name": "Icon arrow",
-                                      "width": 18,
-                                      "height": 18,
-                                      "library": "feather",
-                                      "icon": "arrow-up-right",
-                                      "fill": "$color/brand/ink"
                                     }
                                   ]
                                 }
@@ -16863,31 +16072,6 @@
                                           ]
                                         }
                                       ]
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "kwU6K",
-                                  "name": "Arrow arrow-up-right (outline)",
-                                  "width": 40,
-                                  "height": 40,
-                                  "stroke": "$color/brand/ink",
-                                  "strokeWidth": 1,
-                                  "strokeAlignment": "inner",
-                                  "fill": "$color/surface/white",
-                                  "justifyContent": "center",
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "I673p",
-                                      "name": "Icon arrow",
-                                      "width": 18,
-                                      "height": 18,
-                                      "library": "feather",
-                                      "icon": "arrow-up-right",
-                                      "fill": "$color/brand/ink"
                                     }
                                   ]
                                 }
@@ -18681,7 +17865,7 @@
           "name": "Behaviour · Article list",
           "width": 700,
           "height": 260,
-          "content": "Article list (apps/frontend/src/components/blog)\n• Year headings stick under the header. Clicking one slides its articles closed or open (0.3s); the chevron points up when open.\n• The next articles load when you scroll to the end. There is no \"Show older\" button.\n• The filters stick too, and several can be on at once. They are kept in the page address, so a filtered list can be shared.\n• Hovering a row turns its title teal, fills the arrow and opens a two-line excerpt (CST3135 shows this). ↗ opens another site in a new tab, → stays here."
+          "content": "Article list (apps/frontend/src/components/blog)\n• Year headings stick under the header. Clicking one slides its articles closed or open (0.3s); the chevron points up when open.\n• The next articles load when you scroll to the end. There is no \"Show older\" button.\n• The filters stick too, and several can be on at once. They are kept in the page address, so a filtered list can be shared.\n• The whole row is the link. Hovering it turns the title teal and opens a two-line excerpt (CST3135 shows this). Articles on other sites open in a new tab."
         },
         {
           "type": "note",
@@ -18711,7 +17895,7 @@
           "name": "Behaviour · Mobile",
           "width": 900,
           "height": 260,
-          "content": "Mobile\n• Tapping the search field opens the search screen; Filter opens the filter sheet. Both fill the screen.\n• Rows show no arrow button and no excerpt.\n• Borders are 0.5px, except the search line and the year headings (1px)."
+          "content": "Mobile\n• Tapping the search field opens the search screen; Filter opens the filter sheet. Both fill the screen.\n• Rows show no excerpt.\n• Borders are 0.5px, except the search line and the year headings (1px)."
         },
         {
           "type": "note",
