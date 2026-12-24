@@ -96,3 +96,11 @@ Element.prototype.releasePointerCapture = function releasePointerCapture() {}
 export const resetBrowserMocks = () => {
   matchingQueries = []
 }
+
+// Modal dialogs: jsdom has <dialog> but not its methods.
+HTMLDialogElement.prototype.showModal = function showModal() {
+  this.open = true
+}
+HTMLDialogElement.prototype.close = function close() {
+  this.open = false
+}

@@ -53,7 +53,8 @@ const formatMonth = (date?: string) =>
       })
     : ""
 
-const tidy = (value?: string) => (value || "").trim().replace(/[.,\s]+$/, "")
+/** Trims spaces and a trailing full stop or comma. */
+export const tidy = (value?: string) => (value || "").trim().replace(/[.,\s]+$/, "")
 
 const joinMeta = (...parts: Array<string | undefined>) =>
   parts.map(tidy).filter(Boolean).join(" · ")

@@ -10,7 +10,7 @@ import { getFooterContent } from "@/data/siteSettings"
   /history: the site's version history. Not built yet, so for now the page
   only shows a skeleton of its planned layout (a title, an intro and a
   timeline of versions). The footer's "6 years" link points here.
-  Figma: "Live Site (History)".
+  Design: design/portfolio.pen → "Live Site (History)".
 */
 
 export const metadata: Metadata = {

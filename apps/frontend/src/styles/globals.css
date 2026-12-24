@@ -20,10 +20,11 @@
 
    --font-roboto-flex: "Roboto Flex", sans-serif;
 
-  /* v2 design tokens (Figma "Portfolio" file) */
+  /* v2 design tokens (design/portfolio.pen) */
   --color-ink: #131112;
   --color-cream: #fff8f0;
   --color-body: #4d4d4d;
+  --color-placeholder: #5f6b6d;
   --color-hairline: rgba(19, 17, 18, 0.14);
 
   /* Font families are loaded with next/font in app/layout.tsx */
@@ -32,6 +33,39 @@
   --font-code: var(--font-roboto-mono), "Roboto Mono", ui-monospace, monospace;
 
   --ease-out-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Blog hero: company ticker (two copies side by side, about 40px a second)
+     and the caret in the empty search field. */
+  --animate-ticker: ticker 53s linear infinite;
+  --animate-caret: caret 1.1s step-end infinite;
+
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+/*
+  Inside a blog article row (ArticleRow.tsx) that is hovered or focused. In the
+  desktop search the selected row counts instead, wherever the mouse is.
+*/
+@custom-variant row-active {
+  &:is(.article-row:focus-within *, .article-row[aria-selected="true"] *) {
+    @slot;
+  }
+
+  @media (hover: hover) {
+    &:is(.article-row:not([role="option"]):hover *) {
+      @slot;
+    }
+  }
 }
 
 /*

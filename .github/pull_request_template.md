@@ -16,8 +16,8 @@ Please delete options that are not relevant.
 
 ## Design
 
-Figma is the source of truth for UI (see `AGENTS.md`). For visual changes:
+The Pencil file `design/portfolio.pen` is the source of truth for UI (see `AGENTS.md`). For visual changes:
 
-- Figma frame / component implemented or updated: <!-- link to the node -->
-- [ ] Figma *Live Site* pages match what this PR ships
+- Page and frame / component implemented or updated: <!-- e.g. Live Site (Blog) → New Blog -->
+- [ ] The *Live Site* pages in `design/portfolio.pen` match what this PR ships
 - [ ] No visual change in this PR

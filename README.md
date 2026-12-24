@@ -28,3 +28,11 @@ I have worked as a Frontend and Fullstack Engineer for several organizations in 
 - [LinkedIn](https://www.linkedin.com/in/victory-nwani-b820b2157/)
 - [Twitter](https://twitter.com/iamnwani01) 
 - [Email](mailto:vickywane@gmail.com) 
+
+## Designs
+
+The designs for this website are made in [Pencil](https://pencil.dev) and live in this repo. Figma is no longer used for this project.
+
+- [`design/portfolio.pen`](design/portfolio.pen): the site's pages and components, plus explorations and older versions. Open it with the Pencil app.
+- [`design/images`](design/images): the pictures and logos the designs use.
+- [`design/shaders`](design/shaders): the animation the designs use.
