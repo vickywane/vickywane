@@ -61,7 +61,9 @@ export default function RootLayout({
             <PostHogProvider>
               <div
                 style={{
-                  height: "100vh",
+                  // Not vh: on phones that is taller than the screen, so a
+                  // swipe could push the header off the top.
+                  height: "100dvh",
                   overflow: "auto",
                   width: "100%",
                 }}

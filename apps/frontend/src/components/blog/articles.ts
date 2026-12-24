@@ -236,6 +236,9 @@ export interface SearchResult {
   publishers: FilterOption[]
 }
 
+/** One letter matches almost everything, so results start at two. */
+export const isSearchable = (query: string) => query.trim().length >= 2
+
 export const searchArticles = (
   { articles, categories }: BlogIndexData,
   query: string,

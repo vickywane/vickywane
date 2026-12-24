@@ -256,7 +256,7 @@ const ArchiveList = ({
 
       {articles.length === 0 && (
         <div className="font-display text-[14px] text-body">
-          <p>No articles match these filters.</p>
+          <p role="status">No articles found.</p>
           <button
             type="button"
             onClick={onClearFilters}

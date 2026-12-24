@@ -25,6 +25,7 @@ import {
   getPublisherOptions,
   getTopicOptions,
   hasFilters,
+  isSearchable,
   NO_FILTERS,
   searchArticles,
 } from "./articles"
@@ -57,12 +58,11 @@ interface BlogIndexProps extends BlogIndexData {
 const BlogIndex = ({ companyLinks, ...data }: BlogIndexProps) => {
   const { articles, categories, featured } = data
   const [filters, setFilters] = useState(NO_FILTERS)
-  // What is typed in the search. The list only follows it once the reader
-  // asks for the results, as `filters.query`.
+  // What is typed in the search. The list follows `filters.query`: on desktop
+  // once the reader picks a result, on mobile while they type.
   const [query, setQuery] = useState("")
-  const [openDialog, setOpenDialog] = useState<"search" | "filters" | null>(
-    null,
-  )
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false)
+  const [areFiltersOpen, setAreFiltersOpen] = useState(false)
   const [openAt, setOpenAt] = useState<{ year: number } | null>(null)
   /** The part of the address the page already shows. */
   const shownSearch = useRef("")
@@ -102,16 +102,11 @@ const BlogIndex = ({ companyLinks, ...data }: BlogIndexProps) => {
     shownSearch.current = window.location.search
   }
 
-  // After the dialog closes and the hero has shrunk back.
+  // After the hero has shrunk back.
   const scrollToBody = () =>
     requestAnimationFrame(() => bodyRef.current?.scrollIntoView())
 
-  const closeFilters = useCallback(() => setOpenDialog(null), [])
-
-  const cancelSearch = useCallback(() => {
-    setOpenDialog(null)
-    setQuery(filters.query)
-  }, [filters.query])
+  const closeFilters = useCallback(() => setAreFiltersOpen(false), [])
 
   const changeFilters = (next: BlogFilters, click?: FilterClick) => {
     setFilters(next)
@@ -125,6 +120,25 @@ const BlogIndex = ({ companyLinks, ...data }: BlogIndexProps) => {
     setQuery(value)
     // Emptying the field drops the search from the list too.
     if (!value && filters.query) changeFilters({ ...filters, query: "" })
+  }
+
+  const changeMobileQuery = (value: string) => {
+    setQuery(value)
+    const next = isSearchable(value) ? value.trim() : ""
+    if (next !== filters.query) setFilters({ ...filters, query: next })
+  }
+
+  /** Saves and counts a mobile search once, not for every letter. */
+  const saveMobileSearch = () => {
+    const saved = new URLSearchParams(shownSearch.current).get("q") ?? ""
+    if (filters.query === saved) return
+    updateAddress(filters)
+    if (filters.query) trackFilter({ type: "search", value: filters.query })
+  }
+
+  const cancelMobileSearch = () => {
+    setIsMobileSearchOpen(false)
+    changeFilters({ ...filters, query: "" })
   }
 
   /**
@@ -144,7 +158,6 @@ const BlogIndex = ({ companyLinks, ...data }: BlogIndexProps) => {
   /** Swaps the list for a search result and brings it into view. */
   const showInList = (next: Partial<BlogFilters>, click: FilterClick) => {
     changeFilters({ ...NO_FILTERS, ...next }, click)
-    setOpenDialog(null)
     scrollToBody()
   }
 
@@ -163,13 +176,7 @@ const BlogIndex = ({ companyLinks, ...data }: BlogIndexProps) => {
         : "Filtered articles"
 
   const isTyping = query.length > 0
-  const search = {
-    query,
-    onQueryChange: changeQuery,
-    results,
-    onTopic: (id: string) =>
-      showInList({ topics: [id] }, { type: "topic", value: id }),
-  }
+  const isMobileSearch = isMobileSearchOpen || filters.query.length > 0
   const filterProps = {
     total: articles.length,
     categories,
@@ -190,7 +197,12 @@ const BlogIndex = ({ companyLinks, ...data }: BlogIndexProps) => {
         <h1 className="sr-only">Blog</h1>
 
         <DesktopSearch
-          {...search}
+          query={query}
+          onQueryChange={changeQuery}
+          results={results}
+          onTopic={id =>
+            showInList({ topics: [id] }, { type: "topic", value: id })
+          }
           onPublisher={id =>
             showInList(
               { query: query.trim(), publishers: [id] },
@@ -198,26 +210,23 @@ const BlogIndex = ({ companyLinks, ...data }: BlogIndexProps) => {
             )
           }
         />
+        <MobileSearch
+          query={query}
+          onQueryChange={changeMobileQuery}
+          isActive={isMobileSearch}
+          onOpen={() => setIsMobileSearchOpen(true)}
+          onDone={saveMobileSearch}
+          onCancel={cancelMobileSearch}
+        />
         <div
           className={cn(
             container,
-            "flex flex-col gap-7 pt-8 pb-10 lg:gap-12 lg:pt-12",
+            "flex-col gap-7 pt-[18px] pb-10 lg:flex lg:gap-12 lg:pt-12",
             isTyping ? "lg:pb-[72px]" : "lg:pb-24",
+            // Hidden, it brings the list with the results up to the search.
+            isMobileSearch ? "hidden" : "flex",
           )}
         >
-          <MobileSearch
-            {...search}
-            isOpen={openDialog === "search"}
-            onOpen={() => setOpenDialog("search")}
-            onCancel={cancelSearch}
-            onSeeAll={() =>
-              showInList(
-                { query: query.trim() },
-                { type: "search", value: query.trim() },
-              )
-            }
-          />
-
           {featured && <FeaturedArticle article={featured} />}
           {!isTyping && <CompaniesTicker links={companyLinks} />}
         </div>
@@ -249,7 +258,7 @@ const BlogIndex = ({ companyLinks, ...data }: BlogIndexProps) => {
             title={title}
             articles={filtered}
             isFiltered={hasFilters(filters)}
-            onOpenFilters={() => setOpenDialog("filters")}
+            onOpenFilters={() => setAreFiltersOpen(true)}
             openAt={openAt}
             onYear={year => {
               updateAddress(filters, year)
@@ -264,7 +273,7 @@ const BlogIndex = ({ companyLinks, ...data }: BlogIndexProps) => {
 
       <FiltersDialog
         {...filterProps}
-        isOpen={openDialog === "filters"}
+        isOpen={areFiltersOpen}
         onClose={closeFilters}
         resultCount={filtered.length}
       />

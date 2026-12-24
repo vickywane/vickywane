@@ -7,7 +7,7 @@ import { BlogArticle } from "./articles"
 import { getPublisher } from "./publishers"
 import { ArticleLink, PublisherIcon, TagList } from "./shared"
 
-/** Hero card: cover beside the text on desktop, above it on smaller screens. */
+/** Hero card, with the cover beside the text on desktop only. */
 const FeaturedArticle = ({ article }: { article: BlogArticle }) => {
   const { title, fullDate, tags, excerpt, cover, isExternal } = article
   const publisher = getPublisher(article.publisherId)
@@ -16,12 +16,14 @@ const FeaturedArticle = ({ article }: { article: BlogArticle }) => {
   return (
     <article className="group relative flex flex-col border-[0.5px] border-ink bg-white lg:border lg:min-h-[300px] lg:flex-row">
       {cover && (
-        <div className="relative aspect-[2/1] border-b-[0.5px] border-ink lg:aspect-auto lg:w-1/2 lg:border-r lg:border-b-0">
+        <div className="relative hidden w-1/2 border-r border-ink lg:block">
           <Image
             loader={ImageLoader}
             fill
-            priority
-            sizes="(min-width: 1024px) 600px, 100vw"
+            // Lazy, so phones don't download it while it is hidden.
+            loading="lazy"
+            fetchPriority="high"
+            sizes="600px"
             alt=""
             src={cover}
             className="object-cover"

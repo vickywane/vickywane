@@ -13,7 +13,7 @@ interface FullScreenDialogProps {
 }
 
 /**
- * Covers the screen below the desktop layout (filters and search). A native
+ * Covers the screen below the desktop layout (the filters). A native
  * modal <dialog>: it sits above the sticky header, traps focus, and returns
  * focus to the button that opened it.
  */
@@ -26,17 +26,11 @@ const FullScreenDialog = ({
 }: FullScreenDialogProps) => {
   const ref = useRef<HTMLDialogElement>(null)
 
-  // Layout effect timing: iOS only raises the keyboard for a field focused
-  // while the tap is still being handled.
-  React.useLayoutEffect(() => {
+  useEffect(() => {
     const dialog = ref.current
     if (!dialog || dialog.open === isOpen) return
-    if (isOpen) {
-      dialog.showModal()
-      dialog.querySelector<HTMLElement>("[data-autofocus]")?.focus()
-    } else {
-      dialog.close()
-    }
+    if (isOpen) dialog.showModal()
+    else dialog.close()
   }, [isOpen])
 
   useEffect(() => {

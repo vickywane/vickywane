@@ -4,7 +4,7 @@ import React, { useEffect, useId, useRef, useState } from "react"
 import cn from "classnames"
 import { FiX } from "react-icons/fi"
 import ArticleRow from "./ArticleRow"
-import { FilterOption, SearchResult } from "./articles"
+import { FilterOption, isSearchable, SearchResult } from "./articles"
 import {
   container,
   focusRing,
@@ -14,15 +14,12 @@ import {
 
 const NARROW_SHOWN = 4
 
-export interface SearchProps {
+interface DesktopSearchProps {
   query: string
   onQueryChange: (query: string) => void
   results: SearchResult
   /** Filters the list by a topic instead of the search. */
   onTopic: (id: string) => void
-}
-
-interface DesktopSearchProps extends SearchProps {
   /** Filters the list by the search, for one publisher. */
   onPublisher: (id: string) => void
 }
@@ -76,7 +73,7 @@ const DesktopSearch = ({
 
   const { articles, topics, publishers } = results
   const isTyping = query.length > 0
-  const isPanelOpen = isOpen && query.trim().length > 0
+  const isPanelOpen = isOpen && isSearchable(query)
   const optionId = (index: number) => `${listId}-${index}`
 
   const showActive = () => {

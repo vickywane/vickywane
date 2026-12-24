@@ -9875,12 +9875,6 @@
                   },
                   "strokeAlignment": "inner",
                   "gap": 2,
-                  "padding": [
-                    0,
-                    0,
-                    7,
-                    0
-                  ],
                   "alignItems": "center",
                   "children": [
                     {
@@ -9904,28 +9898,6 @@
                       "lineHeight": 1.2,
                       "content": "Find an article",
                       "textGrowth": "fixed-width"
-                    },
-                    {
-                      "type": "frame",
-                      "id": "BwRYb",
-                      "name": "Arrow arrow-right (solid)",
-                      "width": 40,
-                      "height": 40,
-                      "fill": "$color/brand/ink",
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "D4l65",
-                          "name": "Icon arrow-right",
-                          "width": 18,
-                          "height": 18,
-                          "library": "feather",
-                          "icon": "arrow-right",
-                          "fill": "$color/text/on-dark"
-                        }
-                      ]
                     }
                   ]
                 },
@@ -9940,22 +9912,6 @@
                   "fill": "$color/surface/white",
                   "layout": "vertical",
                   "children": [
-                    {
-                      "type": "rectangle",
-                      "id": "JyKba",
-                      "name": "Featured cover",
-                      "width": "fill_container",
-                      "height": 179,
-                      "stroke": "$color/brand/ink",
-                      "strokeWidth": 0.5,
-                      "strokeAlignment": "inner",
-                      "fill": {
-                        "type": "image",
-                        "enabled": true,
-                        "url": "images/cover-okta-k8s.jpg",
-                        "mode": "cover"
-                      }
-                    },
                     {
                       "type": "frame",
                       "id": "j4W9rN",
@@ -16098,20 +16054,37 @@
             "device": "mobile"
           },
           "width": 390,
+          "height": 844,
           "fill": "$color/surface/white",
           "layout": "vertical",
           "clip": true,
           "children": [
             {
+              "id": "ZKD0J",
+              "type": "ref",
+              "ref": "XNdGE",
+              "name": "Header v2",
+              "theme": {
+                "palette": "v2",
+                "device": "mobile"
+              },
+              "width": "fill_container",
+              "variant": {
+                "Device": "Mobile",
+                "Scroll": "Top"
+              }
+            },
+            {
               "type": "frame",
               "id": "rK7xA",
               "name": "Search bar",
               "width": "fill_container",
-              "height": 76,
               "fill": "$color/surface/cream",
               "gap": 16,
               "padding": [
-                8,
+                32,
+                16,
+                10,
                 16
               ],
               "alignItems": "center",
@@ -16160,7 +16133,7 @@
                     {
                       "type": "frame",
                       "id": "Eb3TG",
-                      "name": "Clear search",
+                      "name": "Cancel search",
                       "width": 44,
                       "height": 44,
                       "justifyContent": "center",
@@ -16179,258 +16152,96 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "type": "frame",
-                  "id": "KDTIA",
-                  "name": "Cancel button",
-                  "height": 44,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "TMVSr",
-                      "name": "Cancel",
-                      "fill": "$color/brand/teal",
-                      "fontFamily": "$font/display",
-                      "fontSize": 14,
-                      "fontWeight": "500",
-                      "lineHeight": 1.5,
-                      "content": "Cancel"
-                    }
-                  ]
                 }
               ]
             },
             {
               "type": "frame",
-              "id": "zQ5Dj",
-              "name": "Results",
+              "id": "L5YxU",
+              "name": "Results in the list",
               "width": "fill_container",
+              "height": "fill_container",
               "layout": "vertical",
+              "padding": [
+                32,
+                16,
+                0,
+                16
+              ],
               "clip": true,
               "children": [
                 {
                   "type": "frame",
-                  "id": "J3U0rm",
-                  "name": "Topic match",
-                  "width": "fill_container",
-                  "height": 48,
-                  "stroke": "$color/border/hairline",
-                  "strokeWidth": {
-                    "bottom": 0.5
-                  },
-                  "strokeAlignment": "inner",
-                  "gap": 10,
-                  "padding": [
-                    0,
-                    16
-                  ],
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "z3S7ib",
-                      "name": "Topic",
-                      "fill": "$color/text/body",
-                      "fontFamily": "$font/display",
-                      "fontSize": 13,
-                      "fontWeight": "400",
-                      "lineHeight": 1.5,
-                      "content": "Topic"
-                    },
-                    {
-                      "type": "text",
-                      "id": "Y9aCEm",
-                      "name": "Topic name",
-                      "fill": "$color/brand/ink",
-                      "fontFamily": "$font/display",
-                      "fontSize": 13,
-                      "fontWeight": "400",
-                      "lineHeight": 1.5384615384615385,
-                      "content": "AWS"
-                    },
-                    {
-                      "type": "frame",
-                      "id": "j8qfJj",
-                      "name": "Spacer",
-                      "width": "fill_container",
-                      "height": 1
-                    },
-                    {
-                      "type": "text",
-                      "id": "n36JK",
-                      "name": "Topic count",
-                      "fill": "$color/text/body",
-                      "fontFamily": "$font/display",
-                      "fontSize": 13,
-                      "fontWeight": "400",
-                      "lineHeight": 1.5,
-                      "content": "5 articles"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "Ovh4C",
-                  "name": "Articles",
+                  "id": "Uvk1c",
+                  "name": "Archive",
                   "width": "fill_container",
                   "layout": "vertical",
-                  "padding": [
-                    0,
-                    16
-                  ],
+                  "gap": 24,
                   "children": [
                     {
                       "type": "frame",
-                      "id": "AAbDa",
-                      "name": "Row Kubernetes To The Cloud With",
+                      "id": "fiBmT",
+                      "name": "List bar",
                       "width": "fill_container",
-                      "stroke": "$color/border/hairline",
-                      "strokeWidth": {
-                        "bottom": 0.5
-                      },
-                      "strokeAlignment": "inner",
-                      "gap": 20,
-                      "padding": [
-                        16,
-                        0
-                      ],
+                      "layout": "vertical",
+                      "gap": 16,
+                      "justifyContent": "space_between",
                       "alignItems": "center",
                       "children": [
                         {
                           "type": "frame",
-                          "id": "w6Tkhl",
-                          "name": "Row text",
+                          "id": "hEL4j",
+                          "name": "Title and filter",
                           "width": "fill_container",
-                          "layout": "vertical",
-                          "gap": 6,
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
                           "children": [
                             {
                               "type": "text",
-                              "id": "fUkWx",
-                              "name": "Article title",
-                              "width": "fill_container",
-                              "fill": "$color/brand/ink",
+                              "id": "Jt3H7",
+                              "name": "Search title",
+                              "fill": "$color/brand/teal",
                               "fontFamily": "$font/display",
-                              "fontSize": 14,
+                              "fontSize": 20,
                               "fontWeight": "500",
-                              "lineHeight": 1.35,
-                              "content": "Kubernetes To The Cloud With AWS: Deploying a Node.js App to EKS",
-                              "textGrowth": "fixed-width"
-                            },
-                            {
-                              "type": "text",
-                              "id": "r0o7MW",
-                              "name": "Article date",
-                              "fill": "$color/text/body",
-                              "fontFamily": "$font/code",
-                              "fontSize": 12,
-                              "fontWeight": "400",
-                              "lineHeight": 1.4,
-                              "content": "Mar 19, 2023"
+                              "lineHeight": 1.25,
+                              "content": "“aws”"
                             },
                             {
                               "type": "frame",
-                              "id": "k8AMa",
-                              "name": "Article tags",
-                              "width": "fill_container",
+                              "id": "DQavn",
+                              "name": "Filter button",
+                              "height": 36,
+                              "stroke": "$color/brand/ink",
+                              "strokeWidth": 0.5,
+                              "strokeAlignment": "inner",
                               "gap": 8,
+                              "padding": [
+                                0,
+                                10
+                              ],
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "frame",
-                                  "id": "hn4v7",
-                                  "name": "Okta company tag",
-                                  "stroke": "$color/border/hairline",
-                                  "strokeWidth": 0.5,
-                                  "strokeAlignment": "inner",
-                                  "gap": 6,
-                                  "padding": [
-                                    2.5,
-                                    7.5
-                                  ],
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "rectangle",
-                                      "id": "dy9ac",
-                                      "name": "Okta logo",
-                                      "width": 14,
-                                      "height": 14,
-                                      "fill": {
-                                        "type": "image",
-                                        "enabled": true,
-                                        "url": "images/publisher-okta-icon.png",
-                                        "mode": "contain"
-                                      }
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "KJQqn",
-                                      "name": "Okta label",
-                                      "fill": "$color/text/body",
-                                      "fontFamily": "$font/display",
-                                      "fontSize": 12,
-                                      "fontWeight": "400",
-                                      "lineHeight": 1.5,
-                                      "content": "Okta"
-                                    }
-                                  ]
+                                  "type": "icon",
+                                  "id": "QZtrP",
+                                  "name": "Icon sliders",
+                                  "width": 16,
+                                  "height": 16,
+                                  "library": "feather",
+                                  "icon": "sliders",
+                                  "fill": "$color/brand/ink"
                                 },
                                 {
-                                  "type": "frame",
-                                  "id": "rKDCG",
-                                  "name": "Kubernetes tag",
-                                  "stroke": "$color/border/hairline",
-                                  "strokeWidth": 0.5,
-                                  "strokeAlignment": "inner",
-                                  "gap": 6,
-                                  "padding": [
-                                    2.5,
-                                    7.5
-                                  ],
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "qYPA7",
-                                      "name": "Kubernetes label",
-                                      "fill": "$color/text/body",
-                                      "fontFamily": "$font/display",
-                                      "fontSize": 12,
-                                      "fontWeight": "400",
-                                      "lineHeight": 1.5,
-                                      "content": "Kubernetes"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "G70m4Z",
-                                  "name": "AWS tag",
-                                  "stroke": "$color/border/hairline",
-                                  "strokeWidth": 0.5,
-                                  "strokeAlignment": "inner",
-                                  "gap": 6,
-                                  "padding": [
-                                    2.5,
-                                    7.5
-                                  ],
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "Rr0Js",
-                                      "name": "AWS label",
-                                      "fill": "$color/text/body",
-                                      "fontFamily": "$font/display",
-                                      "fontSize": 12,
-                                      "fontWeight": "400",
-                                      "lineHeight": 1.5,
-                                      "content": "AWS"
-                                    }
-                                  ]
+                                  "type": "text",
+                                  "id": "rCrLO",
+                                  "name": "Filter label",
+                                  "fill": "$color/brand/ink",
+                                  "fontFamily": "$font/display",
+                                  "fontSize": 13,
+                                  "fontWeight": "500",
+                                  "lineHeight": 1.5,
+                                  "content": "Filter"
                                 }
                               ]
                             }
@@ -16440,64 +16251,104 @@
                     },
                     {
                       "type": "frame",
-                      "id": "btGTQ",
-                      "name": "Row Getting Started with AWS Cod",
+                      "id": "G0cll",
+                      "name": "Year group 2023",
                       "width": "fill_container",
-                      "stroke": "$color/border/hairline",
-                      "strokeWidth": {
-                        "bottom": 0.5
-                      },
-                      "strokeAlignment": "inner",
-                      "gap": 20,
-                      "padding": [
-                        16,
-                        0
-                      ],
-                      "alignItems": "center",
+                      "layout": "vertical",
                       "children": [
                         {
                           "type": "frame",
-                          "id": "rnVBh",
-                          "name": "Row text",
+                          "id": "ErcYT",
+                          "name": "Year heading 2023",
                           "width": "fill_container",
-                          "layout": "vertical",
-                          "gap": 6,
+                          "height": 47,
+                          "stroke": "$color/brand/ink",
+                          "strokeWidth": {
+                            "bottom": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            0,
+                            1,
+                            0
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
                           "children": [
                             {
                               "type": "text",
-                              "id": "e34eAV",
-                              "name": "Article title",
-                              "width": "fill_container",
+                              "id": "g176kj",
+                              "name": "Year label",
                               "fill": "$color/brand/ink",
                               "fontFamily": "$font/display",
-                              "fontSize": 14,
-                              "fontWeight": "500",
-                              "lineHeight": 1.35,
-                              "content": "Getting Started with AWS CodeDeploy",
-                              "textGrowth": "fixed-width"
+                              "fontSize": 18,
+                              "fontWeight": "700",
+                              "letterSpacing": -0.36,
+                              "lineHeight": 1.1,
+                              "content": "2023"
                             },
                             {
-                              "type": "text",
-                              "id": "fqSuK",
-                              "name": "Article date",
-                              "fill": "$color/text/body",
-                              "fontFamily": "$font/code",
-                              "fontSize": 12,
-                              "fontWeight": "400",
-                              "lineHeight": 1.4,
-                              "content": "Nov 3, 2022"
-                            },
+                              "type": "icon",
+                              "id": "v7QU4Q",
+                              "name": "Icon chevron-up",
+                              "width": 18,
+                              "height": 18,
+                              "library": "feather",
+                              "icon": "chevron-up",
+                              "fill": "$color/brand/ink"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "AAbDa",
+                          "name": "Row Kubernetes To The Cloud With",
+                          "width": "fill_container",
+                          "stroke": "$color/border/hairline",
+                          "strokeAlignment": "inner",
+                          "gap": 20,
+                          "padding": [
+                            16,
+                            0
+                          ],
+                          "alignItems": "center",
+                          "children": [
                             {
                               "type": "frame",
-                              "id": "k5TUZ6",
-                              "name": "Wrapped tags",
+                              "id": "w6Tkhl",
+                              "name": "Row text",
                               "width": "fill_container",
                               "layout": "vertical",
-                              "gap": 8,
+                              "gap": 6,
                               "children": [
                                 {
+                                  "type": "text",
+                                  "id": "fUkWx",
+                                  "name": "Article title",
+                                  "width": "fill_container",
+                                  "fill": "$color/brand/ink",
+                                  "fontFamily": "$font/display",
+                                  "fontSize": 14,
+                                  "fontWeight": "500",
+                                  "lineHeight": 1.35,
+                                  "content": "Kubernetes To The Cloud With AWS: Deploying a Node.js App to EKS",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "r0o7MW",
+                                  "name": "Article date",
+                                  "fill": "$color/text/body",
+                                  "fontFamily": "$font/code",
+                                  "fontSize": 12,
+                                  "fontWeight": "400",
+                                  "lineHeight": 1.4,
+                                  "content": "Mar 19"
+                                },
+                                {
                                   "type": "frame",
-                                  "id": "n8uRW",
+                                  "id": "k8AMa",
                                   "name": "Article tags",
                                   "width": "fill_container",
                                   "gap": 8,
@@ -16505,8 +16356,8 @@
                                   "children": [
                                     {
                                       "type": "frame",
-                                      "id": "swI0Y",
-                                      "name": "Adam the Automator company tag",
+                                      "id": "hn4v7",
+                                      "name": "Okta company tag",
                                       "stroke": "$color/border/hairline",
                                       "strokeWidth": 0.5,
                                       "strokeAlignment": "inner",
@@ -16519,33 +16370,60 @@
                                       "children": [
                                         {
                                           "type": "rectangle",
-                                          "id": "bBCXZ",
-                                          "name": "Adam the Automator logo",
+                                          "id": "dy9ac",
+                                          "name": "Okta logo",
                                           "width": 14,
                                           "height": 14,
                                           "fill": {
                                             "type": "image",
                                             "enabled": true,
-                                            "url": "images/publisher-adam-the-automator.png",
+                                            "url": "images/publisher-okta-icon.png",
                                             "mode": "contain"
                                           }
                                         },
                                         {
                                           "type": "text",
-                                          "id": "p1vZzt",
-                                          "name": "Adam the Automator label",
+                                          "id": "KJQqn",
+                                          "name": "Okta label",
                                           "fill": "$color/text/body",
                                           "fontFamily": "$font/display",
                                           "fontSize": 12,
                                           "fontWeight": "400",
                                           "lineHeight": 1.5,
-                                          "content": "Adam the Automator"
+                                          "content": "Okta"
                                         }
                                       ]
                                     },
                                     {
                                       "type": "frame",
-                                      "id": "m5Q0Xd",
+                                      "id": "rKDCG",
+                                      "name": "Kubernetes tag",
+                                      "stroke": "$color/border/hairline",
+                                      "strokeWidth": 0.5,
+                                      "strokeAlignment": "inner",
+                                      "gap": 6,
+                                      "padding": [
+                                        2.5,
+                                        7.5
+                                      ],
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "qYPA7",
+                                          "name": "Kubernetes label",
+                                          "fill": "$color/text/body",
+                                          "fontFamily": "$font/display",
+                                          "fontSize": 12,
+                                          "fontWeight": "400",
+                                          "lineHeight": 1.5,
+                                          "content": "Kubernetes"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "G70m4Z",
                                       "name": "AWS tag",
                                       "stroke": "$color/border/hairline",
                                       "strokeWidth": 0.5,
@@ -16559,7 +16437,7 @@
                                       "children": [
                                         {
                                           "type": "text",
-                                          "id": "N0nvII",
+                                          "id": "Rr0Js",
                                           "name": "AWS label",
                                           "fill": "$color/text/body",
                                           "fontFamily": "$font/display",
@@ -16569,97 +16447,6 @@
                                           "content": "AWS"
                                         }
                                       ]
-                                    },
-                                    {
-                                      "type": "frame",
-                                      "id": "GETdc",
-                                      "name": "CodeDeploy tag",
-                                      "stroke": "$color/border/hairline",
-                                      "strokeWidth": 0.5,
-                                      "strokeAlignment": "inner",
-                                      "gap": 6,
-                                      "padding": [
-                                        2.5,
-                                        7.5
-                                      ],
-                                      "alignItems": "center",
-                                      "children": [
-                                        {
-                                          "type": "text",
-                                          "id": "Ra3uI",
-                                          "name": "CodeDeploy label",
-                                          "fill": "$color/text/body",
-                                          "fontFamily": "$font/display",
-                                          "fontSize": 12,
-                                          "fontWeight": "400",
-                                          "lineHeight": 1.5,
-                                          "content": "CodeDeploy"
-                                        }
-                                      ]
-                                    },
-                                    {
-                                      "type": "frame",
-                                      "id": "QGAzH",
-                                      "name": "Cloud tag",
-                                      "stroke": "$color/border/hairline",
-                                      "strokeWidth": 0.5,
-                                      "strokeAlignment": "inner",
-                                      "gap": 6,
-                                      "padding": [
-                                        2.5,
-                                        7.5
-                                      ],
-                                      "alignItems": "center",
-                                      "children": [
-                                        {
-                                          "type": "text",
-                                          "id": "T12iIq",
-                                          "name": "Cloud label",
-                                          "fill": "$color/text/body",
-                                          "fontFamily": "$font/display",
-                                          "fontSize": 12,
-                                          "fontWeight": "400",
-                                          "lineHeight": 1.5,
-                                          "content": "Cloud"
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "JtpuO",
-                                  "name": "Article tags",
-                                  "width": "fill_container",
-                                  "gap": 8,
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "frame",
-                                      "id": "UeItp",
-                                      "name": "EC2 Instances tag",
-                                      "stroke": "$color/border/hairline",
-                                      "strokeWidth": 0.5,
-                                      "strokeAlignment": "inner",
-                                      "gap": 6,
-                                      "padding": [
-                                        2.5,
-                                        7.5
-                                      ],
-                                      "alignItems": "center",
-                                      "children": [
-                                        {
-                                          "type": "text",
-                                          "id": "AY2zh",
-                                          "name": "EC2 Instances label",
-                                          "fill": "$color/text/body",
-                                          "fontFamily": "$font/display",
-                                          "fontSize": 12,
-                                          "fontWeight": "400",
-                                          "lineHeight": 1.5,
-                                          "content": "EC2 Instances"
-                                        }
-                                      ]
                                     }
                                   ]
                                 }
@@ -16671,243 +16458,338 @@
                     },
                     {
                       "type": "frame",
-                      "id": "lNpcu",
-                      "name": "Row Extracting Content with AWS ",
+                      "id": "Q1zq63",
+                      "name": "Year group 2022",
                       "width": "fill_container",
-                      "stroke": "$color/border/hairline",
-                      "strokeWidth": {
-                        "bottom": 0.5
-                      },
-                      "strokeAlignment": "inner",
-                      "gap": 20,
-                      "padding": [
-                        16,
-                        0
-                      ],
-                      "alignItems": "center",
+                      "layout": "vertical",
                       "children": [
                         {
                           "type": "frame",
-                          "id": "st9Nh",
-                          "name": "Row text",
+                          "id": "wnNGd",
+                          "name": "Year heading 2022",
                           "width": "fill_container",
-                          "layout": "vertical",
-                          "gap": 6,
+                          "height": 47,
+                          "stroke": "$color/brand/ink",
+                          "strokeWidth": {
+                            "bottom": 1
+                          },
+                          "strokeAlignment": "inner",
+                          "padding": [
+                            0,
+                            0,
+                            1,
+                            0
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
                           "children": [
                             {
                               "type": "text",
-                              "id": "bGgKm",
-                              "name": "Article title",
-                              "width": "fill_container",
+                              "id": "UccfO",
+                              "name": "Year label",
                               "fill": "$color/brand/ink",
                               "fontFamily": "$font/display",
-                              "fontSize": 14,
-                              "fontWeight": "500",
-                              "lineHeight": 1.35,
-                              "content": "Extracting Content with AWS OCR Service Textract",
-                              "textGrowth": "fixed-width"
+                              "fontSize": 18,
+                              "fontWeight": "700",
+                              "letterSpacing": -0.36,
+                              "lineHeight": 1.1,
+                              "content": "2022"
                             },
                             {
-                              "type": "text",
-                              "id": "xxvNy",
-                              "name": "Article date",
-                              "fill": "$color/text/body",
-                              "fontFamily": "$font/code",
-                              "fontSize": 12,
-                              "fontWeight": "400",
-                              "lineHeight": 1.4,
-                              "content": "Apr 20, 2022"
-                            },
-                            {
-                              "type": "frame",
-                              "id": "G77NOT",
-                              "name": "Article tags",
-                              "width": "fill_container",
-                              "gap": 8,
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "VcQcF",
-                                  "name": "Adam the Automator company tag",
-                                  "stroke": "$color/border/hairline",
-                                  "strokeWidth": 0.5,
-                                  "strokeAlignment": "inner",
-                                  "gap": 6,
-                                  "padding": [
-                                    2.5,
-                                    7.5
-                                  ],
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "rectangle",
-                                      "id": "aJRUv",
-                                      "name": "Adam the Automator logo",
-                                      "width": 14,
-                                      "height": 14,
-                                      "fill": {
-                                        "type": "image",
-                                        "enabled": true,
-                                        "url": "images/publisher-adam-the-automator.png",
-                                        "mode": "contain"
-                                      }
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "Jk8Ok",
-                                      "name": "Adam the Automator label",
-                                      "fill": "$color/text/body",
-                                      "fontFamily": "$font/display",
-                                      "fontSize": 12,
-                                      "fontWeight": "400",
-                                      "lineHeight": 1.5,
-                                      "content": "Adam the Automator"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "xGAKz",
-                                  "name": "AWS tag",
-                                  "stroke": "$color/border/hairline",
-                                  "strokeWidth": 0.5,
-                                  "strokeAlignment": "inner",
-                                  "gap": 6,
-                                  "padding": [
-                                    2.5,
-                                    7.5
-                                  ],
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "C3l4Em",
-                                      "name": "AWS label",
-                                      "fill": "$color/text/body",
-                                      "fontFamily": "$font/display",
-                                      "fontSize": 12,
-                                      "fontWeight": "400",
-                                      "lineHeight": 1.5,
-                                      "content": "AWS"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "Zz146",
-                                  "name": "Cloud tag",
-                                  "stroke": "$color/border/hairline",
-                                  "strokeWidth": 0.5,
-                                  "strokeAlignment": "inner",
-                                  "gap": 6,
-                                  "padding": [
-                                    2.5,
-                                    7.5
-                                  ],
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "VVh7W",
-                                      "name": "Cloud label",
-                                      "fill": "$color/text/body",
-                                      "fontFamily": "$font/display",
-                                      "fontSize": 12,
-                                      "fontWeight": "400",
-                                      "lineHeight": 1.5,
-                                      "content": "Cloud"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "D30dYO",
-                                  "name": "OCR tag",
-                                  "stroke": "$color/border/hairline",
-                                  "strokeWidth": 0.5,
-                                  "strokeAlignment": "inner",
-                                  "gap": 6,
-                                  "padding": [
-                                    2.5,
-                                    7.5
-                                  ],
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "SPluM",
-                                      "name": "OCR label",
-                                      "fill": "$color/text/body",
-                                      "fontFamily": "$font/display",
-                                      "fontSize": 12,
-                                      "fontWeight": "400",
-                                      "lineHeight": 1.5,
-                                      "content": "OCR"
-                                    }
-                                  ]
-                                }
-                              ]
+                              "type": "icon",
+                              "id": "dc4WF",
+                              "name": "Icon chevron-up",
+                              "width": 18,
+                              "height": 18,
+                              "library": "feather",
+                              "icon": "chevron-up",
+                              "fill": "$color/brand/ink"
                             }
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "iRFXN",
-                      "name": "Row How to Leverage AWS PowerShe",
-                      "width": "fill_container",
-                      "gap": 20,
-                      "padding": [
-                        16,
-                        0
-                      ],
-                      "alignItems": "center",
-                      "children": [
+                        },
                         {
                           "type": "frame",
-                          "id": "iFXzD",
-                          "name": "Row text",
+                          "id": "btGTQ",
+                          "name": "Row Getting Started with AWS Cod",
                           "width": "fill_container",
-                          "layout": "vertical",
-                          "gap": 6,
+                          "stroke": "$color/border/hairline",
+                          "strokeWidth": {
+                            "bottom": 0.5
+                          },
+                          "strokeAlignment": "inner",
+                          "gap": 20,
+                          "padding": [
+                            16,
+                            0
+                          ],
+                          "alignItems": "center",
                           "children": [
                             {
-                              "type": "text",
-                              "id": "T75pN",
-                              "name": "Article title",
-                              "width": "fill_container",
-                              "fill": "$color/brand/ink",
-                              "fontFamily": "$font/display",
-                              "fontSize": 14,
-                              "fontWeight": "500",
-                              "lineHeight": 1.35,
-                              "content": "How to Leverage AWS PowerShell Commands for Automation",
-                              "textGrowth": "fixed-width"
-                            },
-                            {
-                              "type": "text",
-                              "id": "iHjbG",
-                              "name": "Article date",
-                              "fill": "$color/text/body",
-                              "fontFamily": "$font/code",
-                              "fontSize": 12,
-                              "fontWeight": "400",
-                              "lineHeight": 1.4,
-                              "content": "Apr 5, 2022"
-                            },
-                            {
                               "type": "frame",
-                              "id": "ocsCX",
-                              "name": "Wrapped tags",
+                              "id": "rnVBh",
+                              "name": "Row text",
                               "width": "fill_container",
                               "layout": "vertical",
-                              "gap": 8,
+                              "gap": 6,
                               "children": [
                                 {
+                                  "type": "text",
+                                  "id": "e34eAV",
+                                  "name": "Article title",
+                                  "width": "fill_container",
+                                  "fill": "$color/brand/ink",
+                                  "fontFamily": "$font/display",
+                                  "fontSize": 14,
+                                  "fontWeight": "500",
+                                  "lineHeight": 1.35,
+                                  "content": "Getting Started with AWS CodeDeploy",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "fqSuK",
+                                  "name": "Article date",
+                                  "fill": "$color/text/body",
+                                  "fontFamily": "$font/code",
+                                  "fontSize": 12,
+                                  "fontWeight": "400",
+                                  "lineHeight": 1.4,
+                                  "content": "Nov 3"
+                                },
+                                {
                                   "type": "frame",
-                                  "id": "f3n2Pw",
+                                  "id": "k5TUZ6",
+                                  "name": "Wrapped tags",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 8,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "n8uRW",
+                                      "name": "Article tags",
+                                      "width": "fill_container",
+                                      "gap": 8,
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "swI0Y",
+                                          "name": "Adam the Automator company tag",
+                                          "stroke": "$color/border/hairline",
+                                          "strokeWidth": 0.5,
+                                          "strokeAlignment": "inner",
+                                          "gap": 6,
+                                          "padding": [
+                                            2.5,
+                                            7.5
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "rectangle",
+                                              "id": "bBCXZ",
+                                              "name": "Adam the Automator logo",
+                                              "width": 14,
+                                              "height": 14,
+                                              "fill": {
+                                                "type": "image",
+                                                "enabled": true,
+                                                "url": "images/publisher-adam-the-automator.png",
+                                                "mode": "contain"
+                                              }
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "p1vZzt",
+                                              "name": "Adam the Automator label",
+                                              "fill": "$color/text/body",
+                                              "fontFamily": "$font/display",
+                                              "fontSize": 12,
+                                              "fontWeight": "400",
+                                              "lineHeight": 1.5,
+                                              "content": "Adam the Automator"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "m5Q0Xd",
+                                          "name": "AWS tag",
+                                          "stroke": "$color/border/hairline",
+                                          "strokeWidth": 0.5,
+                                          "strokeAlignment": "inner",
+                                          "gap": 6,
+                                          "padding": [
+                                            2.5,
+                                            7.5
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "N0nvII",
+                                              "name": "AWS label",
+                                              "fill": "$color/text/body",
+                                              "fontFamily": "$font/display",
+                                              "fontSize": 12,
+                                              "fontWeight": "400",
+                                              "lineHeight": 1.5,
+                                              "content": "AWS"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "GETdc",
+                                          "name": "CodeDeploy tag",
+                                          "stroke": "$color/border/hairline",
+                                          "strokeWidth": 0.5,
+                                          "strokeAlignment": "inner",
+                                          "gap": 6,
+                                          "padding": [
+                                            2.5,
+                                            7.5
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "Ra3uI",
+                                              "name": "CodeDeploy label",
+                                              "fill": "$color/text/body",
+                                              "fontFamily": "$font/display",
+                                              "fontSize": 12,
+                                              "fontWeight": "400",
+                                              "lineHeight": 1.5,
+                                              "content": "CodeDeploy"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "QGAzH",
+                                          "name": "Cloud tag",
+                                          "stroke": "$color/border/hairline",
+                                          "strokeWidth": 0.5,
+                                          "strokeAlignment": "inner",
+                                          "gap": 6,
+                                          "padding": [
+                                            2.5,
+                                            7.5
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "T12iIq",
+                                              "name": "Cloud label",
+                                              "fill": "$color/text/body",
+                                              "fontFamily": "$font/display",
+                                              "fontSize": 12,
+                                              "fontWeight": "400",
+                                              "lineHeight": 1.5,
+                                              "content": "Cloud"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "JtpuO",
+                                      "name": "Article tags",
+                                      "width": "fill_container",
+                                      "gap": 8,
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "UeItp",
+                                          "name": "EC2 Instances tag",
+                                          "stroke": "$color/border/hairline",
+                                          "strokeWidth": 0.5,
+                                          "strokeAlignment": "inner",
+                                          "gap": 6,
+                                          "padding": [
+                                            2.5,
+                                            7.5
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "AY2zh",
+                                              "name": "EC2 Instances label",
+                                              "fill": "$color/text/body",
+                                              "fontFamily": "$font/display",
+                                              "fontSize": 12,
+                                              "fontWeight": "400",
+                                              "lineHeight": 1.5,
+                                              "content": "EC2 Instances"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "lNpcu",
+                          "name": "Row Extracting Content with AWS ",
+                          "width": "fill_container",
+                          "stroke": "$color/border/hairline",
+                          "strokeWidth": {
+                            "bottom": 0.5
+                          },
+                          "strokeAlignment": "inner",
+                          "gap": 20,
+                          "padding": [
+                            16,
+                            0
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "st9Nh",
+                              "name": "Row text",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "bGgKm",
+                                  "name": "Article title",
+                                  "width": "fill_container",
+                                  "fill": "$color/brand/ink",
+                                  "fontFamily": "$font/display",
+                                  "fontSize": 14,
+                                  "fontWeight": "500",
+                                  "lineHeight": 1.35,
+                                  "content": "Extracting Content with AWS OCR Service Textract",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "xxvNy",
+                                  "name": "Article date",
+                                  "fill": "$color/text/body",
+                                  "fontFamily": "$font/code",
+                                  "fontSize": 12,
+                                  "fontWeight": "400",
+                                  "lineHeight": 1.4,
+                                  "content": "Apr 20"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "G77NOT",
                                   "name": "Article tags",
                                   "width": "fill_container",
                                   "gap": 8,
@@ -16915,7 +16797,7 @@
                                   "children": [
                                     {
                                       "type": "frame",
-                                      "id": "GtCS5",
+                                      "id": "VcQcF",
                                       "name": "Adam the Automator company tag",
                                       "stroke": "$color/border/hairline",
                                       "strokeWidth": 0.5,
@@ -16929,7 +16811,7 @@
                                       "children": [
                                         {
                                           "type": "rectangle",
-                                          "id": "Zg9T3",
+                                          "id": "aJRUv",
                                           "name": "Adam the Automator logo",
                                           "width": 14,
                                           "height": 14,
@@ -16942,7 +16824,7 @@
                                         },
                                         {
                                           "type": "text",
-                                          "id": "gvgD6",
+                                          "id": "Jk8Ok",
                                           "name": "Adam the Automator label",
                                           "fill": "$color/text/body",
                                           "fontFamily": "$font/display",
@@ -16955,7 +16837,7 @@
                                     },
                                     {
                                       "type": "frame",
-                                      "id": "jMTzI",
+                                      "id": "xGAKz",
                                       "name": "AWS tag",
                                       "stroke": "$color/border/hairline",
                                       "strokeWidth": 0.5,
@@ -16969,7 +16851,7 @@
                                       "children": [
                                         {
                                           "type": "text",
-                                          "id": "nISk5",
+                                          "id": "C3l4Em",
                                           "name": "AWS label",
                                           "fill": "$color/text/body",
                                           "fontFamily": "$font/display",
@@ -16982,34 +16864,7 @@
                                     },
                                     {
                                       "type": "frame",
-                                      "id": "w6C17",
-                                      "name": "PowerShell tag",
-                                      "stroke": "$color/border/hairline",
-                                      "strokeWidth": 0.5,
-                                      "strokeAlignment": "inner",
-                                      "gap": 6,
-                                      "padding": [
-                                        2.5,
-                                        7.5
-                                      ],
-                                      "alignItems": "center",
-                                      "children": [
-                                        {
-                                          "type": "text",
-                                          "id": "kxFT8",
-                                          "name": "PowerShell label",
-                                          "fill": "$color/text/body",
-                                          "fontFamily": "$font/display",
-                                          "fontSize": 12,
-                                          "fontWeight": "400",
-                                          "lineHeight": 1.5,
-                                          "content": "PowerShell"
-                                        }
-                                      ]
-                                    },
-                                    {
-                                      "type": "frame",
-                                      "id": "XxNxO",
+                                      "id": "Zz146",
                                       "name": "Cloud tag",
                                       "stroke": "$color/border/hairline",
                                       "strokeWidth": 0.5,
@@ -17023,7 +16878,7 @@
                                       "children": [
                                         {
                                           "type": "text",
-                                          "id": "gpdOc",
+                                          "id": "VVh7W",
                                           "name": "Cloud label",
                                           "fill": "$color/text/body",
                                           "fontFamily": "$font/display",
@@ -17033,21 +16888,11 @@
                                           "content": "Cloud"
                                         }
                                       ]
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "wpZGX",
-                                  "name": "Article tags",
-                                  "width": "fill_container",
-                                  "gap": 8,
-                                  "alignItems": "center",
-                                  "children": [
+                                    },
                                     {
                                       "type": "frame",
-                                      "id": "z8wYZE",
-                                      "name": "Automation tag",
+                                      "id": "D30dYO",
+                                      "name": "OCR tag",
                                       "stroke": "$color/border/hairline",
                                       "strokeWidth": 0.5,
                                       "strokeAlignment": "inner",
@@ -17060,14 +16905,240 @@
                                       "children": [
                                         {
                                           "type": "text",
-                                          "id": "X5fzM",
-                                          "name": "Automation label",
+                                          "id": "SPluM",
+                                          "name": "OCR label",
                                           "fill": "$color/text/body",
                                           "fontFamily": "$font/display",
                                           "fontSize": 12,
                                           "fontWeight": "400",
                                           "lineHeight": 1.5,
-                                          "content": "Automation"
+                                          "content": "OCR"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "iRFXN",
+                          "name": "Row How to Leverage AWS PowerShe",
+                          "width": "fill_container",
+                          "gap": 20,
+                          "padding": [
+                            16,
+                            0
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "iFXzD",
+                              "name": "Row text",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "T75pN",
+                                  "name": "Article title",
+                                  "width": "fill_container",
+                                  "fill": "$color/brand/ink",
+                                  "fontFamily": "$font/display",
+                                  "fontSize": 14,
+                                  "fontWeight": "500",
+                                  "lineHeight": 1.35,
+                                  "content": "How to Leverage AWS PowerShell Commands for Automation",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "iHjbG",
+                                  "name": "Article date",
+                                  "fill": "$color/text/body",
+                                  "fontFamily": "$font/code",
+                                  "fontSize": 12,
+                                  "fontWeight": "400",
+                                  "lineHeight": 1.4,
+                                  "content": "Apr 5"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "ocsCX",
+                                  "name": "Wrapped tags",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 8,
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "f3n2Pw",
+                                      "name": "Article tags",
+                                      "width": "fill_container",
+                                      "gap": 8,
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "GtCS5",
+                                          "name": "Adam the Automator company tag",
+                                          "stroke": "$color/border/hairline",
+                                          "strokeWidth": 0.5,
+                                          "strokeAlignment": "inner",
+                                          "gap": 6,
+                                          "padding": [
+                                            2.5,
+                                            7.5
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "rectangle",
+                                              "id": "Zg9T3",
+                                              "name": "Adam the Automator logo",
+                                              "width": 14,
+                                              "height": 14,
+                                              "fill": {
+                                                "type": "image",
+                                                "enabled": true,
+                                                "url": "images/publisher-adam-the-automator.png",
+                                                "mode": "contain"
+                                              }
+                                            },
+                                            {
+                                              "type": "text",
+                                              "id": "gvgD6",
+                                              "name": "Adam the Automator label",
+                                              "fill": "$color/text/body",
+                                              "fontFamily": "$font/display",
+                                              "fontSize": 12,
+                                              "fontWeight": "400",
+                                              "lineHeight": 1.5,
+                                              "content": "Adam the Automator"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "jMTzI",
+                                          "name": "AWS tag",
+                                          "stroke": "$color/border/hairline",
+                                          "strokeWidth": 0.5,
+                                          "strokeAlignment": "inner",
+                                          "gap": 6,
+                                          "padding": [
+                                            2.5,
+                                            7.5
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "nISk5",
+                                              "name": "AWS label",
+                                              "fill": "$color/text/body",
+                                              "fontFamily": "$font/display",
+                                              "fontSize": 12,
+                                              "fontWeight": "400",
+                                              "lineHeight": 1.5,
+                                              "content": "AWS"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "w6C17",
+                                          "name": "PowerShell tag",
+                                          "stroke": "$color/border/hairline",
+                                          "strokeWidth": 0.5,
+                                          "strokeAlignment": "inner",
+                                          "gap": 6,
+                                          "padding": [
+                                            2.5,
+                                            7.5
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "kxFT8",
+                                              "name": "PowerShell label",
+                                              "fill": "$color/text/body",
+                                              "fontFamily": "$font/display",
+                                              "fontSize": 12,
+                                              "fontWeight": "400",
+                                              "lineHeight": 1.5,
+                                              "content": "PowerShell"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "type": "frame",
+                                          "id": "XxNxO",
+                                          "name": "Cloud tag",
+                                          "stroke": "$color/border/hairline",
+                                          "strokeWidth": 0.5,
+                                          "strokeAlignment": "inner",
+                                          "gap": 6,
+                                          "padding": [
+                                            2.5,
+                                            7.5
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "gpdOc",
+                                              "name": "Cloud label",
+                                              "fill": "$color/text/body",
+                                              "fontFamily": "$font/display",
+                                              "fontSize": 12,
+                                              "fontWeight": "400",
+                                              "lineHeight": 1.5,
+                                              "content": "Cloud"
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "wpZGX",
+                                      "name": "Article tags",
+                                      "width": "fill_container",
+                                      "gap": 8,
+                                      "alignItems": "center",
+                                      "children": [
+                                        {
+                                          "type": "frame",
+                                          "id": "z8wYZE",
+                                          "name": "Automation tag",
+                                          "stroke": "$color/border/hairline",
+                                          "strokeWidth": 0.5,
+                                          "strokeAlignment": "inner",
+                                          "gap": 6,
+                                          "padding": [
+                                            2.5,
+                                            7.5
+                                          ],
+                                          "alignItems": "center",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "id": "X5fzM",
+                                              "name": "Automation label",
+                                              "fill": "$color/text/body",
+                                              "fontFamily": "$font/display",
+                                              "fontSize": 12,
+                                              "fontWeight": "400",
+                                              "lineHeight": 1.5,
+                                              "content": "Automation"
+                                            }
+                                          ]
                                         }
                                       ]
                                     }
@@ -17078,32 +17149,6 @@
                           ]
                         }
                       ]
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "swucD",
-                  "name": "See all results",
-                  "width": "fill_container",
-                  "height": 52,
-                  "gap": 10,
-                  "padding": [
-                    0,
-                    16
-                  ],
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "z66Fn",
-                      "name": "See all label",
-                      "fill": "$color/brand/teal",
-                      "fontFamily": "$font/display",
-                      "fontSize": 14,
-                      "fontWeight": "500",
-                      "lineHeight": 1.5,
-                      "content": "See all 5 articles"
                     }
                   ]
                 }
@@ -17885,7 +17930,7 @@
           "name": "Behaviour · Search on desktop",
           "width": 1440,
           "height": 260,
-          "content": "Search on desktop\n• The page below the field is dimmed (ink at 45%) while search is in use. The header and the cream strip stay bright.\n• Results are the same rows as the article list, with the year in the date. Matching words are not highlighted.\n• The list scrolls inside the panel. The up and down keys move the selection and Enter opens it. Esc clears the text, and pressed again it closes search.\n• Clicking a topic or company on the left filters the article list."
+          "content": "Search on desktop\n• The results panel opens from the second letter.\n• The page below the field is dimmed (ink at 45%) while search is in use. The header and the cream strip stay bright.\n• Results are the same rows as the article list, with the year in the date. Matching words are not highlighted.\n• The list scrolls inside the panel. The up and down keys move the selection and Enter opens it. Esc clears the text, and pressed again it closes search.\n• Clicking a topic or company on the left filters the article list."
         },
         {
           "type": "note",
@@ -17895,7 +17940,7 @@
           "name": "Behaviour · Mobile",
           "width": 900,
           "height": 260,
-          "content": "Mobile\n• Tapping the search field opens the search screen; Filter opens the filter sheet. Both fill the screen.\n• Rows show no excerpt.\n• Borders are 0.5px, except the search line and the year headings (1px)."
+          "content": "Mobile\n• Typing in the search field filters the list on this page (see C · Search typing · Mobile 390). Filter opens the filter sheet, which fills the screen.\n• The featured article has no image. Tablets below 1024px use this layout too.\n• Rows show no excerpt.\n• Borders are 0.5px, except the search line and the year headings (1px)."
         },
         {
           "type": "note",
@@ -17905,7 +17950,7 @@
           "name": "Behaviour · Search on mobile",
           "width": 390,
           "height": 260,
-          "content": "Search on mobile shows up to four articles. \"See all\" closes the screen and filters the list. The keyboard is the phone's own."
+          "content": "Search on mobile\n• The header stays. There is no overlay and no results panel.\n• Opening search hides the featured article. From two letters, the list shows only matching articles, titled with the search.\n• Nothing found: \"No articles found.\"\n• The X cancels the search and brings the page back. The keyboard is the phone's own."
         }
       ]
     },

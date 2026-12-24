@@ -112,7 +112,7 @@ describe("BlogIndex list", () => {
     ])
 
     fireEvent.click(sidebar.getByRole("button", { name: /^Adam/ }))
-    expect(screen.getByText("No articles match these filters.")).toBeVisible()
+    expect(screen.getByText("No articles found.")).toBeVisible()
 
     fireEvent.click(screen.getByRole("button", { name: "Show all articles" }))
     expect(rows()).toHaveLength(3)
@@ -169,7 +169,7 @@ describe("desktop search", () => {
   it("moves through the results with the arrow keys and opens one with Enter", () => {
     const { field } = setup()
     fireEvent.focus(field)
-    type(field, "e")
+    type(field, "in")
     const options = screen.getAllByRole("option")
     expect(options[0]).toHaveAttribute("aria-selected", "true")
 
@@ -219,10 +219,19 @@ describe("desktop search", () => {
 
   it("wraps from the first result to the last", () => {
     const { field } = setup()
-    type(field, "e")
+    type(field, "in")
     fireEvent.keyDown(field, { key: "ArrowUp" })
     const options = screen.getAllByRole("option")
     expect(options[options.length - 1]).toHaveAttribute("aria-selected", "true")
+  })
+
+  it("opens the results from the second letter", () => {
+    const { field } = setup()
+    type(field, "a")
+    expect(field).toHaveAttribute("aria-expanded", "false")
+    expect(screen.queryAllByRole("option")).toHaveLength(0)
+    type(field, "aw")
+    expect(field).toHaveAttribute("aria-expanded", "true")
   })
 
   it("clears with Escape", () => {
@@ -242,35 +251,69 @@ describe("desktop search", () => {
 })
 
 describe("mobile", () => {
-  const open = (name: RegExp) =>
-    fireEvent.click(screen.getByRole("button", { name }))
-
-  it("filters the list with every match from the search screen", () => {
+  const openSearch = () => {
     setup()
-    open(/^Find an article$/)
-    const dialog = within(screen.getByRole("dialog"))
-    type(dialog.getByRole("textbox"), "aws")
-    fireEvent.click(dialog.getByRole("button", { name: "See all 2 articles" }))
+    const field = screen.getByRole("textbox", { name: "Search articles" })
+    act(() => field.focus())
+    return field
+  }
+  const cancel = () => screen.queryByRole("button", { name: "Cancel search" })
+  const hero = () =>
+    screen.getByRole("article").closest("div[class*='max-w']") as HTMLElement
 
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
-    expect(screen.getByRole("heading", { name: "“aws”" })).toBeVisible()
+  it("filters the list while typing, from the second letter", () => {
+    const field = openSearch()
+    type(field, "a ")
+    expect(screen.getByRole("heading", { name: "All articles" })).toBeVisible()
+
+    type(field, "aw")
+    expect(screen.getByRole("heading", { name: "“aw”" })).toBeVisible()
     expect(rows()).toHaveLength(2)
   })
 
-  it("leaves the list alone when the search is cancelled", () => {
-    setup()
-    open(/^Find an article$/)
-    const dialog = within(screen.getByRole("dialog"))
-    type(dialog.getByRole("textbox"), "aws")
-    fireEvent.click(dialog.getByRole("button", { name: "Cancel" }))
+  it("hides the featured article until the search is cancelled", () => {
+    const field = openSearch()
+    expect(hero()).toHaveClass("hidden", "lg:flex")
+    type(field, "aws")
+    act(() => field.blur())
+    expect(hero()).toHaveClass("hidden", "lg:flex")
 
+    fireEvent.click(cancel()!)
+    expect(hero()).not.toHaveClass("hidden")
+    expect(cancel()).toBeNull()
+    expect(field).toHaveValue("")
     expect(screen.getByRole("heading", { name: "All articles" })).toBeVisible()
-    expect(screen.getByRole("combobox")).toHaveValue("")
+    expect(window.location.search).toBe("")
+  })
+
+  it("saves and counts a search when the typing is done", () => {
+    const field = openSearch()
+    type(field, "aw")
+    type(field, "aws")
+    expect(window.location.search).toBe("")
+    expect(trackEvent).not.toHaveBeenCalled()
+
+    fireEvent.submit(field)
+    expect(field).not.toHaveFocus()
+    expect(window.location.search).toBe("?q=aws")
+    act(() => field.focus())
+    act(() => field.blur())
+    expect(trackEvent).toHaveBeenCalledTimes(1)
+    expect(trackEvent).toHaveBeenCalledWith("blog_filter", {
+      filter_type: "search",
+      filter_value: "aws",
+      filter_action: "add",
+    })
+  })
+
+  it("says when nothing matches", () => {
+    type(openSearch(), "zzz")
+    expect(screen.getByRole("status")).toHaveTextContent("No articles found.")
   })
 
   it("counts the results in the filter sheet as they change", () => {
     setup()
-    open(/^Filter$/)
+    fireEvent.click(screen.getByRole("button", { name: /^Filter$/ }))
     const dialog = within(screen.getByRole("dialog"))
     fireEvent.click(dialog.getByRole("button", { name: /^AWS/ }))
     fireEvent.click(dialog.getByRole("button", { name: "Show 2 articles" }))
