@@ -18930,19 +18930,19 @@
               },
               "descendants": {
                 "ErfRm": {
-                  "width": 1280
+                  "width": 1200
                 },
                 "hGUcX": {
-                  "width": 1280
+                  "width": 1200
                 },
                 "LTZMY": {
-                  "width": 1280
+                  "width": 1200
                 },
                 "H0MvI": {
-                  "width": 1280
+                  "width": 1200
                 },
                 "hL2xY": {
-                  "width": 1280
+                  "width": 1200
                 }
               }
             }
@@ -19346,19 +19346,19 @@
               },
               "descendants": {
                 "ErfRm": {
-                  "width": 1280
+                  "width": 1200
                 },
                 "hGUcX": {
-                  "width": 1280
+                  "width": 1200
                 },
                 "LTZMY": {
-                  "width": 1280
+                  "width": 1200
                 },
                 "H0MvI": {
-                  "width": 1280
+                  "width": 1200
                 },
                 "hL2xY": {
-                  "width": 1280
+                  "width": 1200
                 }
               }
             }
@@ -21148,9 +21148,9 @@
               "x": 40,
               "y": 760,
               "name": "Footer",
-              "context": "Site footer, big-wordmark design (explorations board variant C, adapted in code). Code: apps/frontend/src/components/Footer/index.tsx, rendered on Home, /history and /projects.\n\nContent (Sanity → Site settings, one document):\n• The sign-off text is the Footer sign-off field (shown here: &amp;#39;Crafted with love and optimism for over&amp;#39;).\n• The &amp;#39;N years&amp;#39; that follows is worked out from the Career start date field (full years, &amp;#39;1 year&amp;#39; when singular), so it updates on its own.\n• Until that document is filled in, the footer shows the copy above with 6 years.\n• Links, socials, © and &amp;#39;Back to top&amp;#39; stay in code.\n\nBehaviour:\n• &amp;#39;N years&amp;#39; in the sign-off links to /history.\n• Pages: Writing → /blog, Projects → /projects. Socials: GitHub and LinkedIn open in a new tab (rel noopener noreferrer) with the 15px arrow.\n• Links underline on hover; every link and the button show a 2px white focus ring (offset 4) on keyboard focus.\n• The wordmark is decorative (aria-hidden) and sized at 13cqw of the footer&amp;#39;s content width, so it scales with the viewport and never overflows. Negative top / positive bottom margins (-0.133em / 0.047em) make the space around the letters equal the footer gap.\n• © shows the current year.\n• &amp;#39;Back to top ↑&amp;#39; smooth-scrolls the nearest scrolling ancestor (the root layout wrapper) to the top, or jumps instantly when reduced motion is on. Hover brightens it to full white.",
+              "context": "Site footer, big-wordmark design (explorations board variant C, adapted in code). Code: apps/frontend/src/components/Footer/index.tsx, rendered on Home, /history and /projects.\n\nContent (Sanity → Site settings, one document):\n• The sign-off text is the Footer sign-off field (shown here: &amp;#39;Crafted with love and optimism for over&amp;#39;).\n• The &amp;#39;N years&amp;#39; that follows is worked out from the Career start date field (full years, &amp;#39;1 year&amp;#39; when singular), so it updates on its own.\n• Until that document is filled in, the footer shows the copy above with 6 years.\n• Links, socials, © and &amp;#39;Back to top&amp;#39; stay in code.\n\nLayout:\n• The ink background is full-bleed. From 768px the content sits in the same container as Header v2: 1440px max width with 48 / 64 / 120px gutters (md / lg / xl), so their edges line up. Below 768px the gutter is 24px.\n\nBehaviour:\n• &amp;#39;N years&amp;#39; in the sign-off links to /history.\n• Pages: Writing → /blog, Projects → /projects. Socials: GitHub and LinkedIn open in a new tab (rel noopener noreferrer) with the 15px arrow.\n• Links underline on hover; every link and the button show a 2px white focus ring (offset 4) on keyboard focus.\n• The wordmark is decorative (aria-hidden) and sized at 9cqw (11cqw below 768px) of the footer&amp;#39;s content width, so it scales with the viewport and never overflows. Negative top / positive bottom margins (-0.133em / 0.047em) make the space around the letters equal the footer gap.\n• © shows the current year.\n• &amp;#39;Back to top ↑&amp;#39; smooth-scrolls the nearest scrolling ancestor (the root layout wrapper) to the top, or jumps instantly when reduced motion is on. Hover brightens it to full white.",
               "width": 1488,
-              "height": 1287,
+              "height": 1232,
               "cornerRadius": 5,
               "layout": "none",
               "reusable": {
@@ -21176,9 +21176,9 @@
                   "gap": 96,
                   "padding": [
                     112,
-                    80,
+                    120,
                     64,
-                    80
+                    120
                   ],
                   "clip": true,
                   "children": [
@@ -21195,7 +21195,7 @@
                           "type": "frame",
                           "id": "n5uJ0",
                           "name": "Sign-off",
-                          "width": 420,
+                          "width": 330,
                           "layout": "vertical",
                           "children": [
                             {
@@ -21209,7 +21209,7 @@
                                   "name": "Text Crafted with love and",
                                   "fill": "$color/text/on-dark",
                                   "fontFamily": "$font/display",
-                                  "fontSize": 28,
+                                  "fontSize": 22,
                                   "fontWeight": "300",
                                   "lineHeight": 1.25,
                                   "content": "Crafted with love and"
@@ -21227,7 +21227,7 @@
                                   "name": "Text optimism for over",
                                   "fill": "$color/text/on-dark",
                                   "fontFamily": "$font/display",
-                                  "fontSize": 28,
+                                  "fontSize": 22,
                                   "fontWeight": "300",
                                   "lineHeight": 1.25,
                                   "content": "optimism for over "
@@ -21241,10 +21241,10 @@
                                       "type": "rectangle",
                                       "id": "x5vkHA",
                                       "x": 0,
-                                      "y": 30.4,
+                                      "y": 24.6,
                                       "name": "Underline",
                                       "layoutPosition": "absolute",
-                                      "width": 100,
+                                      "width": 78,
                                       "height": 2,
                                       "fill": "$color/text/on-dark"
                                     },
@@ -21254,7 +21254,7 @@
                                       "name": "Text 6 years",
                                       "fill": "$color/text/on-dark",
                                       "fontFamily": "$font/display",
-                                      "fontSize": 28,
+                                      "fontSize": 22,
                                       "fontWeight": "300",
                                       "lineHeight": 1.25,
                                       "content": "6 years"
@@ -21290,7 +21290,7 @@
                                   "fontSize": 12,
                                   "fontWeight": "500",
                                   "letterSpacing": 0.96,
-                                  "lineHeight": 1.333,
+                                  "lineHeight": 1.5,
                                   "content": "PAGES"
                                 },
                                 {
@@ -21315,9 +21315,9 @@
                                           "name": "Label",
                                           "fill": "$color/text/on-dark",
                                           "fontFamily": "$font/display",
-                                          "fontSize": 18,
+                                          "fontSize": 16,
                                           "fontWeight": "500",
-                                          "lineHeight": 1.278,
+                                          "lineHeight": 1.5,
                                           "content": "Writing"
                                         }
                                       ]
@@ -21336,9 +21336,9 @@
                                           "name": "Label",
                                           "fill": "$color/text/on-dark",
                                           "fontFamily": "$font/display",
-                                          "fontSize": 18,
+                                          "fontSize": 16,
                                           "fontWeight": "500",
-                                          "lineHeight": 1.278,
+                                          "lineHeight": 1.5,
                                           "content": "Projects"
                                         }
                                       ]
@@ -21365,7 +21365,7 @@
                                   "fontSize": 12,
                                   "fontWeight": "500",
                                   "letterSpacing": 0.96,
-                                  "lineHeight": 1.333,
+                                  "lineHeight": 1.5,
                                   "content": "SOCIALS"
                                 },
                                 {
@@ -21390,9 +21390,9 @@
                                           "name": "Label",
                                           "fill": "$color/text/on-dark",
                                           "fontFamily": "$font/display",
-                                          "fontSize": 18,
+                                          "fontSize": 16,
                                           "fontWeight": "500",
-                                          "lineHeight": 1.278,
+                                          "lineHeight": 1.5,
                                           "content": "GitHub"
                                         },
                                         {
@@ -21417,9 +21417,9 @@
                                           "name": "Label",
                                           "fill": "$color/text/on-dark",
                                           "fontFamily": "$font/display",
-                                          "fontSize": 18,
+                                          "fontSize": 16,
                                           "fontWeight": "500",
-                                          "lineHeight": 1.278,
+                                          "lineHeight": 1.5,
                                           "content": "LinkedIn"
                                         },
                                         {
@@ -21443,21 +21443,21 @@
                       "id": "hGUcX",
                       "name": "Wordmark",
                       "width": "fill_container",
-                      "height": 152,
+                      "height": 98.7,
                       "layout": "none",
                       "children": [
                         {
                           "type": "text",
                           "id": "nvjUv",
-                          "x": -6.656,
-                          "y": -22,
+                          "x": -4.32,
+                          "y": -14.4,
                           "name": "Victory Nwani",
-                          "width": 1280,
+                          "width": 1200,
                           "fill": "$color/text/on-dark",
                           "fontFamily": "$font/display",
-                          "fontSize": 166.4,
+                          "fontSize": 108,
                           "fontWeight": "700",
-                          "letterSpacing": -6.656,
+                          "letterSpacing": -4.32,
                           "lineHeight": 1,
                           "textAlign": "center",
                           "content": "Victory Nwani",
@@ -21500,7 +21500,7 @@
                               "fontFamily": "$font/code",
                               "fontSize": 13,
                               "fontWeight": "400",
-                              "lineHeight": 1.308,
+                              "lineHeight": 1.5,
                               "content": "© 2026"
                             },
                             {
@@ -21512,7 +21512,7 @@
                               "fontFamily": "$font/code",
                               "fontSize": 13,
                               "fontWeight": "400",
-                              "lineHeight": 1.308,
+                              "lineHeight": 1.5,
                               "content": "Back to top ↑"
                             }
                           ]
@@ -21525,7 +21525,7 @@
                   "type": "frame",
                   "id": "hSDDD",
                   "x": 24,
-                  "y": 748,
+                  "y": 702,
                   "name": "Device=Mobile",
                   "width": 375,
                   "fill": "$color/brand/ink",
@@ -21566,13 +21566,13 @@
                                 {
                                   "type": "text",
                                   "id": "BPWaJ",
-                                  "name": "Text Crafted with love and",
+                                  "name": "Text Crafted with love and optimism for",
                                   "fill": "$color/text/on-dark",
                                   "fontFamily": "$font/display",
-                                  "fontSize": 22,
+                                  "fontSize": 18,
                                   "fontWeight": "300",
                                   "lineHeight": 1.25,
-                                  "content": "Crafted with love and"
+                                  "content": "Crafted with love and optimism for"
                                 }
                               ]
                             },
@@ -21584,13 +21584,13 @@
                                 {
                                   "type": "text",
                                   "id": "b89Y3a",
-                                  "name": "Text optimism for over",
+                                  "name": "Text over",
                                   "fill": "$color/text/on-dark",
                                   "fontFamily": "$font/display",
-                                  "fontSize": 22,
+                                  "fontSize": 18,
                                   "fontWeight": "300",
                                   "lineHeight": 1.25,
-                                  "content": "optimism for over "
+                                  "content": "over "
                                 },
                                 {
                                   "type": "frame",
@@ -21601,10 +21601,10 @@
                                       "type": "rectangle",
                                       "id": "v8qJYc",
                                       "x": 0,
-                                      "y": 24.6,
+                                      "y": 20.7,
                                       "name": "Underline",
                                       "layoutPosition": "absolute",
-                                      "width": 78,
+                                      "width": 64,
                                       "height": 2,
                                       "fill": "$color/text/on-dark"
                                     },
@@ -21614,7 +21614,7 @@
                                       "name": "Text 6 years",
                                       "fill": "$color/text/on-dark",
                                       "fontFamily": "$font/display",
-                                      "fontSize": 22,
+                                      "fontSize": 18,
                                       "fontWeight": "300",
                                       "lineHeight": 1.25,
                                       "content": "6 years"
@@ -21650,7 +21650,7 @@
                                   "fontSize": 12,
                                   "fontWeight": "500",
                                   "letterSpacing": 0.96,
-                                  "lineHeight": 1.333,
+                                  "lineHeight": 1.5,
                                   "content": "PAGES"
                                 },
                                 {
@@ -21675,9 +21675,9 @@
                                           "name": "Label",
                                           "fill": "$color/text/on-dark",
                                           "fontFamily": "$font/display",
-                                          "fontSize": 18,
+                                          "fontSize": 16,
                                           "fontWeight": "500",
-                                          "lineHeight": 1.278,
+                                          "lineHeight": 1.5,
                                           "content": "Writing"
                                         }
                                       ]
@@ -21696,9 +21696,9 @@
                                           "name": "Label",
                                           "fill": "$color/text/on-dark",
                                           "fontFamily": "$font/display",
-                                          "fontSize": 18,
+                                          "fontSize": 16,
                                           "fontWeight": "500",
-                                          "lineHeight": 1.278,
+                                          "lineHeight": 1.5,
                                           "content": "Projects"
                                         }
                                       ]
@@ -21725,7 +21725,7 @@
                                   "fontSize": 12,
                                   "fontWeight": "500",
                                   "letterSpacing": 0.96,
-                                  "lineHeight": 1.333,
+                                  "lineHeight": 1.5,
                                   "content": "SOCIALS"
                                 },
                                 {
@@ -21750,9 +21750,9 @@
                                           "name": "Label",
                                           "fill": "$color/text/on-dark",
                                           "fontFamily": "$font/display",
-                                          "fontSize": 18,
+                                          "fontSize": 16,
                                           "fontWeight": "500",
-                                          "lineHeight": 1.278,
+                                          "lineHeight": 1.5,
                                           "content": "GitHub"
                                         },
                                         {
@@ -21777,9 +21777,9 @@
                                           "name": "Label",
                                           "fill": "$color/text/on-dark",
                                           "fontFamily": "$font/display",
-                                          "fontSize": 18,
+                                          "fontSize": 16,
                                           "fontWeight": "500",
-                                          "lineHeight": 1.278,
+                                          "lineHeight": 1.5,
                                           "content": "LinkedIn"
                                         },
                                         {
@@ -21803,21 +21803,21 @@
                       "id": "PGVM3",
                       "name": "Wordmark",
                       "width": "fill_container",
-                      "height": 39,
+                      "height": 32.9,
                       "layout": "none",
                       "children": [
                         {
                           "type": "text",
                           "id": "x4jk3",
-                          "x": -1.7,
-                          "y": -6,
+                          "x": -1.44,
+                          "y": -4.8,
                           "name": "Victory Nwani",
                           "width": 327,
                           "fill": "$color/text/on-dark",
                           "fontFamily": "$font/display",
-                          "fontSize": 42.5,
+                          "fontSize": 36,
                           "fontWeight": "700",
-                          "letterSpacing": -1.7,
+                          "letterSpacing": -1.44,
                           "lineHeight": 1,
                           "textAlign": "center",
                           "content": "Victory Nwani",
@@ -21860,7 +21860,7 @@
                               "fontFamily": "$font/code",
                               "fontSize": 13,
                               "fontWeight": "400",
-                              "lineHeight": 1.308,
+                              "lineHeight": 1.5,
                               "content": "© 2026"
                             },
                             {
@@ -21872,7 +21872,7 @@
                               "fontFamily": "$font/code",
                               "fontSize": 13,
                               "fontWeight": "400",
-                              "lineHeight": 1.308,
+                              "lineHeight": 1.5,
                               "content": "Back to top ↑"
                             }
                           ]
@@ -35893,7 +35893,7 @@
                   "fontWeight": "400",
                   "letterSpacing": "$tracking/body-15",
                   "lineHeight": 1.2,
-                  "content": "Decision (Dec 2026): C shipped and is now the Footer component, adapted in code. Changes from the board: sign-off reads \"Crafted with love and optimism for over 6 years\" with \"6 years\" linking to /history; no Get in touch link; groups are Pages (Writing, Projects) and Socials (GitHub, LinkedIn), without Resume or Email; the wordmark is centred and fully visible (13cqw), not cropped; the © / Back to top bar sits below the wordmark. See the Footer component description for behaviour.",
+                  "content": "Decision (Dec 2026): C shipped and is now the Footer component, adapted in code. Changes from the board: sign-off reads \"Crafted with love and optimism for over 6 years\" with \"6 years\" linking to /history; no Get in touch link; groups are Pages (Writing, Projects) and Socials (GitHub, LinkedIn), without Resume or Email; the wordmark is centred and fully visible (13cqw at first, later reduced to 9cqw, 11cqw on phones), not cropped; the © / Back to top bar sits below the wordmark. See the Footer component description for behaviour.",
                   "textGrowth": "fixed-width"
                 },
                 {
