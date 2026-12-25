@@ -1,6 +1,6 @@
 import React from "react"
 import cn from "classnames"
-import { focusRing } from "../blog/shared"
+import { container, focusRing } from "../blog/shared"
 
 /** Small uppercase labels: status, dates, counts. */
 export const monoLabel =
@@ -8,6 +8,33 @@ export const monoLabel =
 
 /** Leaves room for the sticky header above a heading linked to. */
 export const belowHeader = "scroll-mt-[69px] md:scroll-mt-[95px]"
+
+/** A part of the page, under its own heading. */
+export const Section = ({
+  title,
+  intro,
+  className,
+  children,
+}: {
+  title: React.ReactNode
+  intro?: string
+  className: string
+  children: React.ReactNode
+}) => (
+  <section className={className}>
+    <div className={cn(container, "py-16 lg:py-[100px]")}>
+      <h2 className="font-display text-[24px] leading-[1.333] font-normal text-ink lg:text-[38px] lg:leading-[1.158]">
+        {title}
+      </h2>
+      {intro && (
+        <p className="mt-2 font-body text-[15px] leading-[1.6] wrap-anywhere text-body lg:mt-3 lg:text-[20px] lg:tracking-[-0.17px]">
+          {intro}
+        </p>
+      )}
+      {children}
+    </div>
+  </section>
+)
 
 type ExternalLinkProps = Omit<
   React.ComponentPropsWithoutRef<"a">,
@@ -20,16 +47,5 @@ export const ExternalLink = ({ className, ...rest }: ExternalLinkProps) => (
     target="_blank"
     rel="noopener noreferrer"
     className={cn(focusRing, className)}
-  />
-)
-
-/** Outlined, 44px high on phones and 36px on desktop. */
-export const OutlineLink = ({ className, ...rest }: ExternalLinkProps) => (
-  <ExternalLink
-    {...rest}
-    className={cn(
-      "inline-flex h-11 items-center justify-center border border-ink px-[13px] font-display text-[14px] leading-5 text-ink transition-colors hover:bg-ink hover:text-white lg:h-9",
-      className,
-    )}
   />
 )

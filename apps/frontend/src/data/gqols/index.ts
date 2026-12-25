@@ -243,7 +243,14 @@ export const PROJECT_QUERY = `
       summary,
       description,
       status,
+      role,
+      platforms,
+      package_url,
+      project_tools,
       cover,
+      demo_url,
+      demo_caption,
+      screenshots,
       body
     }
 `

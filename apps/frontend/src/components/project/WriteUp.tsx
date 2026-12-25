@@ -9,11 +9,12 @@ import {
   ProjectQuote,
 } from "@/data/schema"
 import CodeBlock from "./CodeBlock"
-import { getHeadingIds, toFigure } from "./project"
+import Overview from "./Overview"
+import { getHeadingIds, ProjectPageContent, toFigure } from "./project"
 import ProjectImage from "./ProjectImage"
 import { container } from "../blog/shared"
-import { belowHeader, monoLabel } from "./ui"
-import { TextLink } from "./WriteUpText"
+import { belowHeader, monoLabel, Section } from "./ui"
+import { LinkedText, TextLink } from "./WriteUpText"
 
 const prose =
   "font-body text-[16px] leading-[1.625] wrap-anywhere text-body lg:text-[19px] lg:leading-[1.684] lg:tracking-[-0.15px]"
@@ -37,7 +38,7 @@ const getComponents = (body: ProjectBody): PortableTextComponents => {
         </p>
       ),
       h2: ({ children, value }) => (
-        <h2
+        <h3
           id={ids.get(value._key ?? "")}
           className={cn(
             belowHeader,
@@ -45,10 +46,10 @@ const getComponents = (body: ProjectBody): PortableTextComponents => {
           )}
         >
           {children}
-        </h2>
+        </h3>
       ),
       h3: ({ children, value }) => (
-        <h3
+        <h4
           id={ids.get(value._key ?? "")}
           className={cn(
             belowHeader,
@@ -56,7 +57,7 @@ const getComponents = (body: ProjectBody): PortableTextComponents => {
           )}
         >
           {children}
-        </h3>
+        </h4>
       ),
     },
     list: {
@@ -83,7 +84,7 @@ const getComponents = (body: ProjectBody): PortableTextComponents => {
         <li
           className={cn(
             prose,
-            "relative pl-[38px] [counter-increment:step] before:absolute before:top-[0.45em] before:left-0 before:font-code before:text-[12px] before:leading-[1.4] before:font-bold before:tracking-[0.72px] before:text-dark-teal before:content-[counter(step,decimal-leading-zero)] lg:before:top-[0.5em]",
+            "relative pl-[38px] [counter-increment:step] before:absolute before:top-[0.45em] before:left-0 before:font-code before:text-[12px] before:leading-[1.4] before:font-bold before:tracking-[0.72px] before:text-body before:content-[counter(step,decimal-leading-zero)] lg:before:top-[0.5em]",
           )}
         >
           {children}
@@ -96,7 +97,7 @@ const getComponents = (body: ProjectBody): PortableTextComponents => {
         <strong className="font-bold">{children}</strong>
       ),
       code: ({ children }) => (
-        <code className="font-code text-dark-teal lg:tracking-normal">
+        <code className="font-code text-ink lg:tracking-normal">
           {children}
         </code>
       ),
@@ -150,18 +151,12 @@ const getComponents = (body: ProjectBody): PortableTextComponents => {
       projectCallout: ({ value }: { value: ProjectCallout }) => (
         <aside className="flex flex-col gap-2 border border-ink bg-white p-[18px] lg:px-6 lg:py-[22px]">
           {value.label && (
-            <p
-              className={cn(
-                monoLabel,
-                "font-bold wrap-anywhere text-dark-teal",
-              )}
-            >
-              <span aria-hidden>▪ </span>
+            <p className={cn(monoLabel, "font-bold wrap-anywhere text-body")}>
               {value.label}
             </p>
           )}
           <p className="font-body text-[16px] leading-[1.625] wrap-anywhere whitespace-pre-line text-ink lg:text-[17px] lg:leading-[1.588]">
-            {value.text}
+            <LinkedText text={value.text} />
           </p>
         </aside>
       ),
@@ -169,13 +164,48 @@ const getComponents = (body: ProjectBody): PortableTextComponents => {
   }
 }
 
-/** The rich text a project has in Sanity's "Write-up body" field. */
-const WriteUp = ({ body }: { body: ProjectBody }) => (
-  <article className={cn(container, "py-12 lg:py-20")}>
-    <div className="flex max-w-[760px] flex-col gap-5 lg:gap-6">
-      <PortableText value={body} components={getComponents(body)} />
-    </div>
-  </article>
-)
+/**
+ * The rich text a project has in Sanity's "Write-up body" field, beside its
+ * Overview, which stays in view on desktop. Without a write-up, the Overview.
+ */
+const WriteUp = ({ project }: { project: ProjectPageContent }) => {
+  const { title, body, overview } = project
+
+  if (!body) {
+    if (!overview.facts.length && !overview.links.length) return null
+    return (
+      <div className="border-t border-hairline bg-cream">
+        <div className={cn(container, "py-16 lg:py-[100px]")}>
+          <Overview overview={overview} />
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <Section
+      title={
+        <>
+          Behind The <span className="font-bold">Build</span>
+        </>
+      }
+      intro={`How ${title} was built.`}
+      className="bg-cream"
+    >
+      <div className="mt-7 flex flex-col gap-7 lg:mt-14 lg:flex-row lg:gap-14 xl:gap-24">
+        {/* Sticky needs the column to be as tall as the text, not the rail. */}
+        <div className="shrink-0 lg:w-[220px] xl:w-[260px]">
+          {/* The padding leaves room for focus outlines, which it would cut. */}
+          <div className="lg:sticky lg:top-[123px] lg:-m-1 lg:max-h-[calc(100dvh-147px)] lg:overflow-y-auto lg:p-1">
+            <Overview overview={overview} />
+          </div>
+        </div>
+        <article className="flex max-w-[760px] min-w-0 flex-1 flex-col gap-5 lg:gap-6">
+          <PortableText value={body} components={getComponents(body)} />
+        </article>
+      </div>
+    </Section>
+  )
+}
 
 export default WriteUp

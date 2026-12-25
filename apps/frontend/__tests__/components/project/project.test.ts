@@ -26,7 +26,9 @@ describe("toProjectPage", () => {
   it("shows a project that only has a name", () => {
     expect(project()).toMatchObject({
       title: "Relay",
-      githubUrl: undefined,
+      tools: [],
+      slides: [],
+      overview: { facts: [], links: [], updated: undefined },
       body: undefined,
     })
   })
@@ -35,37 +37,73 @@ describe("toProjectPage", () => {
     expect(project({ body: [block(""), block("  ")] }).body).toBeUndefined()
   })
 
-  it("doesn't call a repository the live site", () => {
-    expect(project({ url: "https://github.com/a/b" }).liveUrl).toBeUndefined()
-    expect(project({ url: "relay.app" }).liveUrl).toBe("https://relay.app")
-    expect(project({ url: "javascript:alert(1)" }).liveUrl).toBeUndefined()
+  describe("overview", () => {
+    const links = (fields: Record<string, unknown>) =>
+      project(fields).overview.links
+
+    it("doesn't call a repository the live site", () => {
+      const github = { label: "GitHub", href: "https://github.com/a/b" }
+      expect(links({ url: "https://github.com/a/b" })).toEqual([github])
+      expect(links({ github_url: "github.com/a/b" })).toEqual([github])
+      expect(links({ url: "javascript:alert(1)" })).toEqual([])
+    })
+
+    it("names links by their address, and npm", () => {
+      expect(
+        links({
+          url: "https://www.relay.app/",
+          package_url: "https://www.npmjs.com/package/relay",
+        }),
+      ).toEqual([
+        { label: "relay.app", href: "https://www.relay.app/" },
+        { label: "npm", href: "https://www.npmjs.com/package/relay" },
+      ])
+    })
+
+    it("leaves out empty facts", () => {
+      const { overview } = project({
+        role: " Design ",
+        platforms: " ",
+        status: "Completed",
+        _updatedAt: "2026-09-18T10:00:00Z",
+      })
+      expect(overview.facts).toEqual([
+        { label: "Role", value: "Design" },
+        { label: "Status", value: "Completed" },
+      ])
+      expect(overview.updated).toBe("18 Sep 2026")
+    })
   })
 
-  it("links the repository, from either field", () => {
-    const github_url = "github.com/a/b"
-    expect(project({ github_url }).githubUrl).toBe("https://github.com/a/b")
-    expect(project({ url: "https://github.com/a/b" }).githubUrl).toBe(
-      "https://github.com/a/b",
-    )
-    expect(project({ url: "relay.app" }).githubUrl).toBeUndefined()
+  describe("slides", () => {
+    const kinds = (fields: Record<string, unknown>) =>
+      project(fields).slides.map(slide =>
+        slide.kind === "video" ? slide.src : slide.image.publicId,
+      )
+    const screenshots = [{ image: asset("one") }, {}, { image: asset("two") }]
+
+    it("are the video, then the screenshots", () => {
+      const demo_url = "https://youtu.be/x"
+      expect(kinds({ demo_url, screenshots, cover: asset("cover") })).toEqual([
+        demo_url,
+        "one",
+        "two",
+      ])
+    })
+
+    it("fall back to the cover, a picture or a video", () => {
+      expect(kinds({ cover: asset("cover") })).toEqual(["cover"])
+      expect(kinds({ cover: asset("clip", "video") })).toEqual([
+        "https://res.cloudinary.com/x/clip",
+      ])
+    })
   })
 
-  describe("intro", () => {
+  it("shows the description when there is no write-up", () => {
     const description = [block("First."), block("Second.")]
-
-    it("is the whole description when there is no write-up", () => {
-      expect(project({ description, summary: "Short." }).intro).toBe(
-        description,
-      )
-    })
-
-    it("is the summary, or the first paragraph, with a write-up", () => {
-      const body = [block("Hello")]
-      expect(project({ description, body, summary: "Short." }).intro).toBe(
-        "Short.",
-      )
-      expect(project({ description, body }).intro).toBe("First.")
-    })
+    const body = [block("Hello")]
+    expect(project({ description }).body).toEqual(description)
+    expect(project({ description, body }).body).toEqual(body)
   })
 })
 
