@@ -696,9 +696,37 @@ export interface Projects extends SanityDocument {
   /**
    * Teaser — `string`
    *
-   * One-line summary shown in the home hero's "Recent" list. Falls back to the first sentence of Description.
+   * One-line summary shown in the home hero's "Recent" list, where it falls back to the first sentence of Description, and under the title on the project page.
    */
   teaser?: string;
+
+  /**
+   * Status — `string`
+   *
+   * Shown at the top of the project page.
+   */
+  status?: "In active development" | "Maintained" | "Completed" | "Archived";
+
+  /**
+   * Write-up body — `projectBody`
+   *
+   * The long write-up on the project page. Without one, the page shows the whole Description instead.
+   */
+  body?: ProjectBody;
+
+  /**
+   * Demo caption — `string`
+   *
+   * Shown under the video on the project page.
+   */
+  demo_caption?: string;
+
+  /**
+   * Screenshots — `array`
+   *
+   * Shown after the video on the project page. Without any, the page shows the cover.
+   */
+  screenshots?: Array<SanityKeyed<ProjectImage>>;
 
   /**
    * Project Tools — `array`
@@ -805,6 +833,79 @@ export type BlockContent = Array<
       crop?: SanityImageCrop;
       hotspot?: SanityImageHotspot;
     }>
+>;
+
+export type ProjectImage = {
+  _type: "projectImage";
+  /**
+   * Image — `cloudinary.asset`
+   *
+   *
+   */
+  image?: CloudinaryAsset;
+
+  /**
+   * Alt text — `string`
+   *
+   * Describes the image for screen readers. Falls back to the caption.
+   */
+  alt?: string;
+
+  /**
+   * Caption — `string`
+   *
+   *
+   */
+  caption?: string;
+};
+
+export type ProjectCallout = {
+  _type: "projectCallout";
+  /**
+   * Label — `string`
+   *
+   * Such as "Heads up".
+   */
+  label?: string;
+
+  /**
+   * Text — `text`
+   *
+   *
+   */
+  text?: string;
+};
+
+export type ProjectQuote = {
+  _type: "projectQuote";
+  /**
+   * Text — `text`
+   *
+   *
+   */
+  text?: string;
+
+  /**
+   * Source — `string`
+   *
+   * Who said it, such as "Store owner, Mar 2026".
+   */
+  source?: string;
+};
+
+export type ProjectCode = {
+  _type: "codeField";
+  code?: string;
+  language?: string;
+  filename?: string;
+};
+
+export type ProjectBody = Array<
+  | SanityKeyed<SanityBlock>
+  | SanityKeyed<ProjectImage>
+  | SanityKeyed<ProjectCode>
+  | SanityKeyed<ProjectQuote>
+  | SanityKeyed<ProjectCallout>
 >;
 
 export type Documents =

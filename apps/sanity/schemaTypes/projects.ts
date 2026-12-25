@@ -84,8 +84,36 @@ export default defineType({
       title: 'Teaser',
       type: 'string',
       description:
-        'One-line summary shown in the home hero\'s "Recent" list. Falls back to the first sentence of Description.',
+        'One-line summary shown in the home hero\'s "Recent" list, where it falls back to the first sentence of Description, and under the title on the project page.',
       validation: Rule => Rule.max(100).warning('Keep the teaser under 100 characters'),
+    }),
+    defineField({
+      name: 'status',
+      title: 'Status',
+      type: 'string',
+      description: 'Shown at the top of the project page.',
+      options: {list: ['In active development', 'Maintained', 'Completed', 'Archived']},
+    }),
+    defineField({
+      name: 'body',
+      title: 'Write-up body',
+      type: 'projectBody',
+      description:
+        'The long write-up on the project page. Without one, the page shows the whole Description instead.',
+    }),
+    defineField({
+      name: 'demo_caption',
+      title: 'Demo caption',
+      type: 'string',
+      description: 'Shown under the video on the project page.',
+    }),
+    defineField({
+      name: 'screenshots',
+      title: 'Screenshots',
+      type: 'array',
+      of: [defineArrayMember({type: 'projectImage'})],
+      description:
+        'Shown after the video on the project page. Without any, the page shows the cover.',
     }),
     defineField({
       name: 'project_tools',
