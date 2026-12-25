@@ -92,67 +92,67 @@ const Footer = ({ content = DEFAULT_CONTENT }: { content?: FooterContent }) => {
   const { signOff, years } = content
 
   return (
-    <footer
-      ref={ref}
-      className="@container flex flex-col gap-14 overflow-hidden bg-ink px-6 pt-16 pb-10 text-white md:gap-24 md:px-20 md:pt-28 md:pb-16"
-    >
-      <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
-        <p className="max-w-[420px] font-display text-[22px] font-light leading-[1.25] md:text-[28px]">
-          {signOff}{" "}
-          {/* Highlighted: links to the site's version history. */}
-          <Link
-            href="/history"
-            className={cn(
-              "whitespace-nowrap underline decoration-2 underline-offset-[6px] hover:decoration-white/60",
-              focusRing
-            )}
-          >
-            {years} {years === 1 ? "year" : "years"}
-          </Link>
+    <footer ref={ref} className="overflow-hidden bg-ink text-white">
+      {/* From md, same max width and gutters as the header, so their edges line up. */}
+      <div className="@container mx-auto flex max-w-[1440px] flex-col gap-14 px-6 pt-16 pb-10 md:gap-24 md:px-12 md:pt-28 md:pb-16 lg:px-16 xl:px-[120px]">
+        <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
+          <p className="max-w-[420px] font-display text-[22px] font-light leading-[1.25] md:text-[28px]">
+            {signOff}{" "}
+            {/* Highlighted: links to the site's version history. */}
+            <Link
+              href="/history"
+              className={cn(
+                "whitespace-nowrap underline decoration-2 underline-offset-[6px] hover:decoration-white/60",
+                focusRing
+              )}
+            >
+              {years} {years === 1 ? "year" : "years"}
+            </Link>
+          </p>
+
+          <nav aria-label="Footer" className="flex gap-16 md:gap-24">
+            {groups.map(({ title, links }) => (
+              <div key={title} className="flex flex-col gap-5">
+                <h2 className="font-code text-[12px] font-medium uppercase tracking-[0.08em] text-white/55">
+                  {title}
+                </h2>
+                <ul className="flex flex-col gap-4">
+                  {links.map((link) => (
+                    <li key={link.label}>
+                      <FooterAnchor {...link} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </div>
+
+        {/*
+          Sized as a share of the content width so it never overflows.
+          The letters sit 0.133em below the top of the line box and the "y"
+          tail hangs 0.047em below it; the margins cancel both so the visible
+          space above and below the name equals the footer's gap (56px, 96px
+          from md).
+        */}
+        <p
+          aria-hidden="true"
+          className="-mt-[0.133em] mb-[0.047em] whitespace-nowrap text-center font-display text-[13cqw] font-bold leading-none tracking-[-0.04em]"
+        >
+          Victory Nwani
         </p>
 
-        <nav aria-label="Footer" className="flex gap-16 md:gap-24">
-          {groups.map(({ title, links }) => (
-            <div key={title} className="flex flex-col gap-5">
-              <h2 className="font-code text-[12px] font-medium uppercase tracking-[0.08em] text-white/55">
-                {title}
-              </h2>
-              <ul className="flex flex-col gap-4">
-                {links.map((link) => (
-                  <li key={link.label}>
-                    <FooterAnchor {...link} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </nav>
-      </div>
-
-      {/*
-        Sized as a share of the content width so it never overflows.
-        The letters sit 0.133em below the top of the line box and the "y"
-        tail hangs 0.047em below it; the margins cancel both so the visible
-        space above and below the name equals the footer's gap (56px, 96px
-        from md).
-      */}
-      <p
-        aria-hidden="true"
-        className="-mt-[0.133em] mb-[0.047em] whitespace-nowrap text-center font-display text-[13cqw] font-bold leading-none tracking-[-0.04em]"
-      >
-        Victory Nwani
-      </p>
-
-      {/* Same space above (pt) and below (the footer's pb) the bar's text. */}
-      <div className="flex items-start justify-between border-t border-white/20 pt-10 font-code text-[13px] md:pt-16 text-white/60">
-        <p suppressHydrationWarning>© {new Date().getFullYear()}</p>
-        <button
-          type="button"
-          onClick={() => scrollToTop(ref.current)}
-          className={cn("cursor-pointer hover:text-white", focusRing)}
-        >
-          Back to top ↑
-        </button>
+        {/* Same space above (pt) and below (the footer's pb) the bar's text. */}
+        <div className="flex items-start justify-between border-t border-white/20 pt-10 font-code text-[13px] md:pt-16 text-white/60">
+          <p suppressHydrationWarning>© {new Date().getFullYear()}</p>
+          <button
+            type="button"
+            onClick={() => scrollToTop(ref.current)}
+            className={cn("cursor-pointer hover:text-white", focusRing)}
+          >
+            Back to top ↑
+          </button>
+        </div>
       </div>
     </footer>
   )
