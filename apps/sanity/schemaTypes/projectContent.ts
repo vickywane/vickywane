@@ -4,7 +4,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 const isImage = (asset?: {resource_type?: string}) =>
   !asset?.resource_type || asset.resource_type === 'image' || 'Pick an image, not a video'
 
-/** An image with a caption, for a project's write-up. */
+/** An image with a caption: a project's screenshots, and figures in its write-up. */
 export const ProjectImage = defineType({
   name: 'projectImage',
   title: 'Image',
@@ -53,6 +53,7 @@ export const ProjectCallout = defineType({
       title: 'Text',
       type: 'text',
       rows: 3,
+      description: 'Web addresses, with their https://, become links.',
       validation: Rule => Rule.required(),
     }),
   ],
