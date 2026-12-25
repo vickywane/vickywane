@@ -654,7 +654,7 @@ export interface Projects extends SanityDocument {
   /**
    * Url — `string`
    *
-   *
+   * The live site. /projects shows a "Visit live site" button for it, unless it is a GitHub link.
    */
   url?: string;
 
@@ -666,11 +666,25 @@ export interface Projects extends SanityDocument {
   github_url?: string;
 
   /**
+   * Type — `string`
+   *
+   * Shown next to the project on /projects.
+   */
+  project_type?: "Software" | "Hardware" | "Image" | "Sound";
+
+  /**
    * Description — `array`
    *
    *
    */
   description?: Array<SanityKeyed<SanityBlock>>;
+
+  /**
+   * Summary — `text`
+   *
+   * One or two sentences shown on /projects. Falls back to the first paragraph of Description.
+   */
+  summary?: string;
 
   /**
    * Teaser — `string`
@@ -692,6 +706,48 @@ export interface Projects extends SanityDocument {
    * Project cover image on Cloudinary
    */
   cover?: CloudinaryAsset;
+
+  /**
+   * Demo URL — `url`
+   *
+   * A video of the project. Leave empty to use the cover when that is a video.
+   */
+  demo_url?: string;
+
+  /**
+   * Write-up — `reference`
+   *
+   * The article about this project, if there is one.
+   */
+  write_up?: SanityReference<Article>;
+
+  /**
+   * Stars — `number`
+   *
+   *
+   */
+  repo_stars?: number;
+
+  /**
+   * Commits — `number`
+   *
+   *
+   */
+  repo_commits?: number;
+
+  /**
+   * Main language — `string`
+   *
+   *
+   */
+  repo_language?: string;
+
+  /**
+   * Last updated — `date`
+   *
+   *
+   */
+  repo_updated_at?: string;
 
   /**
    * Publish Date — `datetime`
