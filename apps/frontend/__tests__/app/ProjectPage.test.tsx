@@ -39,6 +39,8 @@ const relay = {
   teaser: "Order emails",
   github_url: "https://github.com/a/relay",
   summary: "A mail service.",
+  role: "Design, build",
+  project_tools: ["TypeScript", "nodemailer"],
   cover: { public_id: "cover", resource_type: "image", secure_url: "x" },
   body: [
     block("Setup", "h2"),
@@ -54,7 +56,7 @@ const relay = {
       _type: "projectCallout",
       _key: "note",
       label: "Heads up",
-      text: "Careful",
+      text: "Careful, see https://www.x.test/a.",
     },
     { _type: "projectImage", _key: "empty" },
     {
@@ -86,28 +88,43 @@ beforeEach(() => {
 })
 
 describe("Project page", () => {
-  it("links the repository, and shows no screenshots", async () => {
+  it("shows the tools, pictures, facts and links", async () => {
     render(await Page(props("relay")))
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Relay")
     expect(
-      screen.getByRole("link", { name: "GitHub repository: relay" }),
-    ).toHaveAttribute("href", "https://github.com/a/relay")
-    expect(screen.queryByText("Screenshots")).not.toBeInTheDocument()
-    expect(screen.queryByAltText("Relay cover")).not.toBeInTheDocument()
+      within(screen.getByRole("list", { name: "Built with:" }))
+        .getAllByRole("listitem")
+        .map(item => item.textContent),
+    ).toEqual(["TypeScript", "nodemailer"])
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Quick dive" }),
+    ).toBeInTheDocument()
+    expect(screen.getByText("Design, build")).toBeInTheDocument()
+    const main = within(screen.getByRole("main"))
+    expect(main.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+      "href",
+      "https://github.com/a/relay",
+    )
   })
 
   it("renders every kind of block in the write-up", async () => {
     render(await Page(props("relay")))
 
     expect(
-      screen.getByRole("heading", { level: 2, name: "Setup" }),
+      screen.getByRole("heading", { level: 3, name: "Setup" }),
     ).toHaveAttribute("id", "setup")
     expect(screen.getByRole("region", { name: /Code/ })).toHaveTextContent(
       "npm i",
     )
     expect(screen.getByText("It works")).toBeInTheDocument()
-    expect(screen.getByText("Careful")).toBeInTheDocument()
+    expect(screen.getByText(/Careful, see/)).toHaveTextContent(
+      "Careful, see x.test/a.",
+    )
+    expect(screen.getByRole("link", { name: "x.test/a" })).toHaveAttribute(
+      "href",
+      "https://www.x.test/a",
+    )
     expect(screen.getByAltText("A diagram").getAttribute("src")).toMatch(
       /res\.cloudinary\.com.*\/diagram$/,
     )

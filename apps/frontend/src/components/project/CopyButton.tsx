@@ -26,7 +26,7 @@ const CopyButton = ({ text }: { text: string }) => {
     <button
       type="button"
       onClick={copy}
-      className="-my-3.5 -mr-3 flex min-h-11 min-w-11 cursor-pointer items-center justify-center px-3 text-mint uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-mint"
+      className="-my-3.5 -mr-3 flex min-h-11 min-w-11 cursor-pointer items-center justify-center px-3 text-white uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-mint"
     >
       <span aria-live="polite">{LABELS[state]}</span>
       {state === "idle" && <span className="sr-only"> code</span>}

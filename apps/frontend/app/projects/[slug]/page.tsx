@@ -10,6 +10,7 @@ import { SanityProject, toProjectPage } from "@/components/project/project"
 import { PROJECT_QUERY } from "@/data/gqols"
 import { getProjectLinks, PROJECT_PERSPECTIVE } from "@/data/projectLinks"
 import { getFooterContent } from "@/data/siteSettings"
+import { getVideoPreview } from "@/data/videoPreview"
 import { SanityClient } from "@/utils/Sanity"
 
 /* /projects/<slug>: one project from Sanity. */
@@ -30,7 +31,13 @@ const getProject = cache(async (slug: string) => {
     { id: link.id },
     { perspective: PROJECT_PERSPECTIVE },
   )
-  return project ? toProjectPage(project) : undefined
+  if (!project) return undefined
+
+  // A cover takes its place.
+  const videoPreview = project.cover?.public_id
+    ? undefined
+    : await getVideoPreview(project.demo_url)
+  return toProjectPage(project, videoPreview)
 })
 
 const getSlug = async (params: Props["params"]) => {

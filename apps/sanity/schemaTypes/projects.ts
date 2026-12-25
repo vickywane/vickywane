@@ -91,8 +91,29 @@ export default defineType({
       name: 'status',
       title: 'Status',
       type: 'string',
-      description: 'Shown at the top of the project page.',
+      description: 'Shown in the Overview on the project page.',
       options: {list: ['In active development', 'Maintained', 'Completed', 'Archived']},
+    }),
+    defineField({
+      name: 'role',
+      title: 'Role',
+      type: 'string',
+      description:
+        'What you did, such as "Design, build, ship". Shown in the Overview on the project page.',
+    }),
+    defineField({
+      name: 'platforms',
+      title: 'Platforms',
+      type: 'string',
+      description:
+        'Where it runs, such as "Web, iOS". Shown in the Overview on the project page.',
+    }),
+    defineField({
+      name: 'package_url',
+      title: 'Package URL',
+      type: 'url',
+      description:
+        'Where to install it from, such as its npm page. Shown in the Overview on the project page.',
     }),
     defineField({
       name: 'body',
@@ -105,7 +126,8 @@ export default defineType({
       name: 'project_tools',
       type: 'array',
       title: 'Project Tools',
-      description: 'List of tools or technologies used to develop project',
+      description:
+        'List of tools or technologies used to develop project. Shown as "Built with" on the project page.',
       of: [
         defineArrayMember({
           name: 'tools',
@@ -126,7 +148,22 @@ export default defineType({
       name: 'demo_url',
       title: 'Demo URL',
       type: 'url',
-      description: 'A video of the project. Not shown on the site yet.',
+      description:
+        'A video of the project: YouTube, Vimeo, Loom, Mux or a file. Shown first in the Quick dive on the project page.',
+    }),
+    defineField({
+      name: 'demo_caption',
+      title: 'Demo caption',
+      type: 'string',
+      description: 'Shown under the video on the project page.',
+    }),
+    defineField({
+      name: 'screenshots',
+      title: 'Screenshots',
+      type: 'array',
+      of: [defineArrayMember({type: 'projectImage'})],
+      description:
+        'Shown after the video in the Quick dive on the project page. Without any, it shows the cover.',
     }),
     defineField({
       name: 'write_up',

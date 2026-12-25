@@ -703,9 +703,30 @@ export interface Projects extends SanityDocument {
   /**
    * Status — `string`
    *
-   * Shown at the top of the project page.
+   * Shown in the Overview on the project page.
    */
   status?: "In active development" | "Maintained" | "Completed" | "Archived";
+
+  /**
+   * Role — `string`
+   *
+   * What you did, such as "Design, build, ship". Shown in the Overview on the project page.
+   */
+  role?: string;
+
+  /**
+   * Platforms — `string`
+   *
+   * Where it runs, such as "Web, iOS". Shown in the Overview on the project page.
+   */
+  platforms?: string;
+
+  /**
+   * Package URL — `url`
+   *
+   * Where to install it from, such as its npm page. Shown in the Overview on the project page.
+   */
+  package_url?: string;
 
   /**
    * Write-up body — `projectBody`
@@ -717,7 +738,7 @@ export interface Projects extends SanityDocument {
   /**
    * Project Tools — `array`
    *
-   * List of tools or technologies used to develop project
+   * List of tools or technologies used to develop project. Shown as "Built with" on the project page.
    */
   project_tools?: Array<SanityKeyed<string>>;
 
@@ -731,9 +752,23 @@ export interface Projects extends SanityDocument {
   /**
    * Demo URL — `url`
    *
-   * A video of the project. Not shown on the site yet.
+   * A video of the project: YouTube, Vimeo, Loom, Mux or a file. Shown first in the Quick dive on the project page.
    */
   demo_url?: string;
+
+  /**
+   * Demo caption — `string`
+   *
+   * Shown under the video on the project page.
+   */
+  demo_caption?: string;
+
+  /**
+   * Screenshots — `array`
+   *
+   * Shown after the video in the Quick dive on the project page. Without any, it shows the cover.
+   */
+  screenshots?: Array<SanityKeyed<ProjectImage>>;
 
   /**
    * Write-up — `reference`
@@ -857,7 +892,7 @@ export type ProjectCallout = {
   /**
    * Text — `text`
    *
-   *
+   * Web addresses, with their https://, become links.
    */
   text?: string;
 };
