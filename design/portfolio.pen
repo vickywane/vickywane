@@ -19407,8 +19407,6 @@
               "gap": 64,
               "padding": [
                 64,
-                120,
-                56,
                 120
               ],
               "justifyContent": "space_between",
@@ -19421,11 +19419,11 @@
                   "width": 760,
                   "fill": "$color/brand/teal",
                   "fontFamily": "$font/display",
-                  "fontSize": 56,
+                  "fontSize": 40,
                   "fontWeight": "700",
-                  "letterSpacing": -1.1,
+                  "letterSpacing": -0.8,
                   "lineHeight": 1.1,
-                  "content": "I build with code, wires, pixels and sound",
+                  "content": "I build with code, wires,\npixels and sound",
                   "textGrowth": "fixed-width"
                 }
               ]
@@ -19507,9 +19505,9 @@
                           "id": "iY10A",
                           "name": "Project title",
                           "width": "fill_container",
-                          "fill": "$color/brand/ink",
+                          "fill": "$color/brand/teal",
                           "fontFamily": "$font/display",
-                          "fontSize": 26,
+                          "fontSize": 20,
                           "fontWeight": "500",
                           "letterSpacing": -0.4,
                           "lineHeight": 1.2,
@@ -19600,7 +19598,7 @@
                           "width": "fill_container",
                           "fill": "$color/brand/ink",
                           "fontFamily": "$font/display",
-                          "fontSize": 26,
+                          "fontSize": 20,
                           "fontWeight": "500",
                           "letterSpacing": -0.4,
                           "lineHeight": 1.2,
@@ -19668,7 +19666,7 @@
                           "width": "fill_container",
                           "fill": "$color/brand/ink",
                           "fontFamily": "$font/display",
-                          "fontSize": 26,
+                          "fontSize": 20,
                           "fontWeight": "500",
                           "letterSpacing": -0.4,
                           "lineHeight": 1.2,
@@ -19759,7 +19757,7 @@
                           "width": "fill_container",
                           "fill": "$color/brand/ink",
                           "fontFamily": "$font/display",
-                          "fontSize": 26,
+                          "fontSize": 20,
                           "fontWeight": "500",
                           "letterSpacing": -0.4,
                           "lineHeight": 1.2,
@@ -19827,7 +19825,7 @@
                           "width": "fill_container",
                           "fill": "$color/brand/ink",
                           "fontFamily": "$font/display",
-                          "fontSize": 26,
+                          "fontSize": 20,
                           "fontWeight": "500",
                           "letterSpacing": -0.4,
                           "lineHeight": 1.2,
@@ -19895,7 +19893,7 @@
                           "width": "fill_container",
                           "fill": "$color/brand/ink",
                           "fontFamily": "$font/display",
-                          "fontSize": 26,
+                          "fontSize": 20,
                           "fontWeight": "500",
                           "letterSpacing": -0.4,
                           "lineHeight": 1.2,
@@ -19963,7 +19961,7 @@
                           "width": "fill_container",
                           "fill": "$color/brand/ink",
                           "fontFamily": "$font/display",
-                          "fontSize": 26,
+                          "fontSize": 20,
                           "fontWeight": "500",
                           "letterSpacing": -0.4,
                           "lineHeight": 1.2,
@@ -20031,7 +20029,7 @@
                           "width": "fill_container",
                           "fill": "$color/brand/ink",
                           "fontFamily": "$font/display",
-                          "fontSize": 26,
+                          "fontSize": 20,
                           "fontWeight": "500",
                           "letterSpacing": -0.4,
                           "lineHeight": 1.2,
@@ -20099,7 +20097,7 @@
                           "width": "fill_container",
                           "fill": "$color/brand/ink",
                           "fontFamily": "$font/display",
-                          "fontSize": 26,
+                          "fontSize": 20,
                           "fontWeight": "500",
                           "letterSpacing": -0.4,
                           "lineHeight": 1.2,
@@ -20167,7 +20165,7 @@
                           "width": "fill_container",
                           "fill": "$color/brand/ink",
                           "fontFamily": "$font/display",
-                          "fontSize": 26,
+                          "fontSize": 20,
                           "fontWeight": "500",
                           "letterSpacing": -0.4,
                           "lineHeight": 1.2,
@@ -20216,15 +20214,6 @@
                   "id": "zlBmD",
                   "name": "Preview (follows the active row)",
                   "width": "fill_container",
-                  "effect": {
-                    "type": "shadow",
-                    "shadowType": "outer",
-                    "color": "$color/brand/teal",
-                    "offset": {
-                      "x": 8,
-                      "y": 8
-                    }
-                  },
                   "stroke": "$color/brand/ink",
                   "strokeWidth": 1,
                   "strokeAlignment": "inner",
@@ -20485,17 +20474,37 @@
                           "gap": 6,
                           "children": [
                             {
-                              "type": "text",
-                              "id": "bPfUq",
-                              "name": "Preview title",
+                              "type": "frame",
+                              "id": "cBS5y",
+                              "name": "Project page link",
                               "width": "fill_container",
-                              "fill": "$color/brand/ink",
-                              "fontFamily": "$font/display",
-                              "fontSize": 28,
-                              "fontWeight": "500",
-                              "lineHeight": 1.2,
-                              "content": "Figma Tickets Plugin",
-                              "textGrowth": "fixed-width"
+                              "gap": 16,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "bPfUq",
+                                  "name": "Preview title",
+                                  "width": "fill_container",
+                                  "fill": "$color/brand/ink",
+                                  "fontFamily": "$font/display",
+                                  "fontSize": 22,
+                                  "fontWeight": "500",
+                                  "lineHeight": 1.2,
+                                  "content": "Figma Tickets Plugin",
+                                  "textGrowth": "fixed-width"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "Y8qoa",
+                                  "name": "Icon arrow-right",
+                                  "width": 22,
+                                  "height": 22,
+                                  "library": "feather",
+                                  "icon": "arrow-right",
+                                  "fill": "$color/brand/teal"
+                                }
+                              ]
                             },
                             {
                               "type": "frame",
@@ -20650,97 +20659,6 @@
                               ]
                             }
                           ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "u4f2P",
-                          "name": "Links",
-                          "width": "fill_container",
-                          "gap": 12,
-                          "padding": [
-                            8,
-                            0,
-                            0,
-                            0
-                          ],
-                          "children": [
-                            {
-                              "type": "frame",
-                              "id": "C2Ez3",
-                              "name": "View repository button",
-                              "height": 48,
-                              "fill": "$color/brand/ink",
-                              "gap": 10,
-                              "padding": [
-                                0,
-                                20
-                              ],
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "Cm4hT",
-                                  "name": "Icon github",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "github",
-                                  "fill": "$color/text/on-dark"
-                                },
-                                {
-                                  "type": "text",
-                                  "id": "rOEwj",
-                                  "name": "View repository label",
-                                  "fill": "$color/text/on-dark",
-                                  "fontFamily": "$font/display",
-                                  "fontSize": 14,
-                                  "fontWeight": "500",
-                                  "lineHeight": 1.35,
-                                  "content": "View repository"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "c1NMx",
-                              "name": "Watch demo button",
-                              "height": 48,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "gap": 10,
-                              "padding": [
-                                0,
-                                20
-                              ],
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "XB3bU",
-                                  "name": "Icon play",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "play",
-                                  "fill": "$color/brand/ink"
-                                },
-                                {
-                                  "type": "text",
-                                  "id": "WUcmV",
-                                  "name": "Watch demo label",
-                                  "fill": "$color/brand/ink",
-                                  "fontFamily": "$font/display",
-                                  "fontSize": 14,
-                                  "fontWeight": "500",
-                                  "lineHeight": 1.35,
-                                  "content": "Watch demo"
-                                }
-                              ]
-                            }
-                          ]
                         }
                       ]
                     }
@@ -20821,8 +20739,6 @@
               "layout": "vertical",
               "gap": 28,
               "padding": [
-                32,
-                16,
                 28,
                 16
               ],
@@ -20834,11 +20750,11 @@
                   "width": "fill_container",
                   "fill": "$color/brand/teal",
                   "fontFamily": "$font/display",
-                  "fontSize": 34,
+                  "fontSize": 28,
                   "fontWeight": "700",
-                  "letterSpacing": -0.6,
+                  "letterSpacing": -0.56,
                   "lineHeight": 1.1,
-                  "content": "I build with code, wires, pixels and sound",
+                  "content": "I build with code, wires,\npixels and sound",
                   "textGrowth": "fixed-width"
                 }
               ]
@@ -20889,16 +20805,18 @@
                 {
                   "type": "frame",
                   "id": "fZrtY",
-                  "name": "Index row Figma Tickets Plugin (open)",
+                  "name": "Project link Figma Tickets Plugin",
                   "width": "fill_container",
-                  "stroke": "$color/brand/ink",
-                  "strokeWidth": 0.5,
+                  "stroke": "$color/border/hairline",
+                  "strokeWidth": {
+                    "bottom": 0.5
+                  },
                   "strokeAlignment": "inner",
-                  "fill": "$color/surface/olive",
+                  "fill": "#D0DB9700",
                   "gap": 12,
                   "padding": [
-                    14,
-                    16
+                    20,
+                    0
                   ],
                   "alignItems": "center",
                   "children": [
@@ -20908,7 +20826,7 @@
                       "name": "Row text",
                       "width": "fill_container",
                       "layout": "vertical",
-                      "gap": 4,
+                      "gap": 8,
                       "children": [
                         {
                           "type": "text",
@@ -20917,7 +20835,7 @@
                           "width": "fill_container",
                           "fill": "$color/brand/ink",
                           "fontFamily": "$font/display",
-                          "fontSize": 19,
+                          "fontSize": 18,
                           "fontWeight": "500",
                           "letterSpacing": -0.2,
                           "lineHeight": 1.25,
@@ -20935,7 +20853,7 @@
                               "type": "text",
                               "id": "y7chn",
                               "name": "Type and year",
-                              "fill": "$color/brand/ink",
+                              "fill": "$color/text/body",
                               "fontFamily": "$font/code",
                               "fontSize": 12,
                               "fontWeight": "400",
@@ -20957,13 +20875,13 @@
                                   "height": 13,
                                   "library": "feather",
                                   "icon": "star",
-                                  "fill": "$color/brand/ink"
+                                  "fill": "$color/brand/teal"
                                 },
                                 {
                                   "type": "text",
                                   "id": "FTwtR",
                                   "name": "Star count",
-                                  "fill": "$color/brand/ink",
+                                  "fill": "$color/text/body",
                                   "fontFamily": "$font/code",
                                   "fontSize": 13,
                                   "fontWeight": "400",
@@ -20973,338 +20891,11 @@
                               ]
                             }
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": "icon",
-                      "id": "dz2L3",
-                      "name": "Icon chevron-up",
-                      "width": 20,
-                      "height": 20,
-                      "library": "feather",
-                      "icon": "chevron-up",
-                      "fill": "$color/brand/ink"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "w7EVL",
-                  "name": "Open details Figma Tickets Plugin",
-                  "width": "fill_container",
-                  "stroke": "$color/brand/ink",
-                  "strokeWidth": 0.5,
-                  "strokeAlignment": "inner",
-                  "fill": "$color/surface/white",
-                  "layout": "vertical",
-                  "children": [
-                    {
-                      "type": "rectangle",
-                      "id": "loyln",
-                      "name": "Figma Tickets Plugin image",
-                      "width": "fill_container",
-                      "height": 220,
-                      "stroke": "$color/brand/ink",
-                      "strokeWidth": 0.5,
-                      "strokeAlignment": "inner",
-                      "fill": {
-                        "type": "image",
-                        "enabled": true,
-                        "url": "images/project-figma-tickets.jpg",
-                        "mode": "cover"
-                      }
-                    },
-                    {
-                      "type": "frame",
-                      "id": "aWd4M",
-                      "name": "Repository facts",
-                      "width": "fill_container",
-                      "stroke": "$color/brand/ink",
-                      "strokeWidth": {
-                        "right": 0.5,
-                        "bottom": 0.5,
-                        "left": 0.5
-                      },
-                      "strokeAlignment": "inner",
-                      "layout": "vertical",
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "M9RU2",
-                          "name": "Facts row 1",
-                          "width": "fill_container",
-                          "children": [
-                            {
-                              "type": "frame",
-                              "id": "OHiky",
-                              "name": "Stars fact",
-                              "width": "fill_container",
-                              "layout": "vertical",
-                              "gap": 2,
-                              "padding": [
-                                12,
-                                16
-                              ],
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "w8L9Bh",
-                                  "name": "Stars value row",
-                                  "gap": 6,
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "kNR0L",
-                                      "name": "Icon star",
-                                      "width": 16,
-                                      "height": 16,
-                                      "library": "feather",
-                                      "icon": "star",
-                                      "fill": "$color/brand/teal"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "JRjaT",
-                                      "name": "Stars value",
-                                      "fill": "$color/brand/ink",
-                                      "fontFamily": "$font/display",
-                                      "fontSize": 17,
-                                      "fontWeight": "500",
-                                      "lineHeight": 1.4,
-                                      "content": "4"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "text",
-                                  "id": "H37W6r",
-                                  "name": "Stars caption",
-                                  "fill": "$color/text/body",
-                                  "fontFamily": "$font/body",
-                                  "fontSize": 12,
-                                  "fontWeight": "400",
-                                  "lineHeight": 1.4,
-                                  "content": "Stars"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "mNEjN",
-                              "name": "Commits fact",
-                              "width": "fill_container",
-                              "stroke": "$color/border/hairline",
-                              "strokeWidth": {
-                                "left": 0.5
-                              },
-                              "strokeAlignment": "inner",
-                              "layout": "vertical",
-                              "gap": 2,
-                              "padding": [
-                                12,
-                                16
-                              ],
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "oSEOH",
-                                  "name": "Commits value row",
-                                  "gap": 6,
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "x12ucL",
-                                      "name": "Commits value",
-                                      "fill": "$color/brand/ink",
-                                      "fontFamily": "$font/display",
-                                      "fontSize": 17,
-                                      "fontWeight": "500",
-                                      "lineHeight": 1.4,
-                                      "content": "22"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "text",
-                                  "id": "v16Kp3",
-                                  "name": "Commits caption",
-                                  "fill": "$color/text/body",
-                                  "fontFamily": "$font/body",
-                                  "fontSize": 12,
-                                  "fontWeight": "400",
-                                  "lineHeight": 1.4,
-                                  "content": "Commits"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "FDreR",
-                          "name": "Facts row 2",
-                          "width": "fill_container",
-                          "stroke": "$color/border/hairline",
-                          "strokeWidth": {
-                            "top": 0.5
-                          },
-                          "strokeAlignment": "inner",
-                          "children": [
-                            {
-                              "type": "frame",
-                              "id": "xz0ZF",
-                              "name": "Language fact",
-                              "width": "fill_container",
-                              "layout": "vertical",
-                              "gap": 2,
-                              "padding": [
-                                12,
-                                16
-                              ],
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "tnIke",
-                                  "name": "Language value row",
-                                  "gap": 6,
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "sZrrY",
-                                      "name": "Language value",
-                                      "fill": "$color/brand/ink",
-                                      "fontFamily": "$font/display",
-                                      "fontSize": 17,
-                                      "fontWeight": "500",
-                                      "lineHeight": 1.4,
-                                      "content": "TypeScript"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "text",
-                                  "id": "PGzH7",
-                                  "name": "Language caption",
-                                  "fill": "$color/text/body",
-                                  "fontFamily": "$font/body",
-                                  "fontSize": 12,
-                                  "fontWeight": "400",
-                                  "lineHeight": 1.4,
-                                  "content": "Language"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "rzjpx",
-                              "name": "Updated fact",
-                              "width": "fill_container",
-                              "stroke": "$color/border/hairline",
-                              "strokeWidth": {
-                                "left": 0.5
-                              },
-                              "strokeAlignment": "inner",
-                              "layout": "vertical",
-                              "gap": 2,
-                              "padding": [
-                                12,
-                                16
-                              ],
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "QGN5U",
-                                  "name": "Updated value row",
-                                  "gap": 6,
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "pJvAI",
-                                      "name": "Updated value",
-                                      "fill": "$color/brand/ink",
-                                      "fontFamily": "$font/display",
-                                      "fontSize": 17,
-                                      "fontWeight": "500",
-                                      "lineHeight": 1.4,
-                                      "content": "Sep 2025"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "text",
-                                  "id": "mCT2B",
-                                  "name": "Updated caption",
-                                  "fill": "$color/text/body",
-                                  "fontFamily": "$font/body",
-                                  "fontSize": 12,
-                                  "fontWeight": "400",
-                                  "lineHeight": 1.4,
-                                  "content": "Updated"
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "RD9JD",
-                      "name": "Preview text",
-                      "width": "fill_container",
-                      "layout": "vertical",
-                      "gap": 16,
-                      "padding": 16,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "xGtgN",
-                          "name": "Heading",
-                          "width": "fill_container",
-                          "layout": "vertical",
-                          "gap": 6,
-                          "children": [
-                            {
-                              "type": "frame",
-                              "id": "vHvxC",
-                              "name": "Source line",
-                              "gap": 8,
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "A2McWh",
-                                  "name": "Icon github",
-                                  "width": 14,
-                                  "height": 14,
-                                  "library": "feather",
-                                  "icon": "github",
-                                  "fill": "$color/text/body"
-                                },
-                                {
-                                  "type": "text",
-                                  "id": "GRNjR",
-                                  "name": "Repository path",
-                                  "fill": "$color/text/body",
-                                  "fontFamily": "$font/code",
-                                  "fontSize": 13,
-                                  "fontWeight": "400",
-                                  "lineHeight": 1.35,
-                                  "content": "vickywane/figma-ai-tickets"
-                                }
-                              ]
-                            }
-                          ]
                         },
                         {
                           "type": "text",
-                          "id": "iIibG",
-                          "name": "Preview description",
+                          "id": "ECRzW",
+                          "name": "Project description",
                           "width": "fill_container",
                           "fill": "$color/text/body",
                           "fontFamily": "$font/body",
@@ -21316,121 +20907,13 @@
                         },
                         {
                           "type": "frame",
-                          "id": "MlZNU",
+                          "id": "Fmc0A",
                           "name": "Tools",
                           "width": "fill_container",
+                          "layout": "vertical",
                           "gap": 6,
-                          "children": [
-                            {
-                              "type": "frame",
-                              "id": "fT7vW",
-                              "name": "Figma Plugin API tag",
-                              "stroke": "$color/border/hairline",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "padding": [
-                                3,
-                                6
-                              ],
-                              "children": [
-                                {
-                                  "type": "text",
-                                  "id": "reCB1",
-                                  "name": "Figma Plugin API label",
-                                  "fill": "$color/text/body",
-                                  "fontFamily": "$font/display",
-                                  "fontSize": 12,
-                                  "fontWeight": "400",
-                                  "lineHeight": 1.5,
-                                  "content": "Figma Plugin API"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "TONTL",
-                              "name": "React tag",
-                              "stroke": "$color/border/hairline",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "padding": [
-                                3,
-                                6
-                              ],
-                              "children": [
-                                {
-                                  "type": "text",
-                                  "id": "k3Q8KQ",
-                                  "name": "React label",
-                                  "fill": "$color/text/body",
-                                  "fontFamily": "$font/display",
-                                  "fontSize": 12,
-                                  "fontWeight": "400",
-                                  "lineHeight": 1.5,
-                                  "content": "React"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "d0MUa",
-                              "name": "Vite tag",
-                              "stroke": "$color/border/hairline",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "padding": [
-                                3,
-                                6
-                              ],
-                              "children": [
-                                {
-                                  "type": "text",
-                                  "id": "Rpqyo",
-                                  "name": "Vite label",
-                                  "fill": "$color/text/body",
-                                  "fontFamily": "$font/display",
-                                  "fontSize": 12,
-                                  "fontWeight": "400",
-                                  "lineHeight": 1.5,
-                                  "content": "Vite"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "M0h7k",
-                              "name": "TailwindCSS tag",
-                              "stroke": "$color/border/hairline",
-                              "strokeWidth": 1,
-                              "strokeAlignment": "inner",
-                              "padding": [
-                                3,
-                                6
-                              ],
-                              "children": [
-                                {
-                                  "type": "text",
-                                  "id": "hxkxP",
-                                  "name": "TailwindCSS label",
-                                  "fill": "$color/text/body",
-                                  "fontFamily": "$font/display",
-                                  "fontSize": 12,
-                                  "fontWeight": "400",
-                                  "lineHeight": 1.5,
-                                  "content": "TailwindCSS"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "nXi2k",
-                          "name": "Links",
-                          "width": "fill_container",
-                          "gap": 12,
                           "padding": [
-                            8,
+                            4,
                             0,
                             0,
                             0
@@ -21438,79 +20921,109 @@
                           "children": [
                             {
                               "type": "frame",
-                              "id": "BDyHB",
-                              "name": "View repository button",
-                              "width": "fill_container",
-                              "height": 48,
-                              "fill": "$color/brand/ink",
-                              "gap": 10,
-                              "padding": [
-                                0,
-                                8
-                              ],
-                              "justifyContent": "center",
-                              "alignItems": "center",
+                              "id": "sdMgl",
+                              "name": "Tools line 1",
+                              "gap": 6,
                               "children": [
                                 {
-                                  "type": "icon",
-                                  "id": "eGNOr",
-                                  "name": "Icon github",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "github",
-                                  "fill": "$color/text/on-dark"
+                                  "type": "frame",
+                                  "id": "Im4kP",
+                                  "name": "Figma Plugin API tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "zqPRP",
+                                      "name": "Figma Plugin API label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "Figma Plugin API"
+                                    }
+                                  ]
                                 },
                                 {
-                                  "type": "text",
-                                  "id": "DJErf",
-                                  "name": "View repository label",
-                                  "fill": "$color/text/on-dark",
-                                  "fontFamily": "$font/display",
-                                  "fontSize": 14,
-                                  "fontWeight": "500",
-                                  "lineHeight": 1.35,
-                                  "content": "Repository"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "urmLh",
-                              "name": "Watch demo button",
-                              "width": "fill_container",
-                              "height": 48,
-                              "stroke": "$color/brand/ink",
-                              "strokeWidth": 0.5,
-                              "strokeAlignment": "inner",
-                              "gap": 10,
-                              "padding": [
-                                0,
-                                8
-                              ],
-                              "justifyContent": "center",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "icon",
-                                  "id": "dVgxv",
-                                  "name": "Icon play",
-                                  "width": 18,
-                                  "height": 18,
-                                  "library": "feather",
-                                  "icon": "play",
-                                  "fill": "$color/brand/ink"
+                                  "type": "frame",
+                                  "id": "NfTgi",
+                                  "name": "React tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "IdY1a",
+                                      "name": "React label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "React"
+                                    }
+                                  ]
                                 },
                                 {
-                                  "type": "text",
-                                  "id": "buLQ6",
-                                  "name": "Watch demo label",
-                                  "fill": "$color/brand/ink",
-                                  "fontFamily": "$font/display",
-                                  "fontSize": 14,
-                                  "fontWeight": "500",
-                                  "lineHeight": 1.35,
-                                  "content": "Watch demo"
+                                  "type": "frame",
+                                  "id": "q0dhg",
+                                  "name": "Vite tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "xCRne",
+                                      "name": "Vite label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "Vite"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "ZqasP",
+                                  "name": "TailwindCSS tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "YKW8V",
+                                      "name": "TailwindCSS label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "TailwindCSS"
+                                    }
+                                  ]
                                 }
                               ]
                             }
@@ -21523,16 +21036,17 @@
                 {
                   "type": "frame",
                   "id": "b7WbEi",
-                  "name": "Index row Email Applications Extractor",
+                  "name": "Project link Email Applications Extractor",
                   "width": "fill_container",
                   "stroke": "$color/border/hairline",
                   "strokeWidth": {
                     "bottom": 0.5
                   },
                   "strokeAlignment": "inner",
+                  "fill": "#D0DB9700",
                   "gap": 12,
                   "padding": [
-                    14,
+                    20,
                     0
                   ],
                   "alignItems": "center",
@@ -21543,7 +21057,7 @@
                       "name": "Row text",
                       "width": "fill_container",
                       "layout": "vertical",
-                      "gap": 4,
+                      "gap": 8,
                       "children": [
                         {
                           "type": "text",
@@ -21552,7 +21066,7 @@
                           "width": "fill_container",
                           "fill": "$color/brand/ink",
                           "fontFamily": "$font/display",
-                          "fontSize": 19,
+                          "fontSize": 18,
                           "fontWeight": "500",
                           "letterSpacing": -0.2,
                           "lineHeight": 1.25,
@@ -21578,34 +21092,137 @@
                               "content": "Software · 2024"
                             }
                           ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "AX2wZ",
+                          "name": "Project description",
+                          "width": "fill_container",
+                          "fill": "$color/text/body",
+                          "fontFamily": "$font/body",
+                          "fontSize": 15,
+                          "fontWeight": "400",
+                          "lineHeight": 1.55,
+                          "content": "Reads applications from Gmail and Outlook, pulls out the details and files them in Google Docs and Sheets.",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "MmzkK",
+                          "name": "Tools",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "padding": [
+                            4,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "jo6g1",
+                              "name": "Tools line 1",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "ttbIz",
+                                  "name": "Azure Cognitive Service tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "SKPUp",
+                                      "name": "Azure Cognitive Service label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "Azure Cognitive Service"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "zgYZp",
+                                  "name": "Fastify tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "DJSJx",
+                                      "name": "Fastify label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "Fastify"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "i6scF",
+                                  "name": "Firebase tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "abUOd",
+                                      "name": "Firebase label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "Firebase"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ]
-                    },
-                    {
-                      "type": "icon",
-                      "id": "spoX5",
-                      "name": "Icon chevron-down",
-                      "width": 20,
-                      "height": 20,
-                      "library": "feather",
-                      "icon": "chevron-down",
-                      "fill": "$color/brand/ink"
                     }
                   ]
                 },
                 {
                   "type": "frame",
                   "id": "SEg6T",
-                  "name": "Index row Event-Driven Currency Predictor",
+                  "name": "Project link Event-Driven Currency Predictor",
                   "width": "fill_container",
                   "stroke": "$color/border/hairline",
                   "strokeWidth": {
                     "bottom": 0.5
                   },
                   "strokeAlignment": "inner",
+                  "fill": "#D0DB9700",
                   "gap": 12,
                   "padding": [
-                    14,
+                    20,
                     0
                   ],
                   "alignItems": "center",
@@ -21616,7 +21233,7 @@
                       "name": "Row text",
                       "width": "fill_container",
                       "layout": "vertical",
-                      "gap": 4,
+                      "gap": 8,
                       "children": [
                         {
                           "type": "text",
@@ -21625,7 +21242,7 @@
                           "width": "fill_container",
                           "fill": "$color/brand/ink",
                           "fontFamily": "$font/display",
-                          "fontSize": 19,
+                          "fontSize": 18,
                           "fontWeight": "500",
                           "letterSpacing": -0.2,
                           "lineHeight": 1.25,
@@ -21681,34 +21298,170 @@
                               ]
                             }
                           ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "ajoZV",
+                          "name": "Project description",
+                          "width": "fill_container",
+                          "fill": "$color/text/body",
+                          "fontFamily": "$font/body",
+                          "fontSize": 15,
+                          "fontWeight": "400",
+                          "lineHeight": 1.55,
+                          "content": "Pulls forex prices and scores the news about each currency, then predicts where the rate goes next. Runs on event-driven AWS services.",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "yjPde",
+                          "name": "Tools",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "padding": [
+                            4,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "gr0Xu",
+                              "name": "Tools line 1",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "n3fA8",
+                                  "name": "AWS SageMaker tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "b3vCMI",
+                                      "name": "AWS SageMaker label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "AWS SageMaker"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "NpXZK",
+                                  "name": "AWS Lambda tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "Nbd40",
+                                      "name": "AWS Lambda label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "AWS Lambda"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "YOZsb",
+                                  "name": "DynamoDB tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "oglIw",
+                                      "name": "DynamoDB label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "DynamoDB"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "m4oPV",
+                              "name": "Tools line 2",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "x8tHd",
+                                  "name": "API Gateway tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "i2Velw",
+                                      "name": "API Gateway label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "API Gateway"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ]
-                    },
-                    {
-                      "type": "icon",
-                      "id": "bo8th",
-                      "name": "Icon chevron-down",
-                      "width": 20,
-                      "height": 20,
-                      "library": "feather",
-                      "icon": "chevron-down",
-                      "fill": "$color/brand/ink"
                     }
                   ]
                 },
                 {
                   "type": "frame",
                   "id": "pYjkp",
-                  "name": "Index row Arduino Plant Watering System",
+                  "name": "Project link Arduino Plant Watering System",
                   "width": "fill_container",
                   "stroke": "$color/border/hairline",
                   "strokeWidth": {
                     "bottom": 0.5
                   },
                   "strokeAlignment": "inner",
+                  "fill": "#D0DB9700",
                   "gap": 12,
                   "padding": [
-                    14,
+                    20,
                     0
                   ],
                   "alignItems": "center",
@@ -21719,7 +21472,7 @@
                       "name": "Row text",
                       "width": "fill_container",
                       "layout": "vertical",
-                      "gap": 4,
+                      "gap": 8,
                       "children": [
                         {
                           "type": "text",
@@ -21728,7 +21481,7 @@
                           "width": "fill_container",
                           "fill": "$color/brand/ink",
                           "fontFamily": "$font/display",
-                          "fontSize": 19,
+                          "fontSize": 18,
                           "fontWeight": "500",
                           "letterSpacing": -0.2,
                           "lineHeight": 1.25,
@@ -21754,34 +21507,137 @@
                               "content": "Hardware · 2024"
                             }
                           ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "kS4C2",
+                          "name": "Project description",
+                          "width": "fill_container",
+                          "fill": "$color/text/body",
+                          "fontFamily": "$font/body",
+                          "fontSize": 15,
+                          "fontWeight": "400",
+                          "lineHeight": 1.55,
+                          "content": "A soil hygrometer tells an Arduino Uno when the plant is dry. It runs the pump, lights an LED and sounds a buzzer.",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "zsQXZ",
+                          "name": "Tools",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "padding": [
+                            4,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Bvw5E",
+                              "name": "Tools line 1",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "Cbtlq",
+                                  "name": "Arduino Uno tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "WSBKp",
+                                      "name": "Arduino Uno label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "Arduino Uno"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "u1iV1",
+                                  "name": "Soil hygrometer tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "V7YXyw",
+                                      "name": "Soil hygrometer label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "Soil hygrometer"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "TlBCJ",
+                                  "name": "Water pump tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "Xodbx",
+                                      "name": "Water pump label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "Water pump"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ]
-                    },
-                    {
-                      "type": "icon",
-                      "id": "w4zWWt",
-                      "name": "Icon chevron-down",
-                      "width": 20,
-                      "height": 20,
-                      "library": "feather",
-                      "icon": "chevron-down",
-                      "fill": "$color/brand/ink"
                     }
                   ]
                 },
                 {
                   "type": "frame",
                   "id": "PNA8p",
-                  "name": "Index row Image Filter Design",
+                  "name": "Project link Image Filter Design",
                   "width": "fill_container",
                   "stroke": "$color/border/hairline",
                   "strokeWidth": {
                     "bottom": 0.5
                   },
                   "strokeAlignment": "inner",
+                  "fill": "#D0DB9700",
                   "gap": 12,
                   "padding": [
-                    14,
+                    20,
                     0
                   ],
                   "alignItems": "center",
@@ -21792,7 +21648,7 @@
                       "name": "Row text",
                       "width": "fill_container",
                       "layout": "vertical",
-                      "gap": 4,
+                      "gap": 8,
                       "children": [
                         {
                           "type": "text",
@@ -21801,7 +21657,7 @@
                           "width": "fill_container",
                           "fill": "$color/brand/ink",
                           "fontFamily": "$font/display",
-                          "fontSize": 19,
+                          "fontSize": 18,
                           "fontWeight": "500",
                           "letterSpacing": -0.2,
                           "lineHeight": 1.25,
@@ -21827,34 +21683,112 @@
                               "content": "Image · 2024"
                             }
                           ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "c9Yn0",
+                          "name": "Project description",
+                          "width": "fill_container",
+                          "fill": "$color/text/body",
+                          "fontFamily": "$font/body",
+                          "fontSize": 15,
+                          "fontWeight": "400",
+                          "lineHeight": 1.55,
+                          "content": "Custom filters built by splitting an image into its red, green and blue channels and recombining them.",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "OjRc5",
+                          "name": "Tools",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "padding": [
+                            4,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "PWJAN",
+                              "name": "Tools line 1",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "i2Cr1",
+                                  "name": "Filter Forge tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "B7qWYv",
+                                      "name": "Filter Forge label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "Filter Forge"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "WqHoN",
+                                  "name": "Photoshop tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "BIy5d",
+                                      "name": "Photoshop label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "Photoshop"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ]
-                    },
-                    {
-                      "type": "icon",
-                      "id": "t8Q9FK",
-                      "name": "Icon chevron-down",
-                      "width": 20,
-                      "height": 20,
-                      "library": "feather",
-                      "icon": "chevron-down",
-                      "fill": "$color/brand/ink"
                     }
                   ]
                 },
                 {
                   "type": "frame",
                   "id": "j5AVh8",
-                  "name": "Index row Car Morph",
+                  "name": "Project link Car Morph",
                   "width": "fill_container",
                   "stroke": "$color/border/hairline",
                   "strokeWidth": {
                     "bottom": 0.5
                   },
                   "strokeAlignment": "inner",
+                  "fill": "#D0DB9700",
                   "gap": 12,
                   "padding": [
-                    14,
+                    20,
                     0
                   ],
                   "alignItems": "center",
@@ -21865,7 +21799,7 @@
                       "name": "Row text",
                       "width": "fill_container",
                       "layout": "vertical",
-                      "gap": 4,
+                      "gap": 8,
                       "children": [
                         {
                           "type": "text",
@@ -21874,7 +21808,7 @@
                           "width": "fill_container",
                           "fill": "$color/brand/ink",
                           "fontFamily": "$font/display",
-                          "fontSize": 19,
+                          "fontSize": 18,
                           "fontWeight": "500",
                           "letterSpacing": -0.2,
                           "lineHeight": 1.25,
@@ -21900,34 +21834,87 @@
                               "content": "Image · 2024"
                             }
                           ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "aLrOI",
+                          "name": "Project description",
+                          "width": "fill_container",
+                          "fill": "$color/text/body",
+                          "fontFamily": "$font/body",
+                          "fontSize": 15,
+                          "fontWeight": "400",
+                          "lineHeight": 1.55,
+                          "content": "One Mercedes becomes another. Matching points on both photos guide every frame in between.",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "M8c5b",
+                          "name": "Tools",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "padding": [
+                            4,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "m3hZn",
+                              "name": "Tools line 1",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "Hypar",
+                                  "name": "WinMorph tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "KqmiP",
+                                      "name": "WinMorph label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "WinMorph"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ]
-                    },
-                    {
-                      "type": "icon",
-                      "id": "TAem6",
-                      "name": "Icon chevron-down",
-                      "width": 20,
-                      "height": 20,
-                      "library": "feather",
-                      "icon": "chevron-down",
-                      "fill": "$color/brand/ink"
                     }
                   ]
                 },
                 {
                   "type": "frame",
                   "id": "N4NptD",
-                  "name": "Index row Terrain at Sunrise",
+                  "name": "Project link Terrain at Sunrise",
                   "width": "fill_container",
                   "stroke": "$color/border/hairline",
                   "strokeWidth": {
                     "bottom": 0.5
                   },
                   "strokeAlignment": "inner",
+                  "fill": "#D0DB9700",
                   "gap": 12,
                   "padding": [
-                    14,
+                    20,
                     0
                   ],
                   "alignItems": "center",
@@ -21938,7 +21925,7 @@
                       "name": "Row text",
                       "width": "fill_container",
                       "layout": "vertical",
-                      "gap": 4,
+                      "gap": 8,
                       "children": [
                         {
                           "type": "text",
@@ -21947,7 +21934,7 @@
                           "width": "fill_container",
                           "fill": "$color/brand/ink",
                           "fontFamily": "$font/display",
-                          "fontSize": 19,
+                          "fontSize": 18,
                           "fontWeight": "500",
                           "letterSpacing": -0.2,
                           "lineHeight": 1.25,
@@ -21973,34 +21960,87 @@
                               "content": "Image · 2024"
                             }
                           ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "M5dSey",
+                          "name": "Project description",
+                          "width": "fill_container",
+                          "fill": "$color/text/body",
+                          "fontFamily": "$font/body",
+                          "fontSize": 15,
+                          "fontWeight": "400",
+                          "lineHeight": 1.55,
+                          "content": "A computer-generated mountain range, from bare fractal terrain to clouds and low morning light.",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "FBd2R",
+                          "name": "Tools",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "padding": [
+                            4,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "L8fb3",
+                              "name": "Tools line 1",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "kl1yM",
+                                  "name": "Terragen tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "tEzzY",
+                                      "name": "Terragen label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "Terragen"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ]
-                    },
-                    {
-                      "type": "icon",
-                      "id": "k18pur",
-                      "name": "Icon chevron-down",
-                      "width": 20,
-                      "height": 20,
-                      "library": "feather",
-                      "icon": "chevron-down",
-                      "fill": "$color/brand/ink"
                     }
                   ]
                 },
                 {
                   "type": "frame",
                   "id": "GFSn8",
-                  "name": "Index row Anaglyph Photographs",
+                  "name": "Project link Anaglyph Photographs",
                   "width": "fill_container",
                   "stroke": "$color/border/hairline",
                   "strokeWidth": {
                     "bottom": 0.5
                   },
                   "strokeAlignment": "inner",
+                  "fill": "#D0DB9700",
                   "gap": 12,
                   "padding": [
-                    14,
+                    20,
                     0
                   ],
                   "alignItems": "center",
@@ -22011,7 +22051,7 @@
                       "name": "Row text",
                       "width": "fill_container",
                       "layout": "vertical",
-                      "gap": 4,
+                      "gap": 8,
                       "children": [
                         {
                           "type": "text",
@@ -22020,7 +22060,7 @@
                           "width": "fill_container",
                           "fill": "$color/brand/ink",
                           "fontFamily": "$font/display",
-                          "fontSize": 19,
+                          "fontSize": 18,
                           "fontWeight": "500",
                           "letterSpacing": -0.2,
                           "lineHeight": 1.25,
@@ -22046,34 +22086,87 @@
                               "content": "Image · 2024"
                             }
                           ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "zcjFb",
+                          "name": "Project description",
+                          "width": "fill_container",
+                          "fill": "$color/text/body",
+                          "fontFamily": "$font/body",
+                          "fontSize": 15,
+                          "fontWeight": "400",
+                          "lineHeight": 1.55,
+                          "content": "A flat photo of a dog, split into red and cyan so it stands out through paper 3D glasses.",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Z65gld",
+                          "name": "Tools",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "padding": [
+                            4,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "ea9K4",
+                              "name": "Tools line 1",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "TlRxb",
+                                  "name": "Photoshop tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "v1c1q",
+                                      "name": "Photoshop label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "Photoshop"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ]
-                    },
-                    {
-                      "type": "icon",
-                      "id": "H2Ivp",
-                      "name": "Icon chevron-down",
-                      "width": 20,
-                      "height": 20,
-                      "library": "feather",
-                      "icon": "chevron-down",
-                      "fill": "$color/brand/ink"
                     }
                   ]
                 },
                 {
                   "type": "frame",
                   "id": "Vr0tM",
-                  "name": "Index row VCV Rack Synthesizer",
+                  "name": "Project link VCV Rack Synthesizer",
                   "width": "fill_container",
                   "stroke": "$color/border/hairline",
                   "strokeWidth": {
                     "bottom": 0.5
                   },
                   "strokeAlignment": "inner",
+                  "fill": "#D0DB9700",
                   "gap": 12,
                   "padding": [
-                    14,
+                    20,
                     0
                   ],
                   "alignItems": "center",
@@ -22084,7 +22177,7 @@
                       "name": "Row text",
                       "width": "fill_container",
                       "layout": "vertical",
-                      "gap": 4,
+                      "gap": 8,
                       "children": [
                         {
                           "type": "text",
@@ -22093,7 +22186,7 @@
                           "width": "fill_container",
                           "fill": "$color/brand/ink",
                           "fontFamily": "$font/display",
-                          "fontSize": 19,
+                          "fontSize": 18,
                           "fontWeight": "500",
                           "letterSpacing": -0.2,
                           "lineHeight": 1.25,
@@ -22119,34 +22212,84 @@
                               "content": "Sound · 2024"
                             }
                           ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "b1sMa",
+                          "name": "Project description",
+                          "width": "fill_container",
+                          "fill": "$color/text/body",
+                          "fontFamily": "$font/body",
+                          "fontSize": 15,
+                          "fontWeight": "400",
+                          "lineHeight": 1.55,
+                          "content": "A modular synthesizer patched together in software, with no hardware to buy.",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "FxS6B",
+                          "name": "Tools",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "padding": [
+                            4,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "xDxT7",
+                              "name": "Tools line 1",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "mHWXw",
+                                  "name": "VCV Rack tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "xbcYx",
+                                      "name": "VCV Rack label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "VCV Rack"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ]
-                    },
-                    {
-                      "type": "icon",
-                      "id": "o6AWW",
-                      "name": "Icon chevron-down",
-                      "width": 20,
-                      "height": 20,
-                      "library": "feather",
-                      "icon": "chevron-down",
-                      "fill": "$color/brand/ink"
                     }
                   ]
                 },
                 {
                   "type": "frame",
                   "id": "jpCWe",
-                  "name": "Index row Horse Kicks Sonification",
+                  "name": "Project link Horse Kicks Sonification",
                   "width": "fill_container",
                   "stroke": "$color/border/hairline",
-                  "strokeWidth": {
-                    "bottom": 0.5
-                  },
                   "strokeAlignment": "inner",
+                  "fill": "#D0DB9700",
                   "gap": 12,
                   "padding": [
-                    14,
+                    20,
                     0
                   ],
                   "alignItems": "center",
@@ -22157,7 +22300,7 @@
                       "name": "Row text",
                       "width": "fill_container",
                       "layout": "vertical",
-                      "gap": 4,
+                      "gap": 8,
                       "children": [
                         {
                           "type": "text",
@@ -22166,7 +22309,7 @@
                           "width": "fill_container",
                           "fill": "$color/brand/ink",
                           "fontFamily": "$font/display",
-                          "fontSize": 19,
+                          "fontSize": 18,
                           "fontWeight": "500",
                           "letterSpacing": -0.2,
                           "lineHeight": 1.25,
@@ -22192,18 +22335,70 @@
                               "content": "Sound · 2023"
                             }
                           ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "W9xj5l",
+                          "name": "Project description",
+                          "width": "fill_container",
+                          "fill": "$color/text/body",
+                          "fontFamily": "$font/body",
+                          "fontSize": 15,
+                          "fontWeight": "400",
+                          "lineHeight": 1.55,
+                          "content": "A dataset of Prussian cavalry deaths by horse kick, played back as piano notes.",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "GboUD",
+                          "name": "Tools",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "padding": [
+                            4,
+                            0,
+                            0,
+                            0
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "row6d",
+                              "name": "Tools line 1",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "PXxcU",
+                                  "name": "TwoTone tag",
+                                  "stroke": "$color/border/hairline",
+                                  "strokeWidth": 1,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    3,
+                                    8
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "JYriV",
+                                      "name": "TwoTone label",
+                                      "fill": "$color/text/body",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 12,
+                                      "fontWeight": "400",
+                                      "lineHeight": 1.5,
+                                      "content": "TwoTone"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ]
-                    },
-                    {
-                      "type": "icon",
-                      "id": "f0EEt",
-                      "name": "Icon chevron-down",
-                      "width": 20,
-                      "height": 20,
-                      "library": "feather",
-                      "icon": "chevron-down",
-                      "fill": "$color/brand/ink"
                     }
                   ]
                 }
@@ -22261,7 +22456,7 @@
                 {
                   "type": "frame",
                   "id": "pKK9Y",
-                  "name": "State Live site and repository",
+                  "name": "State Repository with stars",
                   "width": "fill_container",
                   "layout": "vertical",
                   "gap": 16,
@@ -22285,7 +22480,7 @@
                           "fontSize": 18,
                           "fontWeight": "500",
                           "lineHeight": 1.35,
-                          "content": "Live site and repository",
+                          "content": "Repository with stars",
                           "textGrowth": "fixed-width"
                         },
                         {
@@ -22298,7 +22493,7 @@
                           "fontSize": 15,
                           "fontWeight": "400",
                           "lineHeight": 1.55,
-                          "content": "The live site becomes the main button. The portfolio is only an example here.",
+                          "content": "The facts bar leads with stars. The portfolio is only an example here.",
                           "textGrowth": "fixed-width"
                         }
                       ]
@@ -22308,7 +22503,7 @@
                       "id": "pYL0w",
                       "name": "Preview Portfolio Website",
                       "width": "fill_container",
-                      "height": 640,
+                      "height": 532,
                       "stroke": "$color/brand/ink",
                       "strokeWidth": 1,
                       "strokeAlignment": "inner",
@@ -22566,17 +22761,37 @@
                               "gap": 6,
                               "children": [
                                 {
-                                  "type": "text",
-                                  "id": "w3qDWE",
-                                  "name": "Preview title",
+                                  "type": "frame",
+                                  "id": "q0SG6",
+                                  "name": "Project page link",
                                   "width": "fill_container",
-                                  "fill": "$color/brand/ink",
-                                  "fontFamily": "$font/display",
-                                  "fontSize": 22,
-                                  "fontWeight": "500",
-                                  "lineHeight": 1.2,
-                                  "content": "Portfolio Website",
-                                  "textGrowth": "fixed-width"
+                                  "gap": 16,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "w3qDWE",
+                                      "name": "Preview title",
+                                      "width": "fill_container",
+                                      "fill": "$color/brand/ink",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 20,
+                                      "fontWeight": "500",
+                                      "lineHeight": 1.2,
+                                      "content": "Portfolio Website",
+                                      "textGrowth": "fixed-width"
+                                    },
+                                    {
+                                      "type": "icon",
+                                      "id": "vtpda",
+                                      "name": "Icon arrow-right",
+                                      "width": 22,
+                                      "height": 22,
+                                      "library": "feather",
+                                      "icon": "arrow-right",
+                                      "fill": "$color/brand/teal"
+                                    }
+                                  ]
                                 },
                                 {
                                   "type": "frame",
@@ -22706,104 +22921,6 @@
                                   ]
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "FpKqF",
-                              "name": "Spacer",
-                              "width": "fill_container",
-                              "height": "fill_container"
-                            },
-                            {
-                              "type": "frame",
-                              "id": "SNseb",
-                              "name": "Links",
-                              "width": "fill_container",
-                              "gap": 12,
-                              "padding": [
-                                8,
-                                0,
-                                0,
-                                0
-                              ],
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "IdugU",
-                                  "name": "Visit live site button",
-                                  "height": 48,
-                                  "fill": "$color/brand/ink",
-                                  "gap": 10,
-                                  "padding": [
-                                    0,
-                                    16
-                                  ],
-                                  "justifyContent": "center",
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "K0eA8",
-                                      "name": "Icon external-link",
-                                      "width": 18,
-                                      "height": 18,
-                                      "library": "feather",
-                                      "icon": "external-link",
-                                      "fill": "$color/text/on-dark"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "lf0fm",
-                                      "name": "Visit live site label",
-                                      "fill": "$color/text/on-dark",
-                                      "fontFamily": "$font/display",
-                                      "fontSize": 14,
-                                      "fontWeight": "500",
-                                      "lineHeight": 1.35,
-                                      "content": "Visit live site"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "h6EnzQ",
-                                  "name": "Repository button",
-                                  "height": 48,
-                                  "stroke": "$color/brand/ink",
-                                  "strokeWidth": 1,
-                                  "strokeAlignment": "inner",
-                                  "gap": 10,
-                                  "padding": [
-                                    0,
-                                    16
-                                  ],
-                                  "justifyContent": "center",
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "JKvgg",
-                                      "name": "Icon github",
-                                      "width": 18,
-                                      "height": 18,
-                                      "library": "feather",
-                                      "icon": "github",
-                                      "fill": "$color/brand/ink"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "kin5k",
-                                      "name": "Repository label",
-                                      "fill": "$color/brand/ink",
-                                      "fontFamily": "$font/display",
-                                      "fontSize": 14,
-                                      "fontWeight": "500",
-                                      "lineHeight": 1.35,
-                                      "content": "Repository"
-                                    }
-                                  ]
-                                }
-                              ]
                             }
                           ]
                         }
@@ -22861,7 +22978,7 @@
                       "id": "U9Zun",
                       "name": "Preview Arduino Plant Watering System",
                       "width": "fill_container",
-                      "height": 640,
+                      "height": 532,
                       "stroke": "$color/brand/ink",
                       "strokeWidth": 1,
                       "strokeAlignment": "inner",
@@ -23057,17 +23174,37 @@
                               "gap": 6,
                               "children": [
                                 {
-                                  "type": "text",
-                                  "id": "q3XVCJ",
-                                  "name": "Preview title",
+                                  "type": "frame",
+                                  "id": "anAAv",
+                                  "name": "Project page link",
                                   "width": "fill_container",
-                                  "fill": "$color/brand/ink",
-                                  "fontFamily": "$font/display",
-                                  "fontSize": 22,
-                                  "fontWeight": "500",
-                                  "lineHeight": 1.2,
-                                  "content": "Arduino Plant Watering System",
-                                  "textGrowth": "fixed-width"
+                                  "gap": 16,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "q3XVCJ",
+                                      "name": "Preview title",
+                                      "width": "fill_container",
+                                      "fill": "$color/brand/ink",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 20,
+                                      "fontWeight": "500",
+                                      "lineHeight": 1.2,
+                                      "content": "Arduino Plant Watering System",
+                                      "textGrowth": "fixed-width"
+                                    },
+                                    {
+                                      "type": "icon",
+                                      "id": "S7nN6",
+                                      "name": "Icon arrow-right",
+                                      "width": 22,
+                                      "height": 22,
+                                      "library": "feather",
+                                      "icon": "arrow-right",
+                                      "fill": "$color/brand/teal"
+                                    }
+                                  ]
                                 },
                                 {
                                   "type": "frame",
@@ -23197,104 +23334,6 @@
                                   ]
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "XXUFZ",
-                              "name": "Spacer",
-                              "width": "fill_container",
-                              "height": "fill_container"
-                            },
-                            {
-                              "type": "frame",
-                              "id": "KCMWJ",
-                              "name": "Links",
-                              "width": "fill_container",
-                              "gap": 12,
-                              "padding": [
-                                8,
-                                0,
-                                0,
-                                0
-                              ],
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "H2GBGt",
-                                  "name": "View repository button",
-                                  "height": 48,
-                                  "fill": "$color/brand/ink",
-                                  "gap": 10,
-                                  "padding": [
-                                    0,
-                                    16
-                                  ],
-                                  "justifyContent": "center",
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "wys4I",
-                                      "name": "Icon github",
-                                      "width": 18,
-                                      "height": 18,
-                                      "library": "feather",
-                                      "icon": "github",
-                                      "fill": "$color/text/on-dark"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "HyNHA",
-                                      "name": "View repository label",
-                                      "fill": "$color/text/on-dark",
-                                      "fontFamily": "$font/display",
-                                      "fontSize": 14,
-                                      "fontWeight": "500",
-                                      "lineHeight": 1.35,
-                                      "content": "View repository"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "FvyyT",
-                                  "name": "Watch demo button",
-                                  "height": 48,
-                                  "stroke": "$color/brand/ink",
-                                  "strokeWidth": 1,
-                                  "strokeAlignment": "inner",
-                                  "gap": 10,
-                                  "padding": [
-                                    0,
-                                    16
-                                  ],
-                                  "justifyContent": "center",
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "RML5a",
-                                      "name": "Icon play",
-                                      "width": 18,
-                                      "height": 18,
-                                      "library": "feather",
-                                      "icon": "play",
-                                      "fill": "$color/brand/ink"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "CYtbM",
-                                      "name": "Watch demo label",
-                                      "fill": "$color/brand/ink",
-                                      "fontFamily": "$font/display",
-                                      "fontSize": 14,
-                                      "fontWeight": "500",
-                                      "lineHeight": 1.35,
-                                      "content": "Watch demo"
-                                    }
-                                  ]
-                                }
-                              ]
                             }
                           ]
                         }
@@ -23342,7 +23381,7 @@
                           "fontSize": 15,
                           "fontWeight": "400",
                           "lineHeight": 1.55,
-                          "content": "The facts bar goes away and the write-up is the only link.",
+                          "content": "The facts bar goes away, and the date and type replace the repository name.",
                           "textGrowth": "fixed-width"
                         }
                       ]
@@ -23352,7 +23391,7 @@
                       "id": "i3Ael",
                       "name": "Preview Image Filter Design",
                       "width": "fill_container",
-                      "height": 640,
+                      "height": 532,
                       "stroke": "$color/brand/ink",
                       "strokeWidth": 1,
                       "strokeAlignment": "inner",
@@ -23394,17 +23433,37 @@
                               "gap": 6,
                               "children": [
                                 {
-                                  "type": "text",
-                                  "id": "BxHgT",
-                                  "name": "Preview title",
+                                  "type": "frame",
+                                  "id": "T9ESS",
+                                  "name": "Project page link",
                                   "width": "fill_container",
-                                  "fill": "$color/brand/ink",
-                                  "fontFamily": "$font/display",
-                                  "fontSize": 22,
-                                  "fontWeight": "500",
-                                  "lineHeight": 1.2,
-                                  "content": "Image Filter Design",
-                                  "textGrowth": "fixed-width"
+                                  "gap": 16,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "BxHgT",
+                                      "name": "Preview title",
+                                      "width": "fill_container",
+                                      "fill": "$color/brand/ink",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 20,
+                                      "fontWeight": "500",
+                                      "lineHeight": 1.2,
+                                      "content": "Image Filter Design",
+                                      "textGrowth": "fixed-width"
+                                    },
+                                    {
+                                      "type": "icon",
+                                      "id": "seJ3S",
+                                      "name": "Icon arrow-right",
+                                      "width": 22,
+                                      "height": 22,
+                                      "library": "feather",
+                                      "icon": "arrow-right",
+                                      "fill": "$color/brand/teal"
+                                    }
+                                  ]
                                 },
                                 {
                                   "type": "frame",
@@ -23499,65 +23558,6 @@
                                   ]
                                 }
                               ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "OTNQV",
-                              "name": "Spacer",
-                              "width": "fill_container",
-                              "height": "fill_container"
-                            },
-                            {
-                              "type": "frame",
-                              "id": "KQiG7",
-                              "name": "Links",
-                              "width": "fill_container",
-                              "gap": 12,
-                              "padding": [
-                                8,
-                                0,
-                                0,
-                                0
-                              ],
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "Uj6YS",
-                                  "name": "Read the write-up button",
-                                  "height": 48,
-                                  "fill": "$color/brand/ink",
-                                  "gap": 10,
-                                  "padding": [
-                                    0,
-                                    16
-                                  ],
-                                  "justifyContent": "center",
-                                  "alignItems": "center",
-                                  "children": [
-                                    {
-                                      "type": "icon",
-                                      "id": "Ps13x",
-                                      "name": "Icon arrow-right",
-                                      "width": 18,
-                                      "height": 18,
-                                      "library": "feather",
-                                      "icon": "arrow-right",
-                                      "fill": "$color/text/on-dark"
-                                    },
-                                    {
-                                      "type": "text",
-                                      "id": "FWRF6",
-                                      "name": "Read the write-up label",
-                                      "fill": "$color/text/on-dark",
-                                      "fontFamily": "$font/display",
-                                      "fontSize": 14,
-                                      "fontWeight": "500",
-                                      "lineHeight": 1.35,
-                                      "content": "Read the write-up"
-                                    }
-                                  ]
-                                }
-                              ]
                             }
                           ]
                         }
@@ -23577,7 +23577,7 @@
           "name": "Behaviour · Desktop",
           "width": 900,
           "height": 560,
-          "content": "Projects list and preview\n• Pointing at or focusing a name shows that project in the preview on the right. Clicking the name keeps it selected: after pointing at others, the preview goes back to it when the mouse leaves the list. Without a click, the last one pointed at stays.\n• Keyboard: the list is one tab stop. Up, Down, Home and End move between projects, Tab goes to the preview's links.\n• The preview follows the reader down the list: it sticks below the header, or by its bottom edge when it is taller than the screen. The page keeps its height between projects.\n• The list is every project in Sanity, newest first.\n• Stars appear in the list only when a repository has some.\n• The figures are the Repository facts fields in Sanity, copied from GitHub. The ones drawn are from 25 Dec 2026.\n• Buttons, first one filled: live site, repository, demo, write-up. The write-up opens on the site, the others in a new tab. Filled turns teal on hover, outlined turns ink.\n• A video cover shows its first frame and is the demo. A cover taller than wide is shown whole.\n• From 1024 to 1439 wide the project names are 20. A preview narrower than 480 uses the sizes in Preview states, and under 440 its facts are in two rows."
+          "content": "Projects list and preview\n• Every name is a link to that project's own page (/projects/[slug]). The slug comes from Sanity; without one it is made from the title. The page isn't built yet, so the links open the 404 page. Pointing at or focusing a name shows it in the preview and turns the name teal. The last one pointed at stays.\n• The project name in the preview, with its arrow, links to the same page.\n• Keyboard: the list is one tab stop. Up, Down, Home and End move between projects, Enter opens the project page, Tab goes to the project name in the preview.\n• The preview follows the reader down the list: it sticks below the header, or by its bottom edge when it is taller than the screen. The page keeps its height between projects.\n• The list is every project in Sanity, newest first.\n• Stars appear in the list only when a repository has some.\n• The figures are the Repository facts fields in Sanity, copied from GitHub. The ones drawn are from 25 Dec 2026.\n• The preview has no buttons. The repository name links to GitHub in a new tab; the live site, demo and write-up links are for the project page.\n• A video cover shows its first frame. A cover taller than wide is shown whole.\n• From 1024 to 1439 wide the project names are 18. A preview narrower than 480 uses the sizes in Preview states, and under 440 its facts are in two rows."
         },
         {
           "type": "note",
@@ -23587,7 +23587,7 @@
           "name": "Behaviour · Mobile",
           "width": 390,
           "height": 300,
-          "content": "Mobile, up to 1023 wide\n• Tapping a name opens its details in place. One stays open at a time, the first one to begin with. Tapping the open one closes it.\n• The tapped row stays where it is on the screen when one above it closes, unless the page is already at its top.\n• From 768 the image is 316 high and the facts are in one row."
+          "content": "Mobile, up to 1023 wide\n• The whole row is a link to that project's own page (/projects/[slug]), as on desktop.\n• Pictures, repository facts and the repository, live site and demo links are on the project page, not in this list."
         }
       ]
     },
