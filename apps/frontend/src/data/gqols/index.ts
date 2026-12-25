@@ -218,6 +218,41 @@ export const GET_CATEGORY_QUERY = ({ slug }: QueryTypeProps) => {
 `
 }
 
+// What a project's address is made from (see getProjectUrl). Fetch this and
+// PROJECT_QUERY with the "published" perspective: this API version returns
+// drafts too by default.
+export const PROJECT_LINKS_QUERY = `
+    *[_type == 'projects'] | order(publish_date desc){
+      _id,
+      name,
+      slug,
+      _updatedAt
+    }
+`
+
+// Everything /projects/<slug> shows, by $id.
+export const PROJECT_QUERY = `
+    *[_type == 'projects' && _id == $id][0]{
+      _id,
+      _updatedAt,
+      name,
+      slug,
+      url,
+      github_url,
+      teaser,
+      summary,
+      description,
+      status,
+      publish_date,
+      project_tools,
+      cover,
+      demo_url,
+      demo_caption,
+      screenshots,
+      body
+    }
+`
+
 // Site-wide copy (the footer sign-off). One document, id "siteSettings".
 export const SITE_SETTINGS_QUERY = `
     *[_id == "siteSettings"][0]{
