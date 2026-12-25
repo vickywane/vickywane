@@ -1,4 +1,5 @@
 import React, { useRef } from "react"
+import Link from "next/link"
 import cn from "classnames"
 import { FiStar } from "react-icons/fi"
 import { ProjectItem } from "./projects"
@@ -11,27 +12,21 @@ interface ProjectTabsProps {
   labelledBy: string
   projects: ProjectItem[]
   shownId?: string
-  /** The mouse is over a project. */
-  onPoint: (id: string) => void
-  /** The mouse left the list. */
-  onLeave: () => void
-  /** A project was clicked or focused. */
-  onSelect: (id: string) => void
+  /** A project was pointed at or focused. */
+  onShow: (id: string) => void
 }
 
 /**
  * The desktop list. It is a set of tabs for the preview next to it: Tab goes
- * from the list straight to the preview's links, the arrow keys move between
- * projects.
+ * from the list straight to the preview's link, the arrow keys move between
+ * projects. Clicking a project, or Enter, opens its page.
  */
 const ProjectTabs = ({
   idPrefix,
   labelledBy,
   projects,
   shownId,
-  onPoint,
-  onLeave,
-  onSelect,
+  onShow,
 }: ProjectTabsProps) => {
   const listRef = useRef<HTMLDivElement>(null)
 
@@ -48,7 +43,7 @@ const ProjectTabs = ({
     if (next === undefined) return
 
     event.preventDefault()
-    // Focusing it selects it.
+    // Focusing it shows it.
     tabs[next].focus()
   }
 
@@ -59,16 +54,17 @@ const ProjectTabs = ({
       aria-orientation="vertical"
       aria-labelledby={labelledBy}
       onKeyDown={onKeyDown}
-      onMouseLeave={onLeave}
       className="hidden lg:block"
     >
-      {projects.map(({ id, title, type, year, stars }) => {
+      {projects.map(({ id, title, href, type, year, stars }) => {
         const isShown = id === shownId
 
         return (
-          <button
+          <Link
             key={id}
-            type="button"
+            href={href}
+            // /projects/<slug> has no page yet, so prefetching would only be a 404.
+            prefetch={false}
             role="tab"
             id={tabId(idPrefix, id)}
             aria-controls={panelId(idPrefix, id)}
@@ -76,18 +72,22 @@ const ProjectTabs = ({
             tabIndex={isShown ? 0 : -1}
             // A page that scrolls under a still mouse also sends this event.
             onMouseMove={({ movementX, movementY }) => {
-              if (movementX !== 0 || movementY !== 0) onPoint(id)
+              if (movementX !== 0 || movementY !== 0) onShow(id)
             }}
-            onFocus={() => onSelect(id)}
-            onClick={() => onSelect(id)}
+            onFocus={() => onShow(id)}
             // `relative` holds the hidden "stars" text, which would otherwise make
             // the document taller than the screen.
             className={cn(
-              "relative flex min-h-[72px] w-full scroll-mt-24 cursor-pointer items-center gap-5 border-b border-hairline px-4 py-3 text-left font-code text-[13px] leading-[1.35] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-dark-teal",
+              "relative flex min-h-[72px] w-full scroll-mt-24 items-center gap-5 border-b border-hairline px-4 py-3 text-left font-code text-[13px] leading-[1.35] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-dark-teal",
               isShown ? "bg-soft-yellow-green text-ink" : "text-body",
             )}
           >
-            <span className="min-w-0 flex-1 wrap-anywhere font-display text-[20px] leading-[1.2] font-medium tracking-[-0.4px] text-ink min-[1440px]:text-[26px]">
+            <span
+              className={cn(
+                "min-w-0 flex-1 wrap-anywhere font-display text-[18px] leading-[1.2] font-medium tracking-[-0.4px] min-[1440px]:text-[20px]",
+                isShown ? "text-dark-teal" : "text-ink",
+              )}
+            >
               {title}
             </span>
             <span className="flex w-9 shrink-0 items-center gap-[5px]">
@@ -109,7 +109,7 @@ const ProjectTabs = ({
               {type}
             </span>
             <span className="w-8 shrink-0">{year}</span>
-          </button>
+          </Link>
         )
       })}
     </div>

@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, within } from "@testing-library/react"
+import {
+  createEvent,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react"
 import { mockMatchMedia } from "../../test-utils/browserMocks"
 
 const fetch = jest.fn()
@@ -22,13 +28,13 @@ const renderPage = async (data: unknown = projects) => {
 }
 
 const tab = (name: string) => screen.getByRole("tab", { name })
-const row = (name: string) =>
-  within(screen.getByRole("main")).getByRole("button", { name })
-const mouseMove = (movementX: number) =>
-  Object.assign(new MouseEvent("mousemove", { bubbles: true }), {
-    movementX,
-    movementY: 0,
-  })
+/** Moves the mouse over a project, or scrolls it under a still mouse. */
+const point = (name: string, movementY = 1) => {
+  const event = createEvent.mouseMove(tab(name))
+  // jsdom doesn't have these.
+  Object.assign(event, { movementX: 0, movementY })
+  fireEvent(tab(name), event)
+}
 /** The projects whose desktop preview isn't hidden. */
 const shown = () =>
   screen
@@ -77,34 +83,69 @@ describe("Projects page", () => {
 })
 
 describe("Desktop preview", () => {
-  it("starts on the first project and follows the mouse", async () => {
+  it("starts on the first project and keeps the last one pointed at", async () => {
     await renderPage()
     expect(shown()).toEqual(["Alpha"])
+    expect(tab("Alpha")).toHaveAttribute("aria-selected", "true")
 
-    fireEvent(tab("Beta"), mouseMove(1))
-    expect(shown()).toEqual(["Beta"])
-
-    // The mouse can now go to the links in the preview.
+    point("Beta")
     fireEvent.mouseLeave(screen.getByRole("tablist"))
     expect(shown()).toEqual(["Beta"])
+    expect(tab("Beta")).toHaveAttribute("aria-selected", "true")
+    expect(tab("Alpha")).toHaveAttribute("aria-selected", "false")
   })
 
-  it("goes back to the clicked project after pointing at others", async () => {
+  it("doesn't change when the page scrolls under a still mouse", async () => {
     await renderPage()
 
-    fireEvent.click(tab("Beta"))
-    fireEvent(tab("Gamma"), mouseMove(1))
-    expect(shown()).toEqual(["Gamma"])
-
-    fireEvent.mouseLeave(screen.getByRole("tablist"))
-    expect(shown()).toEqual(["Beta"])
-  })
-
-  it("ignores a page that scrolls under a still mouse", async () => {
-    await renderPage()
-
-    fireEvent(tab("Beta"), mouseMove(0))
+    point("Beta", 0)
     expect(shown()).toEqual(["Alpha"])
+  })
+
+  it("links the repository name to GitHub in a new tab", async () => {
+    await renderPage()
+
+    const link = within(
+      screen.getByRole("tabpanel", { name: "Alpha" }),
+    ).getByRole("link", { name: "vickywane/alpha" })
+    expect(link).toHaveAttribute("href", "https://github.com/vickywane/alpha")
+    expect(link).toHaveAttribute("target", "_blank")
+  })
+
+  it("has no buttons for the live site, demo or write-up", async () => {
+    await renderPage([
+      {
+        ...projects[0],
+        url: "https://example.com",
+        demo_url: "https://res.cloudinary.com/demo.mp4",
+        write_up: { slug: { current: "alpha" } },
+        cover: { public_id: "demo", resource_type: "video" },
+      },
+    ])
+
+    const main = within(screen.getByRole("main"))
+    // The mobile row, the preview's title and its repository.
+    expect(
+      main.getAllByRole("link").map(link => link.getAttribute("href")),
+    ).toEqual([
+      "/projects/alpha",
+      "/projects/alpha",
+      "https://github.com/vickywane/alpha",
+    ])
+    expect(main.queryAllByRole("button")).toHaveLength(0)
+  })
+
+  it("links the list and the preview to the project's page", async () => {
+    await renderPage()
+
+    expect(tab("Alpha")).toHaveAttribute("href", "/projects/alpha")
+    expect(tab("Beta")).toHaveAttribute("href", "/projects/beta")
+    expect(
+      within(screen.getByRole("tabpanel", { name: "Alpha" })).getByRole(
+        "link",
+        { name: "Alpha" },
+      ),
+    ).toHaveAttribute("href", "/projects/alpha")
   })
 
   it("moves with the arrow keys and has one tab stop", async () => {
@@ -125,15 +166,37 @@ describe("Desktop preview", () => {
 })
 
 describe("Mobile list", () => {
-  it("keeps one project open at a time", async () => {
+  it("links every project to its page", async () => {
     await renderPage()
-    expect(row("Alpha")).toHaveAttribute("aria-expanded", "true")
 
-    fireEvent.click(row("Beta"))
-    expect(row("Alpha")).toHaveAttribute("aria-expanded", "false")
-    expect(row("Beta")).toHaveAttribute("aria-expanded", "true")
+    const titles = screen
+      .getAllByRole("listitem")
+      .flatMap(item => within(item).queryAllByRole("heading", { level: 3 }))
+    expect(
+      titles.map(title =>
+        within(title).getByRole("link").getAttribute("href"),
+      ),
+    ).toEqual(["/projects/alpha", "/projects/beta", "/projects/gamma"])
+  })
 
-    fireEvent.click(row("Beta"))
-    expect(row("Beta")).toHaveAttribute("aria-expanded", "false")
+  it("describes every project", async () => {
+    await renderPage([
+      {
+        ...projects[0],
+        project_type: "Software",
+        publish_date: "2025-09-12T13:43:00.000Z",
+        repo_stars: 1,
+        project_tools: ["React", "Vite"],
+      },
+      projects[1],
+    ])
+
+    const [alpha, beta] = screen
+      .getAllByRole("listitem")
+      .filter(item => within(item).queryByRole("heading", { level: 3 }))
+    expect(alpha).toHaveTextContent(
+      "AlphaSoftware · 20251 starAbout AlphaReactVite",
+    )
+    expect(beta).toHaveTextContent("BetaAbout Beta")
   })
 })

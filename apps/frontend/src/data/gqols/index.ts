@@ -232,17 +232,11 @@ export const PROJECTS_QUERY = `
     *[_type == 'projects'] | order(publish_date desc){
       _id,
       name,
+      slug,
       project_type,
       description,
       summary,
-      url,
       github_url,
-      demo_url,
-      write_up -> {
-        slug,
-        is_external,
-        url
-      },
       project_tools,
       cover,
       publish_date,

@@ -19,11 +19,22 @@ describe("toProjectItem", () => {
     expect(toItem({})).toEqual({
       id: "1",
       title: "",
+      href: "/projects/1",
       summary: "",
       tools: [],
       facts: [],
-      links: [],
     })
+  })
+
+  it("links to the slug, or else to one made from the title", () => {
+    const name = "Event-Driven Currency: Prédictor "
+
+    expect(toItem({ name }).href).toBe(
+      "/projects/event-driven-currency-predictor",
+    )
+    expect(toItem({ name, slug: { current: "currency" } }).href).toBe(
+      "/projects/currency",
+    )
   })
 
   it("reads the repository, its facts and the dates", () => {
@@ -39,7 +50,10 @@ describe("toProjectItem", () => {
 
     expect(item).toMatchObject({
       title: "Figma Tickets Plugin",
-      repository: "vickywane/figma-ai-tickets",
+      repository: {
+        name: "vickywane/figma-ai-tickets",
+        href: `${repository}.git`,
+      },
       year: "2025",
       date: "Sep 2025",
       stars: 4,
@@ -50,6 +64,15 @@ describe("toProjectItem", () => {
       { label: "Language", value: "TypeScript" },
       { label: "Updated", value: "Sep 2025" },
     ])
+  })
+
+  it("links to a repository whose name it can't read", () => {
+    expect(
+      toItem({ github_url: "https://github.com/vickywane" }).repository,
+    ).toEqual({
+      name: "github.com/vickywane",
+      href: "https://github.com/vickywane",
+    })
   })
 
   it("leaves out zero stars, and all facts without a repository", () => {
@@ -70,52 +93,5 @@ describe("toProjectItem", () => {
 
     expect(toItem({ description }).summary).toBe("First. Still first.")
     expect(toItem({ description, summary: "Short." }).summary).toBe("Short.")
-  })
-
-  describe("links", () => {
-    const types = (project: object) =>
-      toItem(project).links.map(({ type }) => type)
-
-    it("doesn't call a GitHub url a live site", () => {
-      expect(types({ url: repository, github_url: repository })).toEqual([
-        "repository",
-      ])
-      expect(
-        types({ url: "https://example.com", github_url: repository }),
-      ).toEqual(["site", "repository"])
-    })
-
-    it("uses a video cover as the demo, unless there is a demo url", () => {
-      const cover = {
-        resource_type: "video",
-        public_id: "demo",
-        secure_url: "https://res.cloudinary.com/demo.mp4",
-      }
-
-      expect(toItem({ cover }).links[0].href).toBe(cover.secure_url)
-      expect(
-        toItem({ cover, demo_url: "https://youtu.be/1" }).links[0].href,
-      ).toBe("https://youtu.be/1")
-      expect(types({ cover: { ...cover, resource_type: "image" } })).toEqual([])
-    })
-
-    it("opens a write-up on the blog in the site", () => {
-      const slug = { _type: "slug", current: "morphing-lab-3" }
-
-      expect(toItem({ write_up: { slug } }).links).toEqual([
-        { type: "write-up", href: "/blog/morphing-lab-3", isExternal: false },
-      ])
-      expect(
-        toItem({
-          write_up: { slug, is_external: true, url: "https://example.com/a" },
-        }).links,
-      ).toEqual([
-        {
-          type: "write-up",
-          href: "https://example.com/a",
-          isExternal: true,
-        },
-      ])
-    })
   })
 })

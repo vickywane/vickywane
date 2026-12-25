@@ -1,20 +1,9 @@
-import { Article, Projects } from "@/data/schema"
-import { getBlogUrl } from "@/utils/linkTransforms"
+import { Projects } from "@/data/schema"
 import { plainText, tidy } from "@/components/heros/home/recentItems"
+import { getProjectUrl } from "@/utils/linkTransforms"
 
-/** A project as PROJECTS_QUERY returns it: the write-up is already looked up. */
-export type SanityProject = Omit<Partial<Projects>, "write_up"> & {
-  _id: string
-  write_up?: Pick<Article, "slug" | "is_external" | "url"> | null
-}
-
-export type ProjectLinkType = "site" | "repository" | "demo" | "write-up"
-
-export interface ProjectLink {
-  type: ProjectLinkType
-  href: string
-  isExternal: boolean
-}
+/** A project as PROJECTS_QUERY returns it. */
+export type SanityProject = Partial<Projects> & { _id: string }
 
 export interface ProjectFact {
   label: "Stars" | "Commits" | "Language" | "Updated"
@@ -28,9 +17,17 @@ export interface ProjectCover {
   isPortrait: boolean
 }
 
+export interface ProjectRepository {
+  /** Such as "vickywane/figma-ai-tickets". */
+  name: string
+  href: string
+}
+
 export interface ProjectItem {
   id: string
   title: string
+  /** Its page. */
+  href: string
   type?: string
   year?: string
   /** Such as "Apr 2024". */
@@ -39,12 +36,9 @@ export interface ProjectItem {
   tools: string[]
   cover?: ProjectCover
   stars?: number
-  /** Such as "vickywane/figma-ai-tickets". */
-  repository?: string
+  repository?: ProjectRepository
   /** Empty for a project without a repository. */
   facts: ProjectFact[]
-  /** The first one is the main button. */
-  links: ProjectLink[]
 }
 
 const formatDate = (
@@ -62,13 +56,19 @@ const formatMonth = (date?: string) =>
 
 const GITHUB_URL = /^(?:https?:\/\/)?(?:www\.)?github\.com(?:\/|$)/i
 
-const getRepository = (url?: string) => {
-  const [owner, name] = (url ?? "")
-    .trim()
-    .replace(GITHUB_URL, "")
-    .split(/[?#]/)[0]
-    .split("/")
-  return owner && name ? `${owner}/${name.replace(/\.git$/, "")}` : undefined
+const getRepository = (url?: string): ProjectRepository | undefined => {
+  const href = url?.trim()
+  if (!href) return undefined
+
+  const path = href.replace(GITHUB_URL, "").split(/[?#]/)[0]
+  const [owner, name] = path.split("/")
+  return {
+    href,
+    name:
+      owner && name
+        ? `${owner}/${name.replace(/\.git$/, "")}`
+        : href.replace(/^https?:\/\//i, ""),
+  }
 }
 
 const getCover = (cover: Projects["cover"]): ProjectCover | undefined =>
@@ -79,27 +79,6 @@ const getCover = (cover: Projects["cover"]): ProjectCover | undefined =>
         isPortrait: cover.height > cover.width,
       }
     : undefined
-
-const getLinks = (project: SanityProject): ProjectLink[] => {
-  const { url, github_url, demo_url, cover, write_up } = project
-  const links: ProjectLink[] = []
-  const add = (type: ProjectLinkType, href?: string, isExternal = true) => {
-    if (href?.trim()) links.push({ type, href: href.trim(), isExternal })
-  }
-
-  // Many projects repeat the repository as their Url: that is not a live site.
-  if (url && !GITHUB_URL.test(url.trim())) add("site", url)
-  add("repository", github_url)
-  add(
-    "demo",
-    demo_url || (cover?.resource_type === "video" ? cover.secure_url : ""),
-  )
-  if (write_up?.is_external && write_up.url) add("write-up", write_up.url)
-  else if (write_up?.slug?.current)
-    add("write-up", getBlogUrl(write_up.slug), false)
-
-  return links
-}
 
 const getFacts = (project: SanityProject): ProjectFact[] => {
   if (!project.github_url?.trim()) return []
@@ -121,6 +100,7 @@ const getFacts = (project: SanityProject): ProjectFact[] => {
 export const toProjectItem = (project: SanityProject): ProjectItem => ({
   id: project._id,
   title: tidy(project.name),
+  href: getProjectUrl(project),
   type: project.project_type,
   year: formatDate(project.publish_date, { year: "numeric" }),
   date: formatMonth(project.publish_date),
@@ -134,5 +114,4 @@ export const toProjectItem = (project: SanityProject): ProjectItem => ({
     : undefined,
   repository: getRepository(project.github_url),
   facts: getFacts(project),
-  links: getLinks(project),
 })
