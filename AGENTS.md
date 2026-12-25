@@ -10,7 +10,7 @@ All visual design lives in **[`design/portfolio.pen`](design/portfolio.pen)**, a
 
 | Page in the file | What it is |
 |---|---|
-| **Live Site (Home)**, **(Blog)**, **(Article)**, **(History)**, **(Projects)** | What the site looks like, per breakpoint. These must match the code. Frames named "Old …" or "Experiment …" are history. |
+| **Live Site (Home)**, **(Blog)**, **(Article)**, **(History)**, **(Projects)**, **(Project)** | What the site looks like, per breakpoint. These must match the code. Frames named "Old …" or "Experiment …" are history. |
 | **Components & assets** | Shared components (header, footer, banners, cards…) with variants per device. Explorations boards also live here. |
 | **Home redesign — section variants**, **Proposed — …** | Explorations and proposals. Not shipped, so don't implement them unless asked. |
 | **Archive — …** | History. Don't edit it. |
