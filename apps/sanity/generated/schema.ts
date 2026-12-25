@@ -660,9 +660,16 @@ export interface Projects extends SanityDocument {
   name?: string;
 
   /**
+   * Slug — `slug`
+   *
+   * The project page is at /projects/<slug>. Without one, the link is made from the title.
+   */
+  slug?: { _type: "slug"; current: string };
+
+  /**
    * Url — `string`
    *
-   * The live site. /projects shows a "Visit live site" button for it, unless it is a GitHub link.
+   *
    */
   url?: string;
 
@@ -718,14 +725,14 @@ export interface Projects extends SanityDocument {
   /**
    * Demo URL — `url`
    *
-   * A video of the project. Leave empty to use the cover when that is a video.
+   * A video of the project. Not shown on the site yet.
    */
   demo_url?: string;
 
   /**
    * Write-up — `reference`
    *
-   * The article about this project, if there is one.
+   * The article about this project, if there is one. Not shown on the site yet.
    */
   write_up?: SanityReference<Article>;
 

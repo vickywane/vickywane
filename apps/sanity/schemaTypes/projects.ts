@@ -37,11 +37,20 @@ export default defineType({
       type: 'string',
     }),
     defineField({
+      name: 'slug',
+      title: 'Slug',
+      type: 'slug',
+      description:
+        'The project page is at /projects/<slug>. Without one, the link is made from the title.',
+      options: {
+        source: 'name',
+        maxLength: 96,
+      },
+    }),
+    defineField({
       name: 'url',
       title: 'Url',
       type: 'string',
-      description:
-        'The live site. /projects shows a "Visit live site" button for it, unless it is a GitHub link.',
     }),
     defineField({
       name: 'github_url',
@@ -103,14 +112,14 @@ export default defineType({
       name: 'demo_url',
       title: 'Demo URL',
       type: 'url',
-      description: 'A video of the project. Leave empty to use the cover when that is a video.',
+      description: 'A video of the project. Not shown on the site yet.',
     }),
     defineField({
       name: 'write_up',
       title: 'Write-up',
       type: 'reference',
       to: [{type: 'article'}],
-      description: 'The article about this project, if there is one.',
+      description: 'The article about this project, if there is one. Not shown on the site yet.',
     }),
     defineField({
       name: 'repo_stars',
