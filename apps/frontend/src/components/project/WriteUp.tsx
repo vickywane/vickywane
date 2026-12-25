@@ -2,31 +2,27 @@ import React from "react"
 import cn from "classnames"
 import { PortableText, PortableTextComponents } from "@portabletext/react"
 import {
+  ProjectBody,
   ProjectCallout,
   ProjectCode,
   ProjectImage as SanityProjectImage,
   ProjectQuote,
 } from "@/data/schema"
 import CodeBlock from "./CodeBlock"
-import Contents from "./Contents"
-import { toImageSlide, WriteUpContent } from "./project"
+import { getHeadingIds, toFigure } from "./project"
 import ProjectImage from "./ProjectImage"
-import { belowHeader, monoLabel, Section } from "./ui"
+import { container } from "../blog/shared"
+import { belowHeader, monoLabel } from "./ui"
 import { TextLink } from "./WriteUpText"
 
 const prose =
   "font-body text-[16px] leading-[1.625] wrap-anywhere text-body lg:text-[19px] lg:leading-[1.684] lg:tracking-[-0.15px]"
 
-const getComponents = ({
-  body,
-  headings,
-}: WriteUpContent): PortableTextComponents => {
-  const ids = new Map(headings.map(({ key, id }) => [key, id]))
+const getComponents = (body: ProjectBody): PortableTextComponents => {
+  const ids = getHeadingIds(body)
   const figures = new Map(
     body
-      .filter(
-        item => item._type === "projectImage" && toImageSlide(item, "Figure"),
-      )
+      .filter(item => item._type === "projectImage" && toFigure(item, "Figure"))
       .map((item, index) => [item._key, index + 1]),
   )
 
@@ -41,7 +37,7 @@ const getComponents = ({
         </p>
       ),
       h2: ({ children, value }) => (
-        <h3
+        <h2
           id={ids.get(value._key ?? "")}
           className={cn(
             belowHeader,
@@ -49,20 +45,28 @@ const getComponents = ({
           )}
         >
           {children}
-        </h3>
+        </h2>
       ),
-      h3: ({ children }) => (
-        <h4 className="pt-1 font-display text-[20px] leading-[1.4] font-medium wrap-anywhere text-ink lg:pt-2 lg:text-[28px] lg:leading-[1.25] lg:tracking-[-0.14px]">
+      h3: ({ children, value }) => (
+        <h3
+          id={ids.get(value._key ?? "")}
+          className={cn(
+            belowHeader,
+            "pt-1 font-display text-[20px] leading-[1.4] font-medium wrap-anywhere text-ink lg:pt-2 lg:text-[28px] lg:leading-[1.25] lg:tracking-[-0.14px]",
+          )}
+        >
           {children}
-        </h4>
+        </h3>
       ),
     },
     list: {
       bullet: ({ children }) => (
-        <ul className="flex flex-col gap-3">{children}</ul>
+        <ul className="flex flex-col gap-3 [li_&]:mt-3">{children}</ul>
       ),
       number: ({ children }) => (
-        <ol className="flex flex-col gap-3 [counter-reset:step]">{children}</ol>
+        <ol className="flex flex-col gap-3 [counter-reset:step] [li_&]:mt-3">
+          {children}
+        </ol>
       ),
     },
     listItem: {
@@ -111,7 +115,7 @@ const getComponents = ({
         value: SanityProjectImage & { _key: string }
       }) => {
         const number = figures.get(value._key)
-        const figure = toImageSlide(value, `Figure ${number}`)
+        const figure = toFigure(value, `Figure ${number}`)
         if (!figure) return null
         const { image, alt, caption } = figure
         return (
@@ -144,9 +148,14 @@ const getComponents = ({
         </figure>
       ),
       projectCallout: ({ value }: { value: ProjectCallout }) => (
-        <aside className="flex flex-col gap-2 border border-ink bg-white p-[18px] shadow-[6px_6px_0_var(--color-dark-teal)] lg:px-6 lg:py-[22px] lg:shadow-[10px_10px_0_var(--color-dark-teal)]">
+        <aside className="flex flex-col gap-2 border border-ink bg-white p-[18px] lg:px-6 lg:py-[22px]">
           {value.label && (
-            <p className={cn(monoLabel, "font-bold wrap-anywhere text-dark-teal")}>
+            <p
+              className={cn(
+                monoLabel,
+                "font-bold wrap-anywhere text-dark-teal",
+              )}
+            >
               <span aria-hidden>▪ </span>
               {value.label}
             </p>
@@ -160,57 +169,13 @@ const getComponents = ({
   }
 }
 
-const WriteUp = ({
-  title,
-  content,
-}: {
-  title: string
-  content: WriteUpContent
-}) => {
-  const { body, headings, minutes, updated } = content
-
-  return (
-    <Section
-      id="write-up"
-      title={
-        <>
-          Behind The <span className="font-bold">Build</span>
-        </>
-      }
-      intro={`How ${title} was built.`}
-      className="bg-cream"
-    >
-      <div className="mt-7 flex flex-col gap-7 lg:mt-14 lg:flex-row lg:gap-14 xl:gap-24">
-        {/* Sticky needs the column to be as tall as the text, not the rail. */}
-        <div className="shrink-0 lg:w-[220px] xl:w-[260px]">
-          <div className="lg:sticky lg:top-[127px] lg:max-h-[calc(100dvh-151px)] lg:overflow-y-auto">
-            {headings.length > 0 && <Contents headings={headings} />}
-            <div
-              className={cn(
-                monoLabel,
-                "flex flex-wrap gap-x-2 gap-y-1.5 text-body lg:flex-col",
-                headings.length > 0 &&
-                  "mt-2.5 lg:mt-6 lg:border-t lg:border-hairline lg:pt-5",
-              )}
-            >
-              <span>{minutes} min read</span>
-              {updated && (
-                <>
-                  <span aria-hidden className="lg:hidden">
-                    ·
-                  </span>
-                  <span>Updated {updated}</span>
-                </>
-              )}
-            </div>
-          </div>
-        </div>
-        <div className="flex max-w-[760px] min-w-0 flex-1 flex-col gap-5 lg:gap-6">
-          <PortableText value={body} components={getComponents(content)} />
-        </div>
-      </div>
-    </Section>
-  )
-}
+/** The rich text a project has in Sanity's "Write-up body" field. */
+const WriteUp = ({ body }: { body: ProjectBody }) => (
+  <article className={cn(container, "py-12 lg:py-20")}>
+    <div className="flex max-w-[760px] flex-col gap-5 lg:gap-6">
+      <PortableText value={body} components={getComponents(body)} />
+    </div>
+  </article>
+)
 
 export default WriteUp

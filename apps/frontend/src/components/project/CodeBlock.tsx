@@ -38,7 +38,7 @@ const CodeBlock = ({ code = "", language, filename }: Partial<ProjectCode>) => {
   const name = filename?.trim() || language || "Code"
 
   return (
-    <figure className="bg-ink shadow-[6px_6px_0_var(--color-dark-teal)] lg:shadow-[10px_10px_0_var(--color-dark-teal)]">
+    <figure className="bg-ink">
       <figcaption className="flex items-center justify-between gap-4 border-b border-white/15 px-4 py-3 font-code text-[12px] leading-[1.4] tracking-[0.72px] text-white/70 lg:px-5">
         <span className="min-w-0 wrap-anywhere">{name}</span>
         <CopyButton text={text} />

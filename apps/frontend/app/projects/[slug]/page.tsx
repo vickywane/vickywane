@@ -7,15 +7,14 @@ import Footer from "@/components/Footer"
 import ProjectPage from "@/components/project"
 import { cloudinaryUrl } from "@/components/project/cloudinary"
 import { SanityProject, toProjectPage } from "@/components/project/project"
-import { getGithubRepository } from "@/data/github"
 import { PROJECT_QUERY } from "@/data/gqols"
-import { getProjectLinks } from "@/data/projectLinks"
+import { getProjectLinks, PROJECT_PERSPECTIVE } from "@/data/projectLinks"
 import { getFooterContent } from "@/data/siteSettings"
 import { SanityClient } from "@/utils/Sanity"
 
-/* /projects/<slug>: one project from Sanity, with its repository on GitHub. */
+/* /projects/<slug>: one project from Sanity. */
 
-// Made again at most once an hour, for the numbers from GitHub.
+// Made again at most once an hour, for edits in Sanity.
 export const revalidate = 3600
 
 type Props = { params: Promise<{ slug: string }> }
@@ -29,7 +28,7 @@ const getProject = cache(async (slug: string) => {
   const project = await SanityClient().fetch<SanityProject | null>(
     PROJECT_QUERY,
     { id: link.id },
-    { perspective: "published" },
+    { perspective: PROJECT_PERSPECTIVE },
   )
   return project ? toProjectPage(project) : undefined
 })
@@ -49,8 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const title = `Victory Nwani | ${project.title}`
   const description = project.summary ?? project.tagline
-  const [slide] = project.slides
-  const cover = slide?.kind === "video" ? slide.poster : slide?.image
+  const { cover } = project
 
   return {
     title,
@@ -69,15 +67,12 @@ export default async function Page({ params }: Props) {
   const project = await getProject(await getSlug(params))
   if (!project) notFound()
 
-  const [github, footerContent] = await Promise.all([
-    project.repository ? getGithubRepository(project.repository) : null,
-    getFooterContent(),
-  ])
+  const footerContent = await getFooterContent()
 
   return (
     <div>
       <Header />
-      <ProjectPage project={project} github={github} />
+      <ProjectPage project={project} />
       <Footer content={footerContent} />
     </div>
   )

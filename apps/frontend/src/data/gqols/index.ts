@@ -219,8 +219,8 @@ export const GET_CATEGORY_QUERY = ({ slug }: QueryTypeProps) => {
 }
 
 // What a project's address is made from (see getProjectUrl). Fetch this and
-// PROJECT_QUERY with the "published" perspective: this API version returns
-// drafts too by default.
+// PROJECT_QUERY with PROJECT_PERSPECTIVE: by default this API version returns a
+// draft and its published version as two projects.
 export const PROJECT_LINKS_QUERY = `
     *[_type == 'projects'] | order(publish_date desc){
       _id,
@@ -243,12 +243,7 @@ export const PROJECT_QUERY = `
       summary,
       description,
       status,
-      publish_date,
-      project_tools,
       cover,
-      demo_url,
-      demo_caption,
-      screenshots,
       body
     }
 `
