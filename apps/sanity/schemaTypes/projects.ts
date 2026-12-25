@@ -21,6 +21,15 @@ export default defineType({
   name: 'projects',
   title: 'Engineering Projects',
   type: 'document',
+  fieldsets: [
+    {
+      name: 'repository',
+      title: 'Repository facts',
+      description:
+        'Copied from GitHub. Shown on /projects when the project has a GitHub URL; empty ones are left out.',
+      options: {columns: 2},
+    },
+  ],
   fields: [
     defineField({
       name: 'name',
@@ -31,6 +40,8 @@ export default defineType({
       name: 'url',
       title: 'Url',
       type: 'string',
+      description:
+        'The live site. /projects shows a "Visit live site" button for it, unless it is a GitHub link.',
     }),
     defineField({
       name: 'github_url',
@@ -38,10 +49,26 @@ export default defineType({
       type: 'string',
     }),
     defineField({
+      name: 'project_type',
+      title: 'Type',
+      type: 'string',
+      description: 'Shown next to the project on /projects.',
+      options: {list: ['Software', 'Hardware', 'Image', 'Sound']},
+    }),
+    defineField({
       title: 'Description',
       name: 'description',
       type: 'array',
       of: [{type: 'block'}],
+    }),
+    defineField({
+      name: 'summary',
+      title: 'Summary',
+      type: 'text',
+      rows: 3,
+      description:
+        'One or two sentences shown on /projects. Falls back to the first paragraph of Description.',
+      validation: Rule => Rule.max(200).warning('Keep the summary under 200 characters'),
     }),
     defineField({
       name: 'teaser',
@@ -71,6 +98,45 @@ export default defineType({
       options: {
         hotspot: true,
       },
+    }),
+    defineField({
+      name: 'demo_url',
+      title: 'Demo URL',
+      type: 'url',
+      description: 'A video of the project. Leave empty to use the cover when that is a video.',
+    }),
+    defineField({
+      name: 'write_up',
+      title: 'Write-up',
+      type: 'reference',
+      to: [{type: 'article'}],
+      description: 'The article about this project, if there is one.',
+    }),
+    defineField({
+      name: 'repo_stars',
+      title: 'Stars',
+      type: 'number',
+      fieldset: 'repository',
+      validation: Rule => Rule.integer().min(0),
+    }),
+    defineField({
+      name: 'repo_commits',
+      title: 'Commits',
+      type: 'number',
+      fieldset: 'repository',
+      validation: Rule => Rule.integer().min(0),
+    }),
+    defineField({
+      name: 'repo_language',
+      title: 'Main language',
+      type: 'string',
+      fieldset: 'repository',
+    }),
+    defineField({
+      name: 'repo_updated_at',
+      title: 'Last updated',
+      type: 'date',
+      fieldset: 'repository',
     }),
     defineField({
       name: 'publish_date',
