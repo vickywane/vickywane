@@ -1,4 +1,5 @@
 import { SITEMAP_QUERY } from "@/data/gqols"
+import { getProjectLinks } from "@/data/projectLinks"
 import { SanityClient } from "@/utils/Sanity"
 import { MetadataRoute } from "next"
 
@@ -19,6 +20,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 1,
   }))
 
+  const projectUrls = (await getProjectLinks()).map(({ path, updatedAt }) => ({
+    url: `${SITE_URL}${path.replace("&", "&amp;")}`,
+    lastModified: new Date(updatedAt),
+    priority: 1,
+  }))
+
   return [
     {
       url: SITE_URL,
@@ -26,5 +33,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     },
     ...articleUrls,
+    ...projectUrls,
   ]
 }

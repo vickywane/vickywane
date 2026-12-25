@@ -18,5 +18,20 @@ const config: Config = {
   },
 }
 
-// @ts-ignore
-export default createJestConfig(config)
+// Portable Text only ships ES modules, which Jest can't load as they are. Set on
+// the finished config, as next/jest adds its own patterns to any above.
+const getConfig = async () => {
+  // @ts-ignore
+  const nextConfig = await createJestConfig(config)()
+  return {
+    ...nextConfig,
+    transformIgnorePatterns: nextConfig.transformIgnorePatterns?.map(
+      (pattern: string) =>
+        pattern.startsWith("/node_modules")
+          ? `^(?!.*/node_modules/@portabletext/).*${pattern}`
+          : pattern,
+    ),
+  }
+}
+
+export default getConfig

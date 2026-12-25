@@ -12,6 +12,7 @@ import BlogCategory from './blogCategory'
 import { Youtube } from './youtube/type'
 import VacationPreview from './vacationPreview'
 import Project from './projects'
+import { ProjectBody, ProjectCallout, ProjectImage, ProjectQuote } from './projectContent'
 import SiteSettings from './siteSettings'
 
 export const schemaTypes = [
@@ -29,7 +30,11 @@ export const schemaTypes = [
   Youtube,
   blockContent,
   VacationPreview,
-  Project
+  Project,
+  ProjectBody,
+  ProjectImage,
+  ProjectCallout,
+  ProjectQuote,
 ]
 
 export default schemaTypes;

@@ -660,6 +660,13 @@ export interface Projects extends SanityDocument {
   name?: string;
 
   /**
+   * Slug — `slug`
+   *
+   * The project page is at /projects/<slug>. Without one, the link is made from the title.
+   */
+  slug?: { _type: "slug"; current: string };
+
+  /**
    * Url — `string`
    *
    *
@@ -674,6 +681,13 @@ export interface Projects extends SanityDocument {
   github_url?: string;
 
   /**
+   * Type — `string`
+   *
+   * Shown next to the project on /projects.
+   */
+  project_type?: "Software" | "Hardware" | "Image" | "Sound";
+
+  /**
    * Description — `array`
    *
    *
@@ -681,11 +695,32 @@ export interface Projects extends SanityDocument {
   description?: Array<SanityKeyed<SanityBlock>>;
 
   /**
+   * Summary — `text`
+   *
+   * One or two sentences shown on /projects. Falls back to the first paragraph of Description.
+   */
+  summary?: string;
+
+  /**
    * Teaser — `string`
    *
-   * One-line summary shown in the home hero's "Recent" list. Falls back to the first sentence of Description.
+   * One-line summary shown in the home hero's "Recent" list, where it falls back to the first sentence of Description, and under the title on the project page.
    */
   teaser?: string;
+
+  /**
+   * Status — `string`
+   *
+   * Shown at the top of the project page.
+   */
+  status?: "In active development" | "Maintained" | "Completed" | "Archived";
+
+  /**
+   * Write-up body — `projectBody`
+   *
+   * The long write-up on the project page. Without one, the page shows the whole Description instead.
+   */
+  body?: ProjectBody;
 
   /**
    * Project Tools — `array`
@@ -700,6 +735,48 @@ export interface Projects extends SanityDocument {
    * Project cover image on Cloudinary
    */
   cover?: CloudinaryAsset;
+
+  /**
+   * Demo URL — `url`
+   *
+   * A video of the project. Not shown on the site yet.
+   */
+  demo_url?: string;
+
+  /**
+   * Write-up — `reference`
+   *
+   * The article about this project, if there is one. Not shown on the site yet.
+   */
+  write_up?: SanityReference<Article>;
+
+  /**
+   * Stars — `number`
+   *
+   *
+   */
+  repo_stars?: number;
+
+  /**
+   * Commits — `number`
+   *
+   *
+   */
+  repo_commits?: number;
+
+  /**
+   * Main language — `string`
+   *
+   *
+   */
+  repo_language?: string;
+
+  /**
+   * Last updated — `date`
+   *
+   *
+   */
+  repo_updated_at?: string;
 
   /**
    * Publish Date — `datetime`
@@ -750,6 +827,79 @@ export type BlockContent = Array<
       crop?: SanityImageCrop;
       hotspot?: SanityImageHotspot;
     }>
+>;
+
+export type ProjectImage = {
+  _type: "projectImage";
+  /**
+   * Image — `cloudinary.asset`
+   *
+   *
+   */
+  image?: CloudinaryAsset;
+
+  /**
+   * Alt text — `string`
+   *
+   * Describes the image for screen readers. Falls back to the caption.
+   */
+  alt?: string;
+
+  /**
+   * Caption — `string`
+   *
+   *
+   */
+  caption?: string;
+};
+
+export type ProjectCallout = {
+  _type: "projectCallout";
+  /**
+   * Label — `string`
+   *
+   * Such as "Heads up".
+   */
+  label?: string;
+
+  /**
+   * Text — `text`
+   *
+   *
+   */
+  text?: string;
+};
+
+export type ProjectQuote = {
+  _type: "projectQuote";
+  /**
+   * Text — `text`
+   *
+   *
+   */
+  text?: string;
+
+  /**
+   * Source — `string`
+   *
+   * Who said it, such as "Store owner, Mar 2026".
+   */
+  source?: string;
+};
+
+export type ProjectCode = {
+  _type: "codeField";
+  code?: string;
+  language?: string;
+  filename?: string;
+};
+
+export type ProjectBody = Array<
+  | SanityKeyed<SanityBlock>
+  | SanityKeyed<ProjectImage>
+  | SanityKeyed<ProjectCode>
+  | SanityKeyed<ProjectQuote>
+  | SanityKeyed<ProjectCallout>
 >;
 
 export type Documents =
