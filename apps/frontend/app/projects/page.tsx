@@ -3,17 +3,13 @@ import { Metadata } from "next"
 
 import Header from "@/components/headers"
 import Footer from "@/components/Footer"
-import ProjectsSummary from "@/components/Summaries/ProjectsSummary"
+import ProjectsIndex from "@/components/projects"
+import { SanityProject, toProjectItem } from "@/components/projects/projects"
 import { SanityClient } from "@/utils/Sanity"
 import { getFooterContent } from "@/data/siteSettings"
 import { PROJECTS_QUERY } from "@/data/gqols"
-import { Projects } from "@/data/schema"
 
-/*
-  /projects: the projects picked on the homepage document in Sanity. The hero
-  nav links here, so Projects is reachable even while its Home section is
-  behind the `home-engineering-projects` flag.
-*/
+/* /projects: every project in Sanity, newest first. */
 
 export const metadata: Metadata = {
   title: "Victory Nwani | Projects",
@@ -21,9 +17,14 @@ export const metadata: Metadata = {
     "Public projects Victory Nwani has built and the technologies behind them.",
 }
 
-const getProjects = async (): Promise<Projects[]> => {
-  const data = await SanityClient().fetch(PROJECTS_QUERY)
-  return (data?.projects ?? []) as Projects[]
+const getProjects = async () => {
+  const projects = await SanityClient().fetch<SanityProject[] | null>(
+    PROJECTS_QUERY,
+    {},
+    // Leaves out drafts, which the token can read.
+    { perspective: "published" },
+  )
+  return (projects ?? []).map(toProjectItem)
 }
 
 export default async function ProjectsPage() {
@@ -35,9 +36,7 @@ export default async function ProjectsPage() {
   return (
     <div>
       <Header />
-      <main>
-        <ProjectsSummary projects={projects} headingAs="h1" />
-      </main>
+      <ProjectsIndex projects={projects} />
       <Footer content={footerContent} />
     </div>
   )

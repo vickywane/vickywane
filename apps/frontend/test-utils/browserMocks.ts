@@ -68,6 +68,13 @@ export const triggerIntersection = (target: Element, isIntersecting: boolean) =>
   })
 }
 
+// ResizeObserver: never reports, as nothing has a size.
+window.ResizeObserver = class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
 // matchMedia: no queries match unless a test sets `mockMatchMedia`.
 let matchingQueries: string[] = []
 
