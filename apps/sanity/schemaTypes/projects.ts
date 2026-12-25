@@ -102,20 +102,6 @@ export default defineType({
         'The long write-up on the project page. Without one, the page shows the whole Description instead.',
     }),
     defineField({
-      name: 'demo_caption',
-      title: 'Demo caption',
-      type: 'string',
-      description: 'Shown under the video on the project page.',
-    }),
-    defineField({
-      name: 'screenshots',
-      title: 'Screenshots',
-      type: 'array',
-      of: [defineArrayMember({type: 'projectImage'})],
-      description:
-        'Shown after the video on the project page. Without any, the page shows the cover.',
-    }),
-    defineField({
       name: 'project_tools',
       type: 'array',
       title: 'Project Tools',

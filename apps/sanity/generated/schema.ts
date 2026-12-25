@@ -723,20 +723,6 @@ export interface Projects extends SanityDocument {
   body?: ProjectBody;
 
   /**
-   * Demo caption — `string`
-   *
-   * Shown under the video on the project page.
-   */
-  demo_caption?: string;
-
-  /**
-   * Screenshots — `array`
-   *
-   * Shown after the video on the project page. Without any, the page shows the cover.
-   */
-  screenshots?: Array<SanityKeyed<ProjectImage>>;
-
-  /**
    * Project Tools — `array`
    *
    * List of tools or technologies used to develop project
