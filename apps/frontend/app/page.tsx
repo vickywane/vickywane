@@ -47,7 +47,7 @@ export default async function Page() {
 
   return (
     <div style={{ position: "relative", height: "100vh" }}>
-      <Header />
+      <Header hideName />
       {/* <ChatBot /> */}
 
       <HomeHeroNotification notification={notification} />

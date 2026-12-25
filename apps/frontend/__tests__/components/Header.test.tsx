@@ -24,6 +24,23 @@ describe("Header", () => {
     )
   })
 
+  it("shows the cube beside the name, hidden from screen readers", () => {
+    render(<Header />)
+
+    const brand = screen.getByRole("link", { name: "Victory Nwani" })
+    expect(brand.querySelector("svg")).toHaveAttribute("aria-hidden", "true")
+    expect(within(brand).queryByRole("img")).not.toBeInTheDocument()
+    expect(within(brand).getByText("Victory Nwani")).not.toHaveClass("sr-only")
+  })
+
+  it("shows only the cube with hideName, and keeps the link's name", () => {
+    render(<Header hideName />)
+
+    const brand = screen.getByRole("link", { name: "Victory Nwani" })
+    expect(brand.querySelector("svg")).toBeInTheDocument()
+    expect(within(brand).getByText("Victory Nwani")).toHaveClass("sr-only")
+  })
+
   it("shows the contact buttons instead of nav links", () => {
     render(<Header />)
 
