@@ -256,19 +256,23 @@ export const SITE_SETTINGS_QUERY = `
     }
 `
 
-// The projects picked on the homepage document, for /projects.
+// Every project, newest first, for /projects. Fetch it with the "published"
+// perspective: this API version returns drafts too by default.
 export const PROJECTS_QUERY = `
-    *[_type == 'homepage'][0]{
-      "projects": projects[] -> {
-        publish_date,
-        _id,
-        name,
-        description,
-        teaser,
-        github_url,
-        url,
-        project_tools,
-        cover
-      }
+    *[_type == 'projects'] | order(publish_date desc){
+      _id,
+      name,
+      slug,
+      project_type,
+      description,
+      summary,
+      github_url,
+      project_tools,
+      cover,
+      publish_date,
+      repo_stars,
+      repo_commits,
+      repo_language,
+      repo_updated_at
     }
 `

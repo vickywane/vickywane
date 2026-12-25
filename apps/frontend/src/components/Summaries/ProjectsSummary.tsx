@@ -5,19 +5,13 @@ import Project from "../projects/Project"
 import { Projects } from "@/data/schema"
 import { Typography } from "@/components/ui/Typography"
 
-// On Home it sits behind the `home-engineering-projects` flag (see
-// app/page.tsx); /projects always shows it, with the heading as the page's h1.
-const ProjectSummary = ({
-  projects,
-  headingAs = "h2",
-}: {
-  projects: Projects[]
-  headingAs?: "h1" | "h2"
-}) => {
+// The Home section, behind the `home-engineering-projects` flag (see
+// app/page.tsx). /projects has its own list (src/components/projects).
+const ProjectSummary = ({ projects }: { projects: Projects[] }) => {
   return (
     <Layout classNames="grid gap-8" bg={"#fff8f0"} id="projects">
       <div className="grid gap-2">
-        <Typography as={headingAs} styleAs="heading_2" className="[&:span]">
+        <Typography as="h2" styleAs="heading_2" className="[&:span]">
           Life As An <span> Indie Hacker </span>
         </Typography>
         <Typography as="p" styleAs="body">
