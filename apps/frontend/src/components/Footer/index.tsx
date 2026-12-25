@@ -22,7 +22,7 @@ const focusRing =
   "outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
 
 const linkClass = cn(
-  "inline-flex items-center gap-1.5 font-display text-[18px] font-medium underline-offset-4 hover:underline",
+  "inline-flex items-center gap-1.5 font-display text-[16px] font-medium underline-offset-4 hover:underline",
   focusRing
 )
 
@@ -96,7 +96,7 @@ const Footer = ({ content = DEFAULT_CONTENT }: { content?: FooterContent }) => {
       {/* From md, same max width and gutters as the header, so their edges line up. */}
       <div className="@container mx-auto flex max-w-[1440px] flex-col gap-14 px-6 pt-16 pb-10 md:gap-24 md:px-12 md:pt-28 md:pb-16 lg:px-16 xl:px-[120px]">
         <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
-          <p className="max-w-[420px] font-display text-[22px] font-light leading-[1.25] md:text-[28px]">
+          <p className="max-w-[330px] font-display text-[18px] font-light leading-[1.25] md:text-[22px]">
             {signOff}{" "}
             {/* Highlighted: links to the site's version history. */}
             <Link
@@ -137,7 +137,7 @@ const Footer = ({ content = DEFAULT_CONTENT }: { content?: FooterContent }) => {
         */}
         <p
           aria-hidden="true"
-          className="-mt-[0.133em] mb-[0.047em] whitespace-nowrap text-center font-display text-[13cqw] font-bold leading-none tracking-[-0.04em]"
+          className="-mt-[0.133em] mb-[0.047em] whitespace-nowrap text-center font-display text-[11cqw] font-bold leading-none tracking-[-0.04em] md:text-[9cqw]"
         >
           Victory Nwani
         </p>
