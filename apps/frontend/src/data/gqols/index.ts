@@ -1,13 +1,8 @@
 export const SITEMAP_QUERY = `
-  *[_type == 'article' || _type == 'blogCategory']{ 
+  *[_type == 'article']{ 
     _id,
     slug, 
-    publish_date,
-
-    articles[] -> {
-        _id,
-        slug
-      }
+    publish_date
   }
 `
 
@@ -176,26 +171,7 @@ export const ARTICLES_QUERY = ({ type, slug }: QueryTypeProps) => {
 `
 }
 
-export const GET_CATEGORY_QUERY = ({ slug }: QueryTypeProps) => {
-  if (slug) {
-    return `
-    *[_type == 'blogCategory' && slug.current == "${slug}"] { 
-        name, 
-        slug,
-        articles[] -> {
-          _createdAt,
-          _id,
-          title, 
-          summary,
-          cover,
-          slug,
-          is_external
-        },
-        _createdAt
-    }
-  `
-  }
-
+export const GET_CATEGORY_QUERY = () => {
   return `
   *[_type == 'blogCategory'] { 
       slug,

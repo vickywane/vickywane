@@ -57,14 +57,6 @@ export const ULList = styled.li`
   }
 `
 
-export const ArticleList = styled.ul`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
-  gap: 60px 50px;
-  list-style: none;
-  margin-top: 40px;
-`
-
 export const H2Heading = styled.h2<StyledProps>`
   font-style: normal;
   font-weight: ${props => props.fontWeight || 400};

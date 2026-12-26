@@ -11,7 +11,7 @@ const getData = async () => {
   const client = SanityClient()
   const [blogCategories, companies]: [BlogCategory[], Company[]] =
     await Promise.all([
-      client.fetch(GET_CATEGORY_QUERY({})),
+      client.fetch(GET_CATEGORY_QUERY()),
       client.fetch(COMPANIES_QUERY),
     ])
 

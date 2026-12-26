@@ -13,9 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const articles = await SanityClient().fetch(SITEMAP_QUERY)
 
   const articleUrls = articles.map((item: any) => ({
-    url: item?.articles
-      ? `${SITE_URL}/blog/category/${item.slug.current?.replace("&", "&amp;")}`
-      : `${SITE_URL}/blog/${item.slug.current?.replace("&", "&amp;")}`,
+    url: `${SITE_URL}/blog/${item.slug.current?.replace("&", "&amp;")}`,
     lastModified: new Date(item.publish_date),
     priority: 1,
   }))

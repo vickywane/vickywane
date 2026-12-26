@@ -9,6 +9,15 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  // Categories are filters on /blog. Their old pages are still linked to, for
+  // example from announcements in Sanity.
+  redirects: async () => [
+    {
+      source: "/blog/category/:slug",
+      destination: "/blog?category=:slug",
+      permanent: true,
+    },
+  ],
   images: {
     disableStaticImages: true,
     loader: "cloudinary",
