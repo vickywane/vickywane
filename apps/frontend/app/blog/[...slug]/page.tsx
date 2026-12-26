@@ -1,8 +1,10 @@
 import { ARTICLES_QUERY } from "@/data/gqols"
 import { Article } from "@/data/schema"
 import { SanityClient } from "@/utils/Sanity"
+import { getFooterContent } from "@/data/siteSettings"
 import { notFound } from "next/navigation"
 import Header from "@/components/headers"
+import Footer from "@/components/Footer"
 import BlogPageWrapper from "./BlogPageWrapper"
 import { ResolvingMetadata, Metadata } from "next"
 
@@ -47,13 +49,17 @@ export async function generateMetadata(
 
 const Page = async ({ params }: Pick<Props, "params">) => {
   const { slug } = await params
-  const article = await getData({ slug: slug[0] })
+  const [article, footerContent] = await Promise.all([
+    getData({ slug: slug[0] }),
+    getFooterContent(),
+  ])
 
   return (
     <div>
       <Header />
 
       <BlogPageWrapper article={article?.article} />
+      <Footer content={footerContent} />
     </div>
   )
 }

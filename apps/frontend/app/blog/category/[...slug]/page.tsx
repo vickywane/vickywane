@@ -1,7 +1,9 @@
 import Header from "@/components/headers"
+import Footer from "@/components/Footer"
 import { GET_CATEGORY_QUERY } from "@/data/gqols"
 import { BlogCategory } from "@/data/schema"
 import { SanityClient } from "@/utils/Sanity"
+import { getFooterContent } from "@/data/siteSettings"
 import BlogPageWrapper from "./BlogPageWrapper"
 import { ResolvingMetadata, Metadata } from "next"
 
@@ -40,13 +42,17 @@ export async function generateMetadata(
 
 const Page = async ({ params }: Props) => {
   const { slug } = await params
-  const { category } = await getData(slug[0])
+  const [{ category }, footerContent] = await Promise.all([
+    getData(slug[0]),
+    getFooterContent(),
+  ])
 
   return (
     <div>
       <Header />
 
       <BlogPageWrapper category={category} />
+      <Footer content={footerContent} />
     </div>
   )
 }

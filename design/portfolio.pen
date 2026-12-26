@@ -8544,6 +8544,33 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "BaKjH",
+              "type": "ref",
+              "ref": "jBo00",
+              "name": "Footer",
+              "width": "fill_container",
+              "variant": {
+                "Device": "Desktop"
+              },
+              "descendants": {
+                "ErfRm": {
+                  "width": 1200
+                },
+                "hGUcX": {
+                  "width": 1200
+                },
+                "LTZMY": {
+                  "width": 1200
+                },
+                "H0MvI": {
+                  "width": 1200
+                },
+                "hL2xY": {
+                  "width": 1200
+                }
+              }
             }
           ]
         },
@@ -11896,6 +11923,19 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "VCy5u",
+              "type": "ref",
+              "ref": "jBo00",
+              "name": "Footer",
+              "theme": {
+                "device": "mobile"
+              },
+              "width": "fill_container",
+              "variant": {
+                "Device": "Mobile"
+              }
             }
           ]
         },
@@ -18744,8 +18784,49 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "S9VLOq",
+              "type": "ref",
+              "ref": "jBo00",
+              "name": "Footer",
+              "theme": {
+                "palette": "v2",
+                "device": "desktop"
+              },
+              "width": "fill_container",
+              "variant": {
+                "Device": "Desktop"
+              },
+              "descendants": {
+                "ErfRm": {
+                  "width": 1200
+                },
+                "hGUcX": {
+                  "width": 1200
+                },
+                "LTZMY": {
+                  "width": 1200
+                },
+                "H0MvI": {
+                  "width": 1200
+                },
+                "hL2xY": {
+                  "width": 1200
+                }
+              }
             }
           ]
+        },
+        {
+          "type": "note",
+          "id": "xZqCf",
+          "x": 1520,
+          "y": 0,
+          "name": "Behaviour · Footer",
+          "width": 560,
+          "height": 240,
+          "content": "Footer\n• Every article ends with the shared Footer. On mobile it uses the Mobile variant.\n• Category pages (/blog/category/…) and the 404 page have no frames in this file. They end with the same Footer.\n• The 404 page has little content, so its footer is held at the bottom of the screen.\n• The crash screen (global-error) has no footer: it can't rely on the site's styles or on Sanity."
         }
       ]
     },
