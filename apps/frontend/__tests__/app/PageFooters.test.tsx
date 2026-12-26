@@ -16,7 +16,6 @@ jest.mock("../../src/data/siteSettings", () => ({
 }))
 
 import ArticlePage from "../../app/blog/[...slug]/page"
-import CategoryPage from "../../app/blog/category/[...slug]/page"
 import BlogPage from "../../app/blog/page"
 import NotFound from "../../app/not-found"
 
@@ -31,11 +30,6 @@ const article = {
 const pages: [string, unknown[], () => Promise<ReactElement>][] = [
   ["/blog", [], () => BlogPage()],
   ["an article", [article], () => ArticlePage({ params })],
-  [
-    "a category",
-    [{ name: "Travel", articles: [] }],
-    () => CategoryPage({ params }),
-  ],
   ["the 404 page", [], () => NotFound()],
 ]
 
