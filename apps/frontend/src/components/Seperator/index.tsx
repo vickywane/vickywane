@@ -7,7 +7,7 @@ const StyledHr = styled.hr`
   position: relative;
   outline: 0;
   border: 0;
-  color: #115e65;
+  color: var(--color-ink);
   text-align: center;
   height: 1.5em;
   opacity: 1;
@@ -25,11 +25,11 @@ const StyledHr = styled.hr`
     content: attr(data-content);
     position: relative;
     display: inline-block;
-    color: #115e65;
+    color: var(--color-ink);
     
     padding: 0 0.5em;
     line-height: 1.5em;
-    color: #115e65;
+    color: var(--color-ink);
     background-color: #fff8f0;
   }
 

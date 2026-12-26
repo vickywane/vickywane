@@ -70,7 +70,7 @@ export const H2Heading = styled.h2<StyledProps>`
   font-weight: ${props => props.fontWeight || 400};
   font-size: 38px;
   line-height: 35px;
-  color: ${props => props.color || "#115e65"};
+  color: ${props => props.color || "var(--color-ink)"};
   text-align: ${props => props.align};
   margin-bottom: 30px;
 
@@ -106,7 +106,7 @@ export const H3Heading = styled.h3<StyledProps>`
   font-weight: ${props => props.fontWeight || 400};
   font-size: 28px;
   line-height: 35px;
-  color: ${props => props.color || "#115e65"};
+  color: ${props => props.color || "var(--color-ink)"};
   text-align: ${props => props.align};
   margin-bottom: ${props => (props.mb ? props.mb : "30px")};
 
@@ -141,7 +141,7 @@ export const H4Heading = styled.h3<StyledProps>`
   font-weight: ${props => props.fontWeight || 400};
   font-size: 21px;
   line-height: 35px;
-  color: ${props => props.color || "#115e65"};
+  color: ${props => props.color || "var(--color-ink)"};
   text-align: ${props => props.align};
   margin-bottom: 10px;
 

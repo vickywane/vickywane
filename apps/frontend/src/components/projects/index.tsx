@@ -31,7 +31,7 @@ const ProjectsIndex = ({ projects }: { projects: ProjectItem[] }) => {
     <main className="bg-cream">
       <div className="border-b-[0.5px] border-ink bg-white lg:border-b">
         <div className={cn(container, "py-7 lg:py-16")}>
-          <h1 className="max-w-[760px] font-display text-[28px] leading-[1.1] font-bold tracking-[-0.56px] text-dark-teal lg:text-[40px] lg:tracking-[-0.8px]">
+          <h1 className="max-w-[760px] font-display text-[28px] leading-[1.1] font-bold tracking-[-0.56px] text-ink lg:text-[40px] lg:tracking-[-0.8px]">
             I build with code, wires, <br />
             pixels and sound
           </h1>
@@ -47,7 +47,7 @@ const ProjectsIndex = ({ projects }: { projects: ProjectItem[] }) => {
         <div>
           <h2
             id={headingId}
-            className="flex items-center border-b border-ink pb-4 font-display text-[20px] leading-[1.25] font-medium text-dark-teal lg:h-16 lg:border-b-2 lg:text-[24px]"
+            className="flex items-center border-b border-ink pb-4 font-display text-[20px] leading-[1.25] font-medium text-ink lg:h-16 lg:border-b-2 lg:text-[24px]"
           >
             All projects
           </h2>

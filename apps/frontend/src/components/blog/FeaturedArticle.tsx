@@ -33,7 +33,7 @@ const FeaturedArticle = ({ article }: { article: BlogArticle }) => {
 
       <div className="flex flex-1 flex-col justify-between gap-5 p-[19px] lg:px-8 lg:py-[27px]">
         <div className="flex flex-col gap-3">
-          <h2 className="font-display text-[18px] leading-[1.28] font-medium text-ink transition-colors group-hover:text-dark-teal lg:text-[22px]">
+          <h2 className="font-display text-[18px] leading-[1.28] font-medium text-ink transition-colors group-hover:text-body lg:text-[22px]">
             <ArticleLink
               article={article}
               source="featured"
@@ -51,7 +51,7 @@ const FeaturedArticle = ({ article }: { article: BlogArticle }) => {
           </p>
         </div>
 
-        <p className="flex items-center gap-2.5 font-display text-[14px] leading-5 font-medium text-dark-teal">
+        <p className="flex items-center gap-2.5 font-display text-[14px] leading-5 font-medium text-ink">
           <PublisherIcon id={publisher?.id} size={18} />
           {publisher ? `Read on ${publisher.name}` : "Read article"}
           <Arrow size={18} aria-hidden="true" />

@@ -142,7 +142,7 @@ const ArchiveList = ({
   return (
     <div ref={listRef} className="relative flex flex-col gap-10 lg:gap-12">
       <div className="flex items-center justify-between gap-4 lg:min-h-11">
-        <h2 className="font-display text-[20px] leading-[1.25] lg:text-[24px] font-medium text-dark-teal">
+        <h2 className="font-display text-[20px] leading-[1.25] lg:text-[24px] font-medium text-ink">
           {title}
         </h2>
 
@@ -261,7 +261,7 @@ const ArchiveList = ({
             type="button"
             onClick={onClearFilters}
             className={cn(
-              "mt-3 h-11 cursor-pointer font-medium text-dark-teal",
+              "mt-3 h-11 cursor-pointer font-medium text-ink",
               focusRing,
             )}
           >

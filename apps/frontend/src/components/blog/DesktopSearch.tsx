@@ -25,7 +25,7 @@ interface DesktopSearchProps {
 }
 
 const groupTitle =
-  "px-3 pb-1.5 font-display text-[14px] leading-5 font-medium text-dark-teal"
+  "px-3 pb-1.5 font-display text-[14px] leading-5 font-medium text-ink"
 
 const NarrowButton = ({
   option,

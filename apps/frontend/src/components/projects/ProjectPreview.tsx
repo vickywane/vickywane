@@ -82,7 +82,7 @@ const RepositoryLink = ({ name, href }: ProjectRepository) => (
     target="_blank"
     rel="noopener noreferrer"
     className={cn(
-      "flex max-w-full items-center gap-2 self-start font-code text-[13px] leading-[1.35] text-body underline-offset-4 transition-colors hover:text-dark-teal hover:underline",
+      "flex max-w-full items-center gap-2 self-start font-code text-[13px] leading-[1.35] text-body underline-offset-4 transition-colors hover:text-ink hover:underline",
       focusRing,
     )}
   >
@@ -146,7 +146,7 @@ const ProjectPreview = ({
               href={href}
               prefetch={false}
               className={cn(
-                "flex items-center gap-4 transition-colors hover:text-dark-teal",
+                "flex items-center gap-4 transition-colors hover:text-body",
                 focusRing,
               )}
             >

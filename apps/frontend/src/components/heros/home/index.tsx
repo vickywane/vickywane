@@ -68,7 +68,7 @@ const HomeHero = ({
           <HeroPortrait src={getPortraitSrc(banner_image)} alt={portraitAlt} />
 
           <div className="flex flex-col gap-2 lg:gap-6">
-            <h1 className="type-display text-dark-teal">Victory Nwani</h1>
+            <h1 className="type-display text-ink">Victory Nwani</h1>
             <p className="type-h3 text-ink">Software Engineer</p>
           </div>
 
