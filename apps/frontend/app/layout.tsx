@@ -1,5 +1,10 @@
 import StyledComponentsRegistry from "../src/styles/StyledComponentsRegistry"
-import { Roboto_Flex, Roboto_Mono, Space_Grotesk } from "next/font/google"
+import {
+  Caveat,
+  Roboto_Flex,
+  Roboto_Mono,
+  Space_Grotesk,
+} from "next/font/google"
 import StoreProvider from "@/state/StoreProvider"
 import "@/styles/globals.css"
 import { GoogleAnalytics } from "@next/third-parties/google"
@@ -25,6 +30,14 @@ const robotoMono = Roboto_Mono({
   subsets: ["latin"],
   weight: ["400", "700"],
   variable: "--font-roboto-mono",
+})
+
+// Only for the handwritten note in the footer, so it isn't preloaded.
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: "500",
+  variable: "--font-caveat",
+  preload: false,
 })
 
 type Props = {
@@ -53,7 +66,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${font.variable} ${robotoFlex.variable} ${robotoMono.variable}`}
+      className={`${font.variable} ${robotoFlex.variable} ${robotoMono.variable} ${caveat.variable}`}
     >
       <body>
         <StyledComponentsRegistry>
