@@ -1382,6 +1382,12 @@
               "width": "fill_container",
               "variant": {
                 "Device": "Desktop"
+              },
+              "descendants": {
+                "VmjMY": {
+                  "content": "Do my designs\nappeal to you?!",
+                  "fontSize": 28
+                }
               }
             }
           ]
@@ -4124,6 +4130,1366 @@
                       ]
                     }
                   ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "b6cTtP",
+          "x": 2175,
+          "y": 5080,
+          "name": "Home — Feedback modal, unsubmitted — Desktop 1440",
+          "width": 1440,
+          "height": 900,
+          "fill": "$color/surface/white",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "ypciU",
+              "x": 0,
+              "y": -1175.7,
+              "name": "Life As A Part Of Developer Communities",
+              "width": 1440,
+              "fill": "$color/surface/cream",
+              "layout": "vertical",
+              "padding": [
+                200,
+                0,
+                120,
+                0
+              ],
+              "alignItems": "center",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "oK1Md",
+                  "name": "Heading",
+                  "layout": "vertical",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "cKygg",
+                      "name": "Line 1",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "F60iL",
+                          "name": "Text Life As A Part Of",
+                          "fill": "$color/brand/teal",
+                          "fontFamily": "$font/display",
+                          "fontSize": 38,
+                          "fontWeight": "400",
+                          "lineHeight": 1.158,
+                          "content": "Life As A Part Of "
+                        },
+                        {
+                          "type": "frame",
+                          "id": "dKDoh",
+                          "name": "Emphasis",
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "XACii",
+                              "x": 0,
+                              "y": 40,
+                              "name": "Olive underline",
+                              "layoutPosition": "absolute",
+                              "width": 432,
+                              "height": 6.5,
+                              "fill": "$color/surface/olive"
+                            },
+                            {
+                              "type": "text",
+                              "id": "l41Gjk",
+                              "name": "Text Developer Communities",
+                              "fill": "$color/brand/teal",
+                              "fontFamily": "$font/display",
+                              "fontSize": 38,
+                              "fontWeight": "700",
+                              "lineHeight": 1.158,
+                              "content": "Developer Communities"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "zmsZq",
+                  "name": "Spacer",
+                  "width": 10,
+                  "height": 30,
+                  "layout": "none",
+                  "clip": true
+                },
+                {
+                  "type": "text",
+                  "id": "lhI3R",
+                  "name": "Intro",
+                  "width": 742,
+                  "fill": "$color/text/body",
+                  "fontFamily": "$font/display",
+                  "fontSize": 20,
+                  "fontWeight": "400",
+                  "lineHeight": 1.9,
+                  "textAlign": "center",
+                  "content": "Over the past three years, I have spoken and volunteered at various software\nengineering conferences and meetups.",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "frame",
+                  "id": "F49lvV",
+                  "name": "Spacer",
+                  "width": 10,
+                  "height": 60,
+                  "layout": "none",
+                  "clip": true
+                },
+                {
+                  "type": "frame",
+                  "id": "R6YC0u",
+                  "name": "Engagements carousel (react-slick, centre mode)",
+                  "width": "fill_container",
+                  "height": 880,
+                  "layout": "none",
+                  "clip": true,
+                  "children": [
+                    {
+                      "id": "D8ee7",
+                      "type": "ref",
+                      "ref": "fKrR4",
+                      "name": "Engagement card",
+                      "y": 0,
+                      "x": -319,
+                      "descendants": {
+                        "oeJs4": {
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "images/388f6cee35.jpg",
+                            "mode": "cover"
+                          }
+                        },
+                        "C3f4F": {
+                          "content": "Life's a Batch | S3 Automation Tools"
+                        },
+                        "q4Ff2k": {
+                          "content": "Cloud Native Media Meetup, London."
+                        },
+                        "EPmwX": {
+                          "content": "Engineers managing S3 blob files on AWS often handle large-scale tasks such as copying, deleting, or renaming. To save time, they automate these tasks with shell scripts using AWS S3 APIs or SDKs. This approach has challenges like error or..."
+                        }
+                      }
+                    },
+                    {
+                      "id": "SaspA",
+                      "type": "ref",
+                      "ref": "fKrR4",
+                      "name": "Engagement card",
+                      "y": 0,
+                      "x": 395
+                    },
+                    {
+                      "id": "QBdB6",
+                      "type": "ref",
+                      "ref": "fKrR4",
+                      "name": "Engagement card",
+                      "y": 0,
+                      "x": 1109,
+                      "descendants": {
+                        "oeJs4": {
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "images/74aa581d68.jpg",
+                            "mode": "cover"
+                          }
+                        },
+                        "g58XZa": {
+                          "id": "dl5TM",
+                          "type": "ref",
+                          "ref": "TF557",
+                          "name": "Engagement badge",
+                          "y": 310,
+                          "x": 0,
+                          "variant": {
+                            "Type": "Podcast"
+                          }
+                        },
+                        "C3f4F": {
+                          "content": "Building a Chatbot or Voicebot with Dialogflow in React ft. Victory Nwani"
+                        },
+                        "q4Ff2k": {
+                          "content": "React Roundup Podcast"
+                        },
+                        "EPmwX": {
+                          "content": "Victory Dumebi Nwani joins the round-up to discuss integrating the Dialogflow from Google Cloud into your application to manage voice and chat capabilities for your application. Victory dives into the stack he used to put together a functioning app using that..."
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "DQGZZ",
+                  "name": "Carousel dots",
+                  "gap": 12,
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "u0zFHw",
+                      "name": "Dot",
+                      "width": 12,
+                      "height": 12,
+                      "fill": "$color/brand/ink"
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "B4QZZ",
+                      "name": "Dot",
+                      "width": 12,
+                      "height": 12,
+                      "stroke": "$color/brand/ink",
+                      "strokeWidth": 1.5,
+                      "strokeAlignment": "inner"
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "scKE4",
+                      "name": "Dot",
+                      "width": 12,
+                      "height": 12,
+                      "stroke": "$color/brand/ink",
+                      "strokeWidth": 1.5,
+                      "strokeAlignment": "inner"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "E3Lnc",
+              "type": "ref",
+              "ref": "jBo00",
+              "name": "Footer",
+              "variant": {
+                "Device": "Desktop"
+              },
+              "x": 0,
+              "y": 246.29999999999995,
+              "width": 1440
+            },
+            {
+              "type": "rectangle",
+              "id": "znhTk",
+              "x": 0,
+              "y": 0,
+              "name": "Scrim",
+              "width": 1440,
+              "height": 900,
+              "fill": "#131112b3"
+            },
+            {
+              "type": "frame",
+              "id": "zqLSW",
+              "x": 0,
+              "y": 0,
+              "name": "Dialog layer",
+              "width": 1440,
+              "height": 900,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "J7yXw",
+                  "type": "ref",
+                  "ref": "Q4YQf",
+                  "name": "Feedback modal",
+                  "variant": {
+                    "Device": "Desktop",
+                    "State": "Unsubmitted"
+                  },
+                  "descendants": {
+                    "TmDo4": {
+                      "content": "Feedback",
+                      "fill": "$color/brand/ink"
+                    },
+                    "c85wMX": {
+                      "content": "Thoughts"
+                    },
+                    "w8LR4": {
+                      "content": "What's your impression?"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "V33bDg",
+          "x": 3695,
+          "y": 5080,
+          "name": "Home — Feedback modal, submitted — Desktop 1440",
+          "width": 1440,
+          "height": 900,
+          "fill": "$color/surface/white",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "YeQ9Y",
+              "x": 0,
+              "y": -1175.7,
+              "name": "Life As A Part Of Developer Communities",
+              "width": 1440,
+              "fill": "$color/surface/cream",
+              "layout": "vertical",
+              "padding": [
+                200,
+                0,
+                120,
+                0
+              ],
+              "alignItems": "center",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "gKpHU",
+                  "name": "Heading",
+                  "layout": "vertical",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "hWvQj",
+                      "name": "Line 1",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "f2szAt",
+                          "name": "Text Life As A Part Of",
+                          "fill": "$color/brand/teal",
+                          "fontFamily": "$font/display",
+                          "fontSize": 38,
+                          "fontWeight": "400",
+                          "lineHeight": 1.158,
+                          "content": "Life As A Part Of "
+                        },
+                        {
+                          "type": "frame",
+                          "id": "wpedC",
+                          "name": "Emphasis",
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "pjKlV",
+                              "x": 0,
+                              "y": 40,
+                              "name": "Olive underline",
+                              "layoutPosition": "absolute",
+                              "width": 432,
+                              "height": 6.5,
+                              "fill": "$color/surface/olive"
+                            },
+                            {
+                              "type": "text",
+                              "id": "sjKa7",
+                              "name": "Text Developer Communities",
+                              "fill": "$color/brand/teal",
+                              "fontFamily": "$font/display",
+                              "fontSize": 38,
+                              "fontWeight": "700",
+                              "lineHeight": 1.158,
+                              "content": "Developer Communities"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "mxv3Z",
+                  "name": "Spacer",
+                  "width": 10,
+                  "height": 30,
+                  "layout": "none",
+                  "clip": true
+                },
+                {
+                  "type": "text",
+                  "id": "RQ1gv",
+                  "name": "Intro",
+                  "width": 742,
+                  "fill": "$color/text/body",
+                  "fontFamily": "$font/display",
+                  "fontSize": 20,
+                  "fontWeight": "400",
+                  "lineHeight": 1.9,
+                  "textAlign": "center",
+                  "content": "Over the past three years, I have spoken and volunteered at various software\nengineering conferences and meetups.",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "frame",
+                  "id": "XKKu8",
+                  "name": "Spacer",
+                  "width": 10,
+                  "height": 60,
+                  "layout": "none",
+                  "clip": true
+                },
+                {
+                  "type": "frame",
+                  "id": "o5p8D",
+                  "name": "Engagements carousel (react-slick, centre mode)",
+                  "width": "fill_container",
+                  "height": 880,
+                  "layout": "none",
+                  "clip": true,
+                  "children": [
+                    {
+                      "id": "HkwaW",
+                      "type": "ref",
+                      "ref": "fKrR4",
+                      "name": "Engagement card",
+                      "y": 0,
+                      "x": -319,
+                      "descendants": {
+                        "oeJs4": {
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "images/388f6cee35.jpg",
+                            "mode": "cover"
+                          }
+                        },
+                        "C3f4F": {
+                          "content": "Life's a Batch | S3 Automation Tools"
+                        },
+                        "q4Ff2k": {
+                          "content": "Cloud Native Media Meetup, London."
+                        },
+                        "EPmwX": {
+                          "content": "Engineers managing S3 blob files on AWS often handle large-scale tasks such as copying, deleting, or renaming. To save time, they automate these tasks with shell scripts using AWS S3 APIs or SDKs. This approach has challenges like error or..."
+                        }
+                      }
+                    },
+                    {
+                      "id": "W85E5",
+                      "type": "ref",
+                      "ref": "fKrR4",
+                      "name": "Engagement card",
+                      "y": 0,
+                      "x": 395
+                    },
+                    {
+                      "id": "PsrZf",
+                      "type": "ref",
+                      "ref": "fKrR4",
+                      "name": "Engagement card",
+                      "y": 0,
+                      "x": 1109,
+                      "descendants": {
+                        "oeJs4": {
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "images/74aa581d68.jpg",
+                            "mode": "cover"
+                          }
+                        },
+                        "g58XZa": {
+                          "id": "R7b5lx",
+                          "type": "ref",
+                          "ref": "TF557",
+                          "name": "Engagement badge",
+                          "y": 310,
+                          "x": 0,
+                          "variant": {
+                            "Type": "Podcast"
+                          }
+                        },
+                        "C3f4F": {
+                          "content": "Building a Chatbot or Voicebot with Dialogflow in React ft. Victory Nwani"
+                        },
+                        "q4Ff2k": {
+                          "content": "React Roundup Podcast"
+                        },
+                        "EPmwX": {
+                          "content": "Victory Dumebi Nwani joins the round-up to discuss integrating the Dialogflow from Google Cloud into your application to manage voice and chat capabilities for your application. Victory dives into the stack he used to put together a functioning app using that..."
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "kd4og",
+                  "name": "Carousel dots",
+                  "gap": 12,
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "I00WDe",
+                      "name": "Dot",
+                      "width": 12,
+                      "height": 12,
+                      "fill": "$color/brand/ink"
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "j7sodJ",
+                      "name": "Dot",
+                      "width": 12,
+                      "height": 12,
+                      "stroke": "$color/brand/ink",
+                      "strokeWidth": 1.5,
+                      "strokeAlignment": "inner"
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "Z2573",
+                      "name": "Dot",
+                      "width": 12,
+                      "height": 12,
+                      "stroke": "$color/brand/ink",
+                      "strokeWidth": 1.5,
+                      "strokeAlignment": "inner"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "syWrw",
+              "type": "ref",
+              "ref": "jBo00",
+              "name": "Footer",
+              "variant": {
+                "Device": "Desktop"
+              },
+              "x": 0,
+              "y": 246.29999999999995,
+              "width": 1440
+            },
+            {
+              "type": "rectangle",
+              "id": "rzWDv",
+              "x": 0,
+              "y": 0,
+              "name": "Scrim",
+              "width": 1440,
+              "height": 900,
+              "fill": "#131112b3"
+            },
+            {
+              "type": "frame",
+              "id": "s77YSf",
+              "x": 0,
+              "y": 0,
+              "name": "Dialog layer",
+              "width": 1440,
+              "height": 900,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "AXS8B",
+                  "type": "ref",
+                  "ref": "Q4YQf",
+                  "name": "Feedback modal",
+                  "variant": {
+                    "Device": "Desktop",
+                    "State": "Submitted"
+                  },
+                  "descendants": {
+                    "ZgtCz": {
+                      "fill": "$color/brand/ink"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "psP7k",
+          "x": 5215,
+          "y": 5080,
+          "name": "Home — Feedback modal, unsubmitted — Mobile 375",
+          "width": 375,
+          "height": 812,
+          "fill": "$color/surface/white",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "N4dR5",
+              "x": 0,
+              "y": -694.9000000000001,
+              "name": "Life As A Part Of Developer Communities",
+              "width": 375,
+              "fill": "$color/surface/cream",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": [
+                40,
+                0,
+                56,
+                0
+              ],
+              "alignItems": "center",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "l6Jxks",
+                  "name": "Heading",
+                  "width": 343,
+                  "layout": "vertical",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "c66cuY",
+                      "name": "Line 1",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "bgT1J",
+                          "name": "Text Life As A Part Of",
+                          "fill": "$color/brand/teal",
+                          "fontFamily": "$font/display",
+                          "fontSize": 24,
+                          "fontWeight": "400",
+                          "lineHeight": 1.333,
+                          "content": "Life As A Part Of "
+                        },
+                        {
+                          "type": "frame",
+                          "id": "O8o07v",
+                          "name": "Emphasis",
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "zJCq3",
+                              "x": 0,
+                              "y": 27,
+                              "name": "Olive underline",
+                              "layoutPosition": "absolute",
+                              "width": 116,
+                              "height": 5,
+                              "fill": "$color/surface/olive"
+                            },
+                            {
+                              "type": "text",
+                              "id": "mVwNU",
+                              "name": "Text Developer",
+                              "fill": "$color/brand/teal",
+                              "fontFamily": "$font/display",
+                              "fontSize": 24,
+                              "fontWeight": "700",
+                              "lineHeight": 1.333,
+                              "content": "Developer"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "L5lhLI",
+                      "name": "Line 2",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "cECOq",
+                          "name": "Emphasis",
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "aYP4z",
+                              "x": 0,
+                              "y": 27,
+                              "name": "Olive underline",
+                              "layoutPosition": "absolute",
+                              "width": 151,
+                              "height": 5,
+                              "fill": "$color/surface/olive"
+                            },
+                            {
+                              "type": "text",
+                              "id": "hkYum",
+                              "name": "Text Communities",
+                              "fill": "$color/brand/teal",
+                              "fontFamily": "$font/display",
+                              "fontSize": 24,
+                              "fontWeight": "700",
+                              "lineHeight": 1.333,
+                              "content": "Communities"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "Z9NX6",
+                  "name": "Intro",
+                  "width": 343,
+                  "fill": "$color/text/body",
+                  "fontFamily": "$font/body",
+                  "fontSize": 12,
+                  "fontWeight": "400",
+                  "letterSpacing": "$tracking/body-12",
+                  "lineHeight": 1.333,
+                  "textAlign": "center",
+                  "content": "Over the past three years, I have spoken and volunteered at various software engineering conferences and meetups.",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "frame",
+                  "id": "DM5Kf",
+                  "name": "Engagements carousel",
+                  "width": "fill_container",
+                  "height": 690,
+                  "layout": "none",
+                  "clip": true,
+                  "children": [
+                    {
+                      "id": "JTXbQ",
+                      "type": "ref",
+                      "ref": "fKrR4",
+                      "name": "Engagement card",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "$color/brand/teal",
+                        "offset": {
+                          "x": 10,
+                          "y": 10
+                        }
+                      },
+                      "width": 328,
+                      "y": 0,
+                      "height": 650,
+                      "x": -327,
+                      "descendants": {
+                        "oeJs4": {
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "images/388f6cee35.jpg",
+                            "mode": "cover"
+                          }
+                        },
+                        "g58XZa/Kpi1X": {
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.25
+                        },
+                        "C3f4F": {
+                          "content": "Life's a Batch | S3 Automation Tools",
+                          "fontSize": 20,
+                          "lineHeight": 1.4
+                        },
+                        "q4Ff2k": {
+                          "content": "Cloud Native Media Meetup, London.",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.25
+                        },
+                        "EPmwX": {
+                          "content": "Engineers managing S3 blob files on AWS often handle large-scale tasks such as copying, deleting, or renaming. To save time, they automate these tasks with shell scripts using AWS S3 APIs or SDKs. This approach has challenges like error or...",
+                          "fontSize": 12,
+                          "lineHeight": 1.333,
+                          "letterSpacing": "$tracking/body-12"
+                        }
+                      }
+                    },
+                    {
+                      "id": "AMxwT",
+                      "type": "ref",
+                      "ref": "fKrR4",
+                      "name": "Engagement card",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "$color/brand/teal",
+                        "offset": {
+                          "x": 10,
+                          "y": 10
+                        }
+                      },
+                      "width": 328,
+                      "y": 0,
+                      "height": 650,
+                      "x": 16,
+                      "descendants": {
+                        "g58XZa/Kpi1X": {
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.25
+                        },
+                        "C3f4F": {
+                          "fontSize": 20,
+                          "lineHeight": 1.4
+                        },
+                        "q4Ff2k": {
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.25
+                        },
+                        "EPmwX": {
+                          "fontSize": 12,
+                          "lineHeight": 1.333,
+                          "letterSpacing": "$tracking/body-12"
+                        }
+                      }
+                    },
+                    {
+                      "id": "bsxw7",
+                      "type": "ref",
+                      "ref": "fKrR4",
+                      "name": "Engagement card",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "$color/brand/teal",
+                        "offset": {
+                          "x": 10,
+                          "y": 10
+                        }
+                      },
+                      "width": 328,
+                      "y": 0,
+                      "height": 650,
+                      "x": 359,
+                      "descendants": {
+                        "oeJs4": {
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "images/74aa581d68.jpg",
+                            "mode": "cover"
+                          }
+                        },
+                        "g58XZa/Kpi1X": {
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.25
+                        },
+                        "C3f4F": {
+                          "content": "Building a Chatbot or Voicebot with Dialogflow in React ft. Victory Nwani",
+                          "fontSize": 20,
+                          "lineHeight": 1.4
+                        },
+                        "q4Ff2k": {
+                          "content": "React Roundup Podcast",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.25
+                        },
+                        "EPmwX": {
+                          "content": "Victory Dumebi Nwani joins the round-up to discuss integrating the Dialogflow from Google Cloud into your application to manage voice and chat capabilities for your application.",
+                          "fontSize": 12,
+                          "lineHeight": 1.333,
+                          "letterSpacing": "$tracking/body-12"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "OBugT",
+                  "name": "Carousel dots",
+                  "gap": 12,
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "e4ce6",
+                      "name": "Ellipse",
+                      "width": 10,
+                      "height": 10,
+                      "stroke": "$color/brand/ink",
+                      "strokeWidth": 1.5,
+                      "strokeAlignment": "inner"
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "HdjzT",
+                      "name": "Ellipse",
+                      "width": 10,
+                      "height": 10,
+                      "fill": "$color/brand/ink"
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "O0PCd",
+                      "name": "Ellipse",
+                      "width": 10,
+                      "height": 10,
+                      "stroke": "$color/brand/ink",
+                      "strokeWidth": 1.5,
+                      "strokeAlignment": "inner"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "Y3xpCA",
+              "type": "ref",
+              "ref": "jBo00",
+              "name": "Footer",
+              "variant": {
+                "Device": "Mobile"
+              },
+              "x": 0,
+              "y": 261.0999999999999,
+              "width": 375
+            },
+            {
+              "type": "rectangle",
+              "id": "VHtXF",
+              "x": 0,
+              "y": 0,
+              "name": "Scrim",
+              "width": 375,
+              "height": 812,
+              "fill": "#131112b3"
+            },
+            {
+              "type": "frame",
+              "id": "tCS7G",
+              "x": 0,
+              "y": 0,
+              "name": "Dialog layer",
+              "width": 375,
+              "height": 812,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "fdlAu",
+                  "type": "ref",
+                  "ref": "Q4YQf",
+                  "name": "Feedback modal",
+                  "variant": {
+                    "Device": "Mobile",
+                    "State": "Unsubmitted"
+                  },
+                  "descendants": {
+                    "e5LKow": {
+                      "content": "Feedback",
+                      "fill": "$color/brand/ink"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "GvhSl",
+          "x": 5670,
+          "y": 5080,
+          "name": "Home — Feedback modal, submitted — Mobile 375",
+          "width": 375,
+          "height": 812,
+          "fill": "$color/surface/white",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "WP2Mr",
+              "x": 0,
+              "y": -694.9000000000001,
+              "name": "Life As A Part Of Developer Communities",
+              "width": 375,
+              "fill": "$color/surface/cream",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": [
+                40,
+                0,
+                56,
+                0
+              ],
+              "alignItems": "center",
+              "clip": true,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "lr2IR",
+                  "name": "Heading",
+                  "width": 343,
+                  "layout": "vertical",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ox9ET",
+                      "name": "Line 1",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "DfSpb",
+                          "name": "Text Life As A Part Of",
+                          "fill": "$color/brand/teal",
+                          "fontFamily": "$font/display",
+                          "fontSize": 24,
+                          "fontWeight": "400",
+                          "lineHeight": 1.333,
+                          "content": "Life As A Part Of "
+                        },
+                        {
+                          "type": "frame",
+                          "id": "qC2aA",
+                          "name": "Emphasis",
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "sX797",
+                              "x": 0,
+                              "y": 27,
+                              "name": "Olive underline",
+                              "layoutPosition": "absolute",
+                              "width": 116,
+                              "height": 5,
+                              "fill": "$color/surface/olive"
+                            },
+                            {
+                              "type": "text",
+                              "id": "I6u1qk",
+                              "name": "Text Developer",
+                              "fill": "$color/brand/teal",
+                              "fontFamily": "$font/display",
+                              "fontSize": 24,
+                              "fontWeight": "700",
+                              "lineHeight": 1.333,
+                              "content": "Developer"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "VWyvU",
+                      "name": "Line 2",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "E23ea",
+                          "name": "Emphasis",
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "id": "kTdH8",
+                              "x": 0,
+                              "y": 27,
+                              "name": "Olive underline",
+                              "layoutPosition": "absolute",
+                              "width": 151,
+                              "height": 5,
+                              "fill": "$color/surface/olive"
+                            },
+                            {
+                              "type": "text",
+                              "id": "nx1V9",
+                              "name": "Text Communities",
+                              "fill": "$color/brand/teal",
+                              "fontFamily": "$font/display",
+                              "fontSize": 24,
+                              "fontWeight": "700",
+                              "lineHeight": 1.333,
+                              "content": "Communities"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "YbKGL",
+                  "name": "Intro",
+                  "width": 343,
+                  "fill": "$color/text/body",
+                  "fontFamily": "$font/body",
+                  "fontSize": 12,
+                  "fontWeight": "400",
+                  "letterSpacing": "$tracking/body-12",
+                  "lineHeight": 1.333,
+                  "textAlign": "center",
+                  "content": "Over the past three years, I have spoken and volunteered at various software engineering conferences and meetups.",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "frame",
+                  "id": "q0cEA",
+                  "name": "Engagements carousel",
+                  "width": "fill_container",
+                  "height": 690,
+                  "layout": "none",
+                  "clip": true,
+                  "children": [
+                    {
+                      "id": "kmawZ",
+                      "type": "ref",
+                      "ref": "fKrR4",
+                      "name": "Engagement card",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "$color/brand/teal",
+                        "offset": {
+                          "x": 10,
+                          "y": 10
+                        }
+                      },
+                      "width": 328,
+                      "y": 0,
+                      "height": 650,
+                      "x": -327,
+                      "descendants": {
+                        "oeJs4": {
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "images/388f6cee35.jpg",
+                            "mode": "cover"
+                          }
+                        },
+                        "g58XZa/Kpi1X": {
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.25
+                        },
+                        "C3f4F": {
+                          "content": "Life's a Batch | S3 Automation Tools",
+                          "fontSize": 20,
+                          "lineHeight": 1.4
+                        },
+                        "q4Ff2k": {
+                          "content": "Cloud Native Media Meetup, London.",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.25
+                        },
+                        "EPmwX": {
+                          "content": "Engineers managing S3 blob files on AWS often handle large-scale tasks such as copying, deleting, or renaming. To save time, they automate these tasks with shell scripts using AWS S3 APIs or SDKs. This approach has challenges like error or...",
+                          "fontSize": 12,
+                          "lineHeight": 1.333,
+                          "letterSpacing": "$tracking/body-12"
+                        }
+                      }
+                    },
+                    {
+                      "id": "i5SIvY",
+                      "type": "ref",
+                      "ref": "fKrR4",
+                      "name": "Engagement card",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "$color/brand/teal",
+                        "offset": {
+                          "x": 10,
+                          "y": 10
+                        }
+                      },
+                      "width": 328,
+                      "y": 0,
+                      "height": 650,
+                      "x": 16,
+                      "descendants": {
+                        "g58XZa/Kpi1X": {
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.25
+                        },
+                        "C3f4F": {
+                          "fontSize": 20,
+                          "lineHeight": 1.4
+                        },
+                        "q4Ff2k": {
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.25
+                        },
+                        "EPmwX": {
+                          "fontSize": 12,
+                          "lineHeight": 1.333,
+                          "letterSpacing": "$tracking/body-12"
+                        }
+                      }
+                    },
+                    {
+                      "id": "uQu50",
+                      "type": "ref",
+                      "ref": "fKrR4",
+                      "name": "Engagement card",
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "$color/brand/teal",
+                        "offset": {
+                          "x": 10,
+                          "y": 10
+                        }
+                      },
+                      "width": 328,
+                      "y": 0,
+                      "height": 650,
+                      "x": 359,
+                      "descendants": {
+                        "oeJs4": {
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "images/74aa581d68.jpg",
+                            "mode": "cover"
+                          }
+                        },
+                        "g58XZa/Kpi1X": {
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.25
+                        },
+                        "C3f4F": {
+                          "content": "Building a Chatbot or Voicebot with Dialogflow in React ft. Victory Nwani",
+                          "fontSize": 20,
+                          "lineHeight": 1.4
+                        },
+                        "q4Ff2k": {
+                          "content": "React Roundup Podcast",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.25
+                        },
+                        "EPmwX": {
+                          "content": "Victory Dumebi Nwani joins the round-up to discuss integrating the Dialogflow from Google Cloud into your application to manage voice and chat capabilities for your application.",
+                          "fontSize": 12,
+                          "lineHeight": 1.333,
+                          "letterSpacing": "$tracking/body-12"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "gVZkP",
+                  "name": "Carousel dots",
+                  "gap": 12,
+                  "clip": true,
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "HCNq8",
+                      "name": "Ellipse",
+                      "width": 10,
+                      "height": 10,
+                      "stroke": "$color/brand/ink",
+                      "strokeWidth": 1.5,
+                      "strokeAlignment": "inner"
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "oTgbs",
+                      "name": "Ellipse",
+                      "width": 10,
+                      "height": 10,
+                      "fill": "$color/brand/ink"
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "VcBHD",
+                      "name": "Ellipse",
+                      "width": 10,
+                      "height": 10,
+                      "stroke": "$color/brand/ink",
+                      "strokeWidth": 1.5,
+                      "strokeAlignment": "inner"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "WooaM",
+              "type": "ref",
+              "ref": "jBo00",
+              "name": "Footer",
+              "variant": {
+                "Device": "Mobile"
+              },
+              "x": 0,
+              "y": 261.0999999999999,
+              "width": 375
+            },
+            {
+              "type": "rectangle",
+              "id": "Uuk6I",
+              "x": 0,
+              "y": 0,
+              "name": "Scrim",
+              "width": 375,
+              "height": 812,
+              "fill": "#131112b3"
+            },
+            {
+              "type": "frame",
+              "id": "gpSpU",
+              "x": 0,
+              "y": 0,
+              "name": "Dialog layer",
+              "width": 375,
+              "height": 812,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "GtRZC",
+                  "type": "ref",
+                  "ref": "Q4YQf",
+                  "name": "Feedback modal",
+                  "variant": {
+                    "Device": "Mobile",
+                    "State": "Submitted"
+                  },
+                  "descendants": {
+                    "wxBE2": {
+                      "fill": "$color/brand/ink"
+                    }
+                  }
                 }
               ]
             }
@@ -8554,6 +9920,33 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "BaKjH",
+              "type": "ref",
+              "ref": "jBo00",
+              "name": "Footer",
+              "width": "fill_container",
+              "variant": {
+                "Device": "Desktop"
+              },
+              "descendants": {
+                "ErfRm": {
+                  "width": 1200
+                },
+                "hGUcX": {
+                  "width": 1200
+                },
+                "LTZMY": {
+                  "width": 1200
+                },
+                "H0MvI": {
+                  "width": 1200
+                },
+                "hL2xY": {
+                  "width": 1200
+                }
+              }
             }
           ]
         },
@@ -11906,6 +13299,19 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "VCy5u",
+              "type": "ref",
+              "ref": "jBo00",
+              "name": "Footer",
+              "theme": {
+                "device": "mobile"
+              },
+              "width": "fill_container",
+              "variant": {
+                "Device": "Mobile"
+              }
             }
           ]
         },
@@ -18754,8 +20160,49 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "S9VLOq",
+              "type": "ref",
+              "ref": "jBo00",
+              "name": "Footer",
+              "theme": {
+                "palette": "v2",
+                "device": "desktop"
+              },
+              "width": "fill_container",
+              "variant": {
+                "Device": "Desktop"
+              },
+              "descendants": {
+                "ErfRm": {
+                  "width": 1200
+                },
+                "hGUcX": {
+                  "width": 1200
+                },
+                "LTZMY": {
+                  "width": 1200
+                },
+                "H0MvI": {
+                  "width": 1200
+                },
+                "hL2xY": {
+                  "width": 1200
+                }
+              }
             }
           ]
+        },
+        {
+          "type": "note",
+          "id": "xZqCf",
+          "x": 1520,
+          "y": 0,
+          "name": "Behaviour · Footer",
+          "width": 560,
+          "height": 240,
+          "content": "Footer\n• Every article ends with the shared Footer. On mobile it uses the Mobile variant.\n• The 404 page has no frame in this file. It ends with the same Footer, held at the bottom of the screen because the page has little content.\n• The crash screen (global-error) has no footer: it can't rely on the site's styles or on Sanity."
         }
       ]
     },
@@ -25383,9 +26830,9 @@
               "x": 40,
               "y": 760,
               "name": "Footer",
-              "context": "Site footer, big-wordmark design (explorations board variant C, adapted in code). Code: apps/frontend/src/components/Footer/index.tsx, rendered on Home, /history and /projects.\n\nContent (Sanity → Site settings, one document):\n• The sign-off text is the Footer sign-off field (shown here: &amp;#39;Crafted with love and optimism for over&amp;#39;).\n• The &amp;#39;N years&amp;#39; that follows is worked out from the Career start date field (full years, &amp;#39;1 year&amp;#39; when singular), so it updates on its own.\n• Until that document is filled in, the footer shows the copy above with 6 years.\n• Links, socials, © and &amp;#39;Back to top&amp;#39; stay in code.\n\nLayout:\n• The ink background is full-bleed. From 768px the content sits in the same container as Header v2: 1440px max width with 48 / 64 / 120px gutters (md / lg / xl), so their edges line up. Below 768px the gutter is 24px.\n\nBehaviour:\n• &amp;#39;N years&amp;#39; in the sign-off links to /history.\n• Pages: Writing → /blog, Projects → /projects. Socials: GitHub and LinkedIn open in a new tab (rel noopener noreferrer) with the 15px arrow.\n• Links underline on hover; every link and the button show a 2px white focus ring (offset 4) on keyboard focus.\n• The wordmark is decorative (aria-hidden) and sized at 9cqw (11cqw below 768px) of the footer&amp;#39;s content width, so it scales with the viewport and never overflows. Negative top / positive bottom margins (-0.133em / 0.047em) make the space around the letters equal the footer gap.\n• © shows the current year.\n• &amp;#39;Back to top ↑&amp;#39; smooth-scrolls the nearest scrolling ancestor (the root layout wrapper) to the top, or jumps instantly when reduced motion is on. Hover brightens it to full white.",
+              "context": "Site footer, big-wordmark design (explorations board variant C, adapted in code). Code: apps/frontend/src/components/Footer/index.tsx, rendered on every page except the crash screen.\n\nContent (Sanity → Site settings, one document):\n• The sign-off text is the Footer sign-off field (shown here: &amp;#39;Crafted with love and optimism for over&amp;#39;).\n• The &amp;#39;N years&amp;#39; that follows is worked out from the Career start date field (full years, &amp;#39;1 year&amp;#39; when singular), so it updates on its own.\n• Until that document is filled in, the footer shows the copy above with 6 years.\n• Links, socials, © and &amp;#39;Back to top&amp;#39; stay in code.\n\nLayout:\n• The ink background is full-bleed. From 768px the content sits in the same container as Header v2: 1440px max width with 48 / 64 / 120px gutters (md / lg / xl), so their edges line up. Below 768px the gutter is 24px.\n\nBehaviour:\n• &amp;#39;N years&amp;#39; in the sign-off links to /history.\n• Pages: Writing → /blog, Projects → /projects. Socials: GitHub and LinkedIn open in a new tab (rel noopener noreferrer) with the 15px arrow.\n• Links underline on hover; every link and the button show a 2px white focus ring (offset 4) on keyboard focus.\n• The wordmark is decorative (aria-hidden) and sized at 9cqw (11cqw below 768px) of the footer&amp;#39;s content width, so it scales with the viewport and never overflows. Negative top / positive bottom margins (-0.133em / 0.047em) make the space around the letters equal the footer gap.\n• © shows the current year.\n• &amp;#39;Back to top ↑&amp;#39; smooth-scrolls the nearest scrolling ancestor (the root layout wrapper) to the top, or jumps instantly when reduced motion is on. Hover brightens it to full white.\n• Share feedback opens the Feedback modal. The handwritten note and arrow beside it are decoration, hidden from screen readers.",
               "width": 1488,
-              "height": 1232,
+              "height": 1276.9,
               "cornerRadius": 5,
               "layout": "none",
               "reusable": {
@@ -25424,7 +26871,6 @@
                       "width": "fill_container",
                       "gap": 48,
                       "justifyContent": "space_between",
-                      "clip": true,
                       "children": [
                         {
                           "type": "frame",
@@ -25495,6 +26941,85 @@
                                       "content": "6 years"
                                     }
                                   ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "lW1Me",
+                              "name": "Feedback row",
+                              "padding": [
+                                20,
+                                0,
+                                0,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "CYufK",
+                                  "name": "Link · Share feedback",
+                                  "context": "Button that opens the Feedback modal. Same type as the footer links, underlined because it stands alone.",
+                                  "layout": "vertical",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "nykQp",
+                                      "name": "Label",
+                                      "fill": "$color/text/on-dark",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 16,
+                                      "fontWeight": "500",
+                                      "lineHeight": 1.5,
+                                      "content": "Share feedback"
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "zM6gZ",
+                                      "name": "Underline",
+                                      "width": "fill_container",
+                                      "height": 1,
+                                      "fill": "$color/text/on-dark"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "path",
+                                  "id": "u4qBV",
+                                  "x": 130,
+                                  "y": 22,
+                                  "name": "Nudge arrow",
+                                  "context": "Decorative, hidden from screen readers. Points at Share feedback.",
+                                  "layoutPosition": "absolute",
+                                  "width": 66,
+                                  "height": 44,
+                                  "stroke": "$color/surface/olive",
+                                  "strokeWidth": 2,
+                                  "strokeLinecap": "round",
+                                  "strokeLinejoin": "round",
+                                  "geometry": "M64 33c-14 12-35 9-33-5 2-11 17-6 9 4-8 9-16-19-36-20m10-8l-10 8 11 7",
+                                  "viewBox": [
+                                    0,
+                                    0,
+                                    66,
+                                    44
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "VmjMY",
+                                  "x": 204,
+                                  "y": 40,
+                                  "name": "Nudge note",
+                                  "context": "Decorative handwritten nudge for Share feedback. Hidden from screen readers.",
+                                  "layoutPosition": "absolute",
+                                  "rotation": 4,
+                                  "fill": "$color/surface/olive",
+                                  "fontFamily": "Caveat",
+                                  "fontSize": 26,
+                                  "fontWeight": "500",
+                                  "lineHeight": 1,
+                                  "content": "Do these designs\nappeal to you?!"
                                 }
                               ]
                             }
@@ -25784,7 +27309,6 @@
                       "width": "fill_container",
                       "layout": "vertical",
                       "gap": 48,
-                      "clip": true,
                       "children": [
                         {
                           "type": "frame",
@@ -25855,6 +27379,85 @@
                                       "content": "6 years"
                                     }
                                   ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "CbfwQ",
+                              "name": "Feedback row",
+                              "padding": [
+                                20,
+                                0,
+                                0,
+                                0
+                              ],
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "AJhO2",
+                                  "name": "Link · Share feedback",
+                                  "context": "Button that opens the Feedback modal. Same type as the footer links, underlined because it stands alone.",
+                                  "layout": "vertical",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "sBM9F",
+                                      "name": "Label",
+                                      "fill": "$color/text/on-dark",
+                                      "fontFamily": "$font/display",
+                                      "fontSize": 16,
+                                      "fontWeight": "500",
+                                      "lineHeight": 1.5,
+                                      "content": "Share feedback"
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "uRU49",
+                                      "name": "Underline",
+                                      "width": "fill_container",
+                                      "height": 1,
+                                      "fill": "$color/text/on-dark"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "path",
+                                  "id": "niy5H",
+                                  "x": 129,
+                                  "y": 26,
+                                  "name": "Nudge arrow",
+                                  "context": "Decorative, hidden from screen readers. Points at Share feedback.",
+                                  "layoutPosition": "absolute",
+                                  "width": 26,
+                                  "height": 18,
+                                  "stroke": "$color/surface/olive",
+                                  "strokeWidth": 1.75,
+                                  "strokeLinecap": "round",
+                                  "strokeLinejoin": "round",
+                                  "geometry": "M24 15c-6 1-10-8-22-9m6-4.5l-6 4.5 5.5 5",
+                                  "viewBox": [
+                                    0,
+                                    0,
+                                    26,
+                                    18
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "ptwW3",
+                                  "x": 162,
+                                  "y": 31,
+                                  "name": "Nudge note",
+                                  "context": "Decorative handwritten nudge for Share feedback. Hidden from screen readers.",
+                                  "layoutPosition": "absolute",
+                                  "rotation": 4,
+                                  "fill": "$color/surface/olive",
+                                  "fontFamily": "Caveat",
+                                  "fontSize": 20,
+                                  "fontWeight": "500",
+                                  "lineHeight": 1,
+                                  "content": "Do these designs\nappeal to you?!"
                                 }
                               ]
                             }
@@ -56788,6 +58391,1716 @@
                           }
                         }
                       ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "LufO1",
+          "x": 4820,
+          "y": 0,
+          "name": "Feedback modal — components",
+          "stroke": "#0000001a",
+          "strokeWidth": 1,
+          "strokeAlignment": "inner",
+          "fill": "$color/surface/white",
+          "layout": "vertical",
+          "gap": 64,
+          "padding": 60,
+          "children": [
+            {
+              "type": "variants",
+              "id": "Q4YQf",
+              "name": "Feedback modal",
+              "context": "Opens from Share feedback in the footer. Closes with ×, Esc or a click on the scrim, and focus returns to the link. Submitting swaps the form for the Submitted state in the same dialog. Code: apps/frontend/src/components/Feedback.\n\n• A message or a reaction is enough. With neither, the Error state says: Write your thoughts or pick an impression first.\n• While sending, the button reads Sending… and is faded. If it fails, the Error state shows and what was typed stays.\n• Closing keeps the draft until it is sent.\n• Feedback is saved in PostHog as an anonymous feedback_submitted event (message, reaction, page).\n• On short screens the dialog stops 24px from the edges and scrolls.",
+              "width": 1848,
+              "height": 1390,
+              "layout": "none",
+              "reusable": {
+                "Device": [
+                  "Desktop",
+                  "Mobile"
+                ],
+                "State": [
+                  "Unsubmitted",
+                  "Submitted",
+                  "Error"
+                ]
+              },
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "mQnrn",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Device=Desktop, State=Unsubmitted",
+                  "theme": {
+                    "device": "desktop"
+                  },
+                  "width": 560,
+                  "stroke": "$color/brand/ink",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "fill": "$color/surface/white",
+                  "reusable": {
+                    "Device": "Desktop",
+                    "State": "Unsubmitted"
+                  },
+                  "layout": "vertical",
+                  "gap": 28,
+                  "padding": [
+                    28,
+                    32,
+                    36,
+                    32
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "zIR1f",
+                      "name": "Header",
+                      "width": "fill_container",
+                      "gap": 16,
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "TmDo4",
+                          "name": "Title",
+                          "fill": "$color/brand/ink",
+                          "fontFamily": "$font/display",
+                          "fontSize": "$size/h3",
+                          "fontWeight": "700",
+                          "letterSpacing": -0.28,
+                          "lineHeight": "$leading/h3",
+                          "content": "Feedback"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ofvFD",
+                          "name": "Close (×)",
+                          "width": 36,
+                          "height": 36,
+                          "stroke": "$color/border/subtle",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "T3ZKo",
+                              "name": "Icon x",
+                              "width": 18,
+                              "height": 18,
+                              "library": "feather",
+                              "icon": "x",
+                              "fill": "$color/brand/ink"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "fr9Q9",
+                      "name": "Intro",
+                      "width": "fill_container",
+                      "fill": "$color/text/body",
+                      "fontFamily": "$font/body",
+                      "fontSize": "$size/body",
+                      "fontWeight": "normal",
+                      "letterSpacing": "$tracking/body-17",
+                      "lineHeight": "$leading/body",
+                      "content": "Found something broken, or have an idea for the site? Tell me about it.",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dnHUn",
+                      "name": "Field",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "c85wMX",
+                          "name": "Field label",
+                          "fill": "$color/brand/ink",
+                          "fontFamily": "$font/display",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.5,
+                          "content": "Thoughts"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "SFGnb",
+                          "name": "Text area",
+                          "width": "fill_container",
+                          "height": 176,
+                          "stroke": "$color/border/subtle",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "fill": "$color/surface/white",
+                          "layout": "vertical",
+                          "padding": 16,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "bRg1H",
+                              "name": "Placeholder",
+                              "width": "fill_container",
+                              "fill": "$color/text/body",
+                              "fontFamily": "$font/body",
+                              "fontSize": "$size/body",
+                              "fontWeight": "normal",
+                              "letterSpacing": "$tracking/body-17",
+                              "lineHeight": "$leading/body",
+                              "content": "For example: the blog search is hard to use on my phone",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "path",
+                              "id": "c68K0k",
+                              "x": 480,
+                              "y": 160,
+                              "name": "Resize handle",
+                              "layoutPosition": "absolute",
+                              "width": 10,
+                              "height": 10,
+                              "stroke": "$color/text/body",
+                              "strokeWidth": 1,
+                              "geometry": "M10 0l-10 10m10-5l-5 5",
+                              "viewBox": [
+                                0,
+                                0,
+                                10,
+                                10
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "H6f3R",
+                      "name": "Reaction field",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "w8LR4",
+                          "name": "Reaction label",
+                          "fill": "$color/brand/ink",
+                          "fontFamily": "$font/display",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.5,
+                          "content": "What's your impression?"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Ggz9p",
+                          "name": "Reactions",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "DhFVz",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · Hate it",
+                              "context": "Radio option: Hate it",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "width": "fill_container",
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-angry.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "Hate it"
+                                }
+                              }
+                            },
+                            {
+                              "id": "Z4ynH",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · Not great",
+                              "context": "Radio option: Not great",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "width": "fill_container",
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-confused.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "Not great"
+                                }
+                              }
+                            },
+                            {
+                              "id": "wsynD",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · It's okay",
+                              "context": "Radio option: It's okay",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "width": "fill_container",
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-neutral.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "It's okay"
+                                }
+                              }
+                            },
+                            {
+                              "id": "KqvYs",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · Like it",
+                              "context": "Radio option: Like it",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "width": "fill_container",
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-happy.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "Like it"
+                                }
+                              }
+                            },
+                            {
+                              "id": "rdxKD",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · Love it",
+                              "context": "Radio option: Love it",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "width": "fill_container",
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-love.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "Love it"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tgEXg",
+                      "type": "ref",
+                      "ref": "e9o5M",
+                      "name": "Submit button",
+                      "variant": {
+                        "Style": "Primary"
+                      },
+                      "width": "fit_content",
+                      "effect": [],
+                      "height": 44,
+                      "padding": [
+                        0,
+                        20
+                      ],
+                      "descendants": {
+                        "Jmz53": {
+                          "content": "Submit feedback",
+                          "fontSize": 15
+                        },
+                        "KUagR": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "o9YiZ",
+                  "x": 640,
+                  "y": 0,
+                  "name": "Device=Desktop, State=Submitted",
+                  "theme": {
+                    "device": "desktop"
+                  },
+                  "width": 560,
+                  "stroke": "$color/brand/ink",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "fill": "$color/surface/white",
+                  "reusable": {
+                    "Device": "Desktop",
+                    "State": "Submitted"
+                  },
+                  "layout": "vertical",
+                  "gap": 28,
+                  "padding": [
+                    28,
+                    32,
+                    36,
+                    32
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "kiReo",
+                      "name": "Header",
+                      "width": "fill_container",
+                      "gap": 16,
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ZgtCz",
+                          "name": "Title",
+                          "fill": "$color/brand/ink",
+                          "fontFamily": "$font/display",
+                          "fontSize": "$size/h3",
+                          "fontWeight": "700",
+                          "letterSpacing": -0.28,
+                          "lineHeight": "$leading/h3",
+                          "content": "Feedback sent"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "O8ci5",
+                          "name": "Close (×)",
+                          "width": 36,
+                          "height": 36,
+                          "stroke": "$color/border/subtle",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "YxKKL",
+                              "name": "Icon x",
+                              "width": 18,
+                              "height": 18,
+                              "library": "feather",
+                              "icon": "x",
+                              "fill": "$color/brand/ink"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "IV8Pt",
+                      "name": "Message",
+                      "width": "fill_container",
+                      "fill": "$color/text/body",
+                      "fontFamily": "$font/body",
+                      "fontSize": "$size/body",
+                      "fontWeight": "normal",
+                      "letterSpacing": "$tracking/body-17",
+                      "lineHeight": "$leading/body",
+                      "content": "Thank you for taking the time to write. Your message will help me improve this site.",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "omcSm",
+                  "x": 0,
+                  "y": 714,
+                  "name": "Device=Mobile, State=Unsubmitted",
+                  "theme": {
+                    "device": "mobile"
+                  },
+                  "width": 327,
+                  "stroke": "$color/brand/ink",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "fill": "$color/surface/white",
+                  "reusable": {
+                    "Device": "Mobile",
+                    "State": "Unsubmitted"
+                  },
+                  "layout": "vertical",
+                  "gap": 24,
+                  "padding": [
+                    20,
+                    24,
+                    28,
+                    24
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "aJQga",
+                      "name": "Header",
+                      "width": "fill_container",
+                      "gap": 16,
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "e5LKow",
+                          "name": "Title",
+                          "fill": "$color/brand/ink",
+                          "fontFamily": "$font/display",
+                          "fontSize": "$size/h3",
+                          "fontWeight": "700",
+                          "letterSpacing": -0.28,
+                          "lineHeight": "$leading/h3",
+                          "content": "Feedback"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "V5wbi",
+                          "name": "Close (×)",
+                          "width": 36,
+                          "height": 36,
+                          "stroke": "$color/border/subtle",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "nv4KR",
+                              "name": "Icon x",
+                              "width": 18,
+                              "height": 18,
+                              "library": "feather",
+                              "icon": "x",
+                              "fill": "$color/brand/ink"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "xBMKZ",
+                      "name": "Intro",
+                      "width": "fill_container",
+                      "fill": "$color/text/body",
+                      "fontFamily": "$font/body",
+                      "fontSize": "$size/body",
+                      "fontWeight": "normal",
+                      "letterSpacing": "$tracking/body-17",
+                      "lineHeight": "$leading/body",
+                      "content": "Found something broken, or have an idea for the site? Tell me about it.",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "I4dzR",
+                      "name": "Field",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "AAdSF",
+                          "name": "Field label",
+                          "fill": "$color/brand/ink",
+                          "fontFamily": "$font/display",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.5,
+                          "content": "Thoughts"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ccxr6",
+                          "name": "Text area",
+                          "width": "fill_container",
+                          "height": 160,
+                          "stroke": "$color/border/subtle",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "fill": "$color/surface/white",
+                          "layout": "vertical",
+                          "padding": 16,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "XDQeO",
+                              "name": "Placeholder",
+                              "width": "fill_container",
+                              "fill": "$color/text/body",
+                              "fontFamily": "$font/body",
+                              "fontSize": "$size/body",
+                              "fontWeight": "normal",
+                              "letterSpacing": "$tracking/body-17",
+                              "lineHeight": "$leading/body",
+                              "content": "For example: the blog search is hard to use on my phone",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "path",
+                              "id": "eNzJD",
+                              "x": 263,
+                              "y": 144,
+                              "name": "Resize handle",
+                              "layoutPosition": "absolute",
+                              "width": 10,
+                              "height": 10,
+                              "stroke": "$color/text/body",
+                              "strokeWidth": 1,
+                              "geometry": "M10 0l-10 10m10-5l-5 5",
+                              "viewBox": [
+                                0,
+                                0,
+                                10,
+                                10
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "FNEhI",
+                      "name": "Reaction field",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "e6zzhy",
+                          "name": "Reaction label",
+                          "fill": "$color/brand/ink",
+                          "fontFamily": "$font/display",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.5,
+                          "content": "What's your impression?"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "IGKAY",
+                          "name": "Reactions",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "fUdtX",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · Hate it",
+                              "context": "Radio option: Hate it",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "width": "fill_container",
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-angry.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "Hate it"
+                                }
+                              }
+                            },
+                            {
+                              "id": "XPtiO",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · Not great",
+                              "context": "Radio option: Not great",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "width": "fill_container",
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-confused.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "Not great"
+                                }
+                              }
+                            },
+                            {
+                              "id": "nm2QL",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · It's okay",
+                              "context": "Radio option: It's okay",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "width": "fill_container",
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-neutral.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "It's okay"
+                                }
+                              }
+                            },
+                            {
+                              "id": "kuWRy",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · Like it",
+                              "context": "Radio option: Like it",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "width": "fill_container",
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-happy.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "Like it"
+                                }
+                              }
+                            },
+                            {
+                              "id": "tjOBI",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · Love it",
+                              "context": "Radio option: Love it",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "width": "fill_container",
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-love.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "Love it"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "g2qCD",
+                      "type": "ref",
+                      "ref": "e9o5M",
+                      "name": "Submit button",
+                      "variant": {
+                        "Style": "Primary"
+                      },
+                      "width": "fill_container",
+                      "effect": [],
+                      "height": 44,
+                      "padding": [
+                        0,
+                        20
+                      ],
+                      "descendants": {
+                        "Jmz53": {
+                          "content": "Submit feedback",
+                          "fontSize": 15
+                        },
+                        "KUagR": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "pQEXf",
+                  "x": 640,
+                  "y": 714,
+                  "name": "Device=Mobile, State=Submitted",
+                  "theme": {
+                    "device": "mobile"
+                  },
+                  "width": 327,
+                  "stroke": "$color/brand/ink",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "fill": "$color/surface/white",
+                  "reusable": {
+                    "Device": "Mobile",
+                    "State": "Submitted"
+                  },
+                  "layout": "vertical",
+                  "gap": 24,
+                  "padding": [
+                    20,
+                    24,
+                    28,
+                    24
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "N1vqT",
+                      "name": "Header",
+                      "width": "fill_container",
+                      "gap": 16,
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "wxBE2",
+                          "name": "Title",
+                          "fill": "$color/brand/ink",
+                          "fontFamily": "$font/display",
+                          "fontSize": "$size/h3",
+                          "fontWeight": "700",
+                          "letterSpacing": -0.28,
+                          "lineHeight": "$leading/h3",
+                          "content": "Feedback sent"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "r3UVK4",
+                          "name": "Close (×)",
+                          "width": 36,
+                          "height": 36,
+                          "stroke": "$color/border/subtle",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "oOFOM",
+                              "name": "Icon x",
+                              "width": 18,
+                              "height": 18,
+                              "library": "feather",
+                              "icon": "x",
+                              "fill": "$color/brand/ink"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "LdZOX",
+                      "name": "Message",
+                      "width": "fill_container",
+                      "fill": "$color/text/body",
+                      "fontFamily": "$font/body",
+                      "fontSize": "$size/body",
+                      "fontWeight": "normal",
+                      "letterSpacing": "$tracking/body-17",
+                      "lineHeight": "$leading/body",
+                      "content": "Thank you for taking the time to write. Your message will help me improve this site.",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "H87Cmy",
+                  "x": 1280,
+                  "y": 0,
+                  "name": "Device=Desktop, State=Error",
+                  "theme": {
+                    "device": "desktop"
+                  },
+                  "width": 560,
+                  "stroke": "$color/brand/ink",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "fill": "$color/surface/white",
+                  "reusable": {
+                    "Device": "Desktop",
+                    "State": "Error"
+                  },
+                  "layout": "vertical",
+                  "gap": 28,
+                  "padding": [
+                    28,
+                    32,
+                    36,
+                    32
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "sHLth",
+                      "name": "Header",
+                      "width": "fill_container",
+                      "gap": 16,
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "XYONL",
+                          "name": "Title",
+                          "fill": "$color/brand/ink",
+                          "fontFamily": "$font/display",
+                          "fontSize": "$size/h3",
+                          "fontWeight": "700",
+                          "letterSpacing": -0.28,
+                          "lineHeight": "$leading/h3",
+                          "content": "Feedback"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "QkU8Q",
+                          "name": "Close (×)",
+                          "width": 36,
+                          "height": 36,
+                          "stroke": "$color/border/subtle",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "Ecvb3",
+                              "name": "Icon x",
+                              "width": 18,
+                              "height": 18,
+                              "library": "feather",
+                              "icon": "x",
+                              "fill": "$color/brand/ink"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "d9buks",
+                      "name": "Intro",
+                      "width": "fill_container",
+                      "fill": "$color/text/body",
+                      "fontFamily": "$font/body",
+                      "fontSize": "$size/body",
+                      "fontWeight": "normal",
+                      "letterSpacing": "$tracking/body-17",
+                      "lineHeight": "$leading/body",
+                      "content": "Found something broken, or have an idea for the site? Tell me about it.",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "MFV1L",
+                      "name": "Field",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "tOEh9",
+                          "name": "Field label",
+                          "fill": "$color/brand/ink",
+                          "fontFamily": "$font/display",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.5,
+                          "content": "Thoughts"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "wnKXF",
+                          "name": "Text area",
+                          "width": "fill_container",
+                          "height": 176,
+                          "stroke": "$color/border/subtle",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "fill": "$color/surface/white",
+                          "layout": "vertical",
+                          "padding": 16,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "JQHfW",
+                              "name": "Placeholder",
+                              "width": "fill_container",
+                              "fill": "$color/text/body",
+                              "fontFamily": "$font/body",
+                              "fontSize": "$size/body",
+                              "fontWeight": "normal",
+                              "letterSpacing": "$tracking/body-17",
+                              "lineHeight": "$leading/body",
+                              "content": "For example: the blog search is hard to use on my phone",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "path",
+                              "id": "WWc2u",
+                              "x": 480,
+                              "y": 160,
+                              "name": "Resize handle",
+                              "layoutPosition": "absolute",
+                              "width": 10,
+                              "height": 10,
+                              "stroke": "$color/text/body",
+                              "strokeWidth": 1,
+                              "geometry": "M10 0l-10 10m10-5l-5 5",
+                              "viewBox": [
+                                0,
+                                0,
+                                10,
+                                10
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "AY9XW",
+                      "name": "Reaction field",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "t5nVsH",
+                          "name": "Reaction label",
+                          "fill": "$color/brand/ink",
+                          "fontFamily": "$font/display",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.5,
+                          "content": "What's your impression?"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "wJLwh",
+                          "name": "Reactions",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "ZhtRX",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · Hate it",
+                              "context": "Radio option: Hate it",
+                              "width": "fill_container",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-angry.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "Hate it"
+                                }
+                              }
+                            },
+                            {
+                              "id": "ZfWir",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · Not great",
+                              "context": "Radio option: Not great",
+                              "width": "fill_container",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-confused.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "Not great"
+                                }
+                              }
+                            },
+                            {
+                              "id": "H1IbFQ",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · It's okay",
+                              "context": "Radio option: It's okay",
+                              "width": "fill_container",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-neutral.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "It's okay"
+                                }
+                              }
+                            },
+                            {
+                              "id": "So6BN",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · Like it",
+                              "context": "Radio option: Like it",
+                              "width": "fill_container",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-happy.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "Like it"
+                                }
+                              }
+                            },
+                            {
+                              "id": "uwqZQ",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · Love it",
+                              "context": "Radio option: Love it",
+                              "width": "fill_container",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-love.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "Love it"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "RCPE4",
+                      "name": "Submit group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "oHCyv",
+                          "name": "Error message",
+                          "width": "fill_container",
+                          "fill": "$color/brand/ink",
+                          "fontFamily": "$font/body",
+                          "fontSize": 15,
+                          "fontWeight": "500",
+                          "lineHeight": 1.5,
+                          "content": "Your feedback wasn't sent. Please try again.",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "id": "Q6Ipz6",
+                          "type": "ref",
+                          "ref": "e9o5M",
+                          "name": "Submit button",
+                          "width": "fit_content",
+                          "effect": [],
+                          "variant": {
+                            "Style": "Primary"
+                          },
+                          "height": 44,
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "descendants": {
+                            "Jmz53": {
+                              "content": "Submit feedback",
+                              "fontSize": 15
+                            },
+                            "KUagR": {
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "CRQk9",
+                  "x": 1280,
+                  "y": 714,
+                  "name": "Device=Mobile, State=Error",
+                  "theme": {
+                    "device": "mobile"
+                  },
+                  "width": 327,
+                  "stroke": "$color/brand/ink",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "fill": "$color/surface/white",
+                  "reusable": {
+                    "Device": "Mobile",
+                    "State": "Error"
+                  },
+                  "layout": "vertical",
+                  "gap": 24,
+                  "padding": [
+                    20,
+                    24,
+                    28,
+                    24
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "MOxF9",
+                      "name": "Header",
+                      "width": "fill_container",
+                      "gap": 16,
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "VsR0j",
+                          "name": "Title",
+                          "fill": "$color/brand/ink",
+                          "fontFamily": "$font/display",
+                          "fontSize": "$size/h3",
+                          "fontWeight": "700",
+                          "letterSpacing": -0.28,
+                          "lineHeight": "$leading/h3",
+                          "content": "Feedback"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "NWmzt",
+                          "name": "Close (×)",
+                          "width": 36,
+                          "height": 36,
+                          "stroke": "$color/border/subtle",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "yW3zZ",
+                              "name": "Icon x",
+                              "width": 18,
+                              "height": 18,
+                              "library": "feather",
+                              "icon": "x",
+                              "fill": "$color/brand/ink"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "P2eund",
+                      "name": "Intro",
+                      "width": "fill_container",
+                      "fill": "$color/text/body",
+                      "fontFamily": "$font/body",
+                      "fontSize": "$size/body",
+                      "fontWeight": "normal",
+                      "letterSpacing": "$tracking/body-17",
+                      "lineHeight": "$leading/body",
+                      "content": "Found something broken, or have an idea for the site? Tell me about it.",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "e2SKwC",
+                      "name": "Field",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "eULRf",
+                          "name": "Field label",
+                          "fill": "$color/brand/ink",
+                          "fontFamily": "$font/display",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.5,
+                          "content": "Thoughts"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "c1ytJA",
+                          "name": "Text area",
+                          "width": "fill_container",
+                          "height": 160,
+                          "stroke": "$color/border/subtle",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "fill": "$color/surface/white",
+                          "layout": "vertical",
+                          "padding": 16,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "J3WJr",
+                              "name": "Placeholder",
+                              "width": "fill_container",
+                              "fill": "$color/text/body",
+                              "fontFamily": "$font/body",
+                              "fontSize": "$size/body",
+                              "fontWeight": "normal",
+                              "letterSpacing": "$tracking/body-17",
+                              "lineHeight": "$leading/body",
+                              "content": "For example: the blog search is hard to use on my phone",
+                              "textGrowth": "fixed-width"
+                            },
+                            {
+                              "type": "path",
+                              "id": "D70Yp5",
+                              "x": 263,
+                              "y": 144,
+                              "name": "Resize handle",
+                              "layoutPosition": "absolute",
+                              "width": 10,
+                              "height": 10,
+                              "stroke": "$color/text/body",
+                              "strokeWidth": 1,
+                              "geometry": "M10 0l-10 10m10-5l-5 5",
+                              "viewBox": [
+                                0,
+                                0,
+                                10,
+                                10
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Z8H0n",
+                      "name": "Reaction field",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Rh2ZA",
+                          "name": "Reaction label",
+                          "fill": "$color/brand/ink",
+                          "fontFamily": "$font/display",
+                          "fontSize": 16,
+                          "fontWeight": "500",
+                          "lineHeight": 1.5,
+                          "content": "What's your impression?"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "OhXrG",
+                          "name": "Reactions",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "K3pju",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · Hate it",
+                              "context": "Radio option: Hate it",
+                              "width": "fill_container",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-angry.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "Hate it"
+                                }
+                              }
+                            },
+                            {
+                              "id": "SHQ4d",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · Not great",
+                              "context": "Radio option: Not great",
+                              "width": "fill_container",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-confused.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "Not great"
+                                }
+                              }
+                            },
+                            {
+                              "id": "SsiD8",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · It's okay",
+                              "context": "Radio option: It's okay",
+                              "width": "fill_container",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-neutral.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "It's okay"
+                                }
+                              }
+                            },
+                            {
+                              "id": "w4TFu",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · Like it",
+                              "context": "Radio option: Like it",
+                              "width": "fill_container",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-happy.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "Like it"
+                                }
+                              }
+                            },
+                            {
+                              "id": "a9psQ",
+                              "type": "ref",
+                              "ref": "Z9iFH",
+                              "name": "Reaction · Love it",
+                              "context": "Radio option: Love it",
+                              "width": "fill_container",
+                              "variant": {
+                                "State": "Default"
+                              },
+                              "descendants": {
+                                "UPO5O": {
+                                  "fill": {
+                                    "type": "image",
+                                    "enabled": true,
+                                    "url": "images/reaction-love.png",
+                                    "mode": "contain"
+                                  }
+                                },
+                                "bykiR": {
+                                  "content": "Love it"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "LFQb4",
+                      "name": "Submit group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "wYNul",
+                          "name": "Error message",
+                          "width": "fill_container",
+                          "fill": "$color/brand/ink",
+                          "fontFamily": "$font/body",
+                          "fontSize": 15,
+                          "fontWeight": "500",
+                          "lineHeight": 1.5,
+                          "content": "Your feedback wasn't sent. Please try again.",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "id": "WATNx",
+                          "type": "ref",
+                          "ref": "e9o5M",
+                          "name": "Submit button",
+                          "width": "fill_container",
+                          "effect": [],
+                          "variant": {
+                            "Style": "Primary"
+                          },
+                          "height": 44,
+                          "padding": [
+                            0,
+                            20
+                          ],
+                          "descendants": {
+                            "Jmz53": {
+                              "content": "Submit feedback",
+                              "fontSize": 15
+                            },
+                            "KUagR": {
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "variants",
+              "id": "Z9iFH",
+              "name": "Reaction option",
+              "context": "One emoji in the feedback modal's reaction row. Built as a radio input; the emoji is the native character, so it follows the visitor's platform (the pictures here are Apple's). Choosing one shows the Selected state.",
+              "gap": 24,
+              "reusable": {
+                "State": [
+                  "Default",
+                  "Selected"
+                ]
+              },
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "oKfhi",
+                  "name": "State=Default",
+                  "width": 72,
+                  "stroke": "$color/brand/ink",
+                  "strokeAlignment": "inner",
+                  "fill": "#00000000",
+                  "reusable": {
+                    "State": "Default"
+                  },
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": [
+                    0,
+                    0,
+                    6,
+                    0
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "UPO5O",
+                      "name": "Emoji",
+                      "width": 52,
+                      "height": 52,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "images/reaction-love.png",
+                        "mode": "contain"
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "id": "bykiR",
+                      "name": "Caption",
+                      "fill": "$color/text/body",
+                      "fontFamily": "$font/body",
+                      "fontSize": 12,
+                      "fontWeight": "400",
+                      "lineHeight": 1.5,
+                      "content": "Love it"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "SHQ9O",
+                  "name": "State=Selected",
+                  "width": 72,
+                  "stroke": "$color/brand/ink",
+                  "strokeWidth": {
+                    "bottom": 2
+                  },
+                  "strokeAlignment": "inner",
+                  "fill": "#00000000",
+                  "reusable": {
+                    "State": "Selected"
+                  },
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": [
+                    0,
+                    0,
+                    6,
+                    0
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "tRklX",
+                      "name": "Emoji",
+                      "width": 52,
+                      "height": 52,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "images/reaction-love.png",
+                        "mode": "contain"
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "id": "PFMRR",
+                      "name": "Caption",
+                      "fill": "$color/brand/ink",
+                      "fontFamily": "$font/body",
+                      "fontSize": 12,
+                      "fontWeight": "700",
+                      "lineHeight": 1.5,
+                      "content": "Love it"
                     }
                   ]
                 }

@@ -5,12 +5,13 @@ import Link from "next/link"
 import cn from "classnames"
 import { social_links } from "@/data/static"
 import ArrowUpRightIcon from "@/assets/svg/icons/arrow-up-right-15.svg"
+import ShareFeedback from "@/components/Feedback/ShareFeedback"
 import { FOOTER_FALLBACK, FooterContent, fullYearsSince } from "@/data/footerContent"
 /*
   Footer · C "Big wordmark" (design/portfolio.pen → Components & assets →
   Footer · redesign explorations → C).
   Ink block: sign-off line on the left ("6 years" is an underlined link to
-  /history), Pages and Socials link groups on the
+  /history) with Share feedback below it, Pages and Socials link groups on the
   right, the name set large and centred, then a © / Back to top bar at the
   bottom. The wordmark is sized in container units so it scales with the
   content width.
@@ -96,19 +97,22 @@ const Footer = ({ content = DEFAULT_CONTENT }: { content?: FooterContent }) => {
       {/* From md, same max width and gutters as the header, so their edges line up. */}
       <div className="@container mx-auto flex max-w-[1440px] flex-col gap-14 px-6 pt-16 pb-10 md:gap-24 md:px-12 md:pt-28 md:pb-16 lg:px-16 xl:px-[120px]">
         <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
-          <p className="max-w-[330px] font-display text-[18px] font-light leading-[1.25] md:text-[22px]">
-            {signOff}{" "}
-            {/* Highlighted: links to the site's version history. */}
-            <Link
-              href="/history"
-              className={cn(
-                "whitespace-nowrap underline decoration-2 underline-offset-[6px] hover:decoration-white/60",
-                focusRing
-              )}
-            >
-              {years} {years === 1 ? "year" : "years"}
-            </Link>
-          </p>
+          <div>
+            <p className="max-w-[330px] font-display text-[18px] font-light leading-[1.25] md:text-[22px]">
+              {signOff}{" "}
+              {/* Highlighted: links to the site's version history. */}
+              <Link
+                href="/history"
+                className={cn(
+                  "whitespace-nowrap underline decoration-2 underline-offset-[6px] hover:decoration-white/60",
+                  focusRing
+                )}
+              >
+                {years} {years === 1 ? "year" : "years"}
+              </Link>
+            </p>
+            <ShareFeedback />
+          </div>
 
           <nav aria-label="Footer" className="flex gap-16 md:gap-24">
             {groups.map(({ title, links }) => (
