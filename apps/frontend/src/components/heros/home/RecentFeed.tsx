@@ -27,8 +27,8 @@ const RecentFeed = ({ items, className }: RecentFeedProps) => (
             className="group flex items-center gap-6 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dark-teal"
           >
             <div className="flex min-w-0 flex-1 flex-col gap-2">
-              <p className="type-mono-caption text-dark-teal">{item.type}</p>
-              <h3 className="type-peek-title text-ink transition-colors group-hover:text-dark-teal">
+              <p className="type-mono-caption text-body">{item.type}</p>
+              <h3 className="type-peek-title text-ink transition-colors group-hover:text-body">
                 {item.title}
               </h3>
               {item.description && (

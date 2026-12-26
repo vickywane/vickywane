@@ -36,7 +36,7 @@ const ArticleRow = ({
       className="article-row relative border-b-[0.5px] border-hairline pt-4 pb-[15px] last:border-b-0 lg:border-b lg:pt-[18px] lg:pb-[17px] lg:last:border-b-0"
     >
       <div className="flex flex-col gap-1.5">
-        <Title className="font-display text-[14px] leading-[1.35] font-medium text-ink transition-colors lg:row-active:text-dark-teal">
+        <Title className="font-display text-[14px] leading-[1.35] font-medium text-ink transition-colors lg:row-active:text-body">
           <ArticleLink
             article={article}
             source={source}

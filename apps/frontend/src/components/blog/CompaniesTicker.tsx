@@ -19,7 +19,7 @@ const showFocused = ({ target }: React.FocusEvent) => {
  */
 const CompaniesTicker = ({ links }: { links: CompanyLinks }) => (
   <div className="hidden h-8 items-center gap-8 lg:flex">
-    <p className="shrink-0 font-display text-[14px] leading-5 font-medium text-dark-teal">
+    <p className="shrink-0 font-display text-[14px] leading-5 font-medium text-ink">
       Written for:
     </p>
 
@@ -64,7 +64,7 @@ const CompaniesTicker = ({ links }: { links: CompanyLinks }) => (
                       rel="noopener noreferrer"
                       tabIndex={isCopy ? -1 : undefined}
                       className={cn(
-                        "flex items-center gap-2.5 transition-colors hover:text-dark-teal",
+                        "flex items-center gap-2.5 transition-colors hover:text-body",
                         focusRing,
                       )}
                     >

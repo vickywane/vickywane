@@ -131,8 +131,8 @@ const HeroSectionNav = ({
                 />
                 <span
                   className={cn(
-                    "type-label transition-colors group-hover:text-dark-teal group-focus-visible:text-dark-teal",
-                    isActive ? "text-dark-teal" : "text-body"
+                    "type-label transition-colors group-hover:text-ink group-focus-visible:text-ink",
+                    isActive ? "text-ink" : "text-body"
                   )}
                 >
                   {label}

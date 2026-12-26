@@ -83,7 +83,7 @@ const Project = ({
             Technologies
           </Typography>
 
-          <ul style={{ color: "#115e65", marginLeft: "26px" }}>
+          <ul style={{ color: "var(--color-ink)", marginLeft: "26px" }}>
             {project_tools?.map((item, idx) => (
               <li style={{ listStyle: "square" }} key={idx}>
                 <Typography as="p" styleAs="body">

@@ -223,7 +223,7 @@ const RecentDeck = ({ items, className }: RecentDeckProps) => {
               className="flex h-full flex-col gap-2.5 border border-hairline px-[18px] pt-[18px] pb-5 outline-none transition-colors hover:border-ink focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-dark-teal"
             >
               <span aria-hidden="true" className="h-1 w-full bg-ink" />
-              <p className="type-mono-caption font-bold text-dark-teal">
+              <p className="type-mono-caption font-bold text-body">
                 {item.type}
               </p>
               <h3 className="type-peek-title line-clamp-2 text-ink">

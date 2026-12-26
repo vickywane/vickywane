@@ -10,7 +10,7 @@ const style = {
   heading_4: "text-xl [&_span]:underline [&_span]:font-semibold",
 } as const
 
-const text = cva("font-normal text-dark-teal", {
+const text = cva("font-normal text-ink", {
   variants: {
     style,
   },

@@ -209,7 +209,7 @@ const HeroPortrait = ({ src, alt, className }: HeroPortraitProps) => {
           <div className="flex items-center justify-between">
             <p
               id={popoverTitleId}
-              className="font-code text-[11px] font-bold uppercase leading-[1.4] tracking-[0.1em] text-dark-teal"
+              className="font-code text-[11px] font-bold uppercase leading-[1.4] tracking-[0.1em] text-body"
             >
               Alt text
             </p>

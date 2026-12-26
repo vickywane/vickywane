@@ -28,7 +28,6 @@ const ImageContainer = styled.div`
 
 const SubTitle = styled(Text)`
   font-size: 18px;
-  color: #115e65;
 
   @media (max-width: ${MOBILE_BREAKPOINT}px) {
     font-size: 14px;

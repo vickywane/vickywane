@@ -83,10 +83,7 @@ const ProjectTabs = ({
             )}
           >
             <span
-              className={cn(
-                "min-w-0 flex-1 wrap-anywhere font-display text-[18px] leading-[1.2] font-medium tracking-[-0.4px] min-[1440px]:text-[20px]",
-                isShown ? "text-dark-teal" : "text-ink",
-              )}
+              className="min-w-0 flex-1 wrap-anywhere font-display text-[18px] leading-[1.2] font-medium tracking-[-0.4px] min-[1440px]:text-[20px] text-ink"
             >
               {title}
             </span>

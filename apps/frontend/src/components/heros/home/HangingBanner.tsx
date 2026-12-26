@@ -466,7 +466,7 @@ const HangingBanner = ({
                 href={part.href}
                 draggable={false}
                 className={cn(
-                  "cursor-pointer underline decoration-1 underline-offset-2 hover:text-dark-teal",
+                  "cursor-pointer underline decoration-1 underline-offset-2 hover:text-body",
                   focusRing
                 )}
               >

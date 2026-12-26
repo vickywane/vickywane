@@ -115,7 +115,7 @@ const FilterGroup = ({
     <div role="group" aria-labelledby={titleId} className={className}>
       <h2
         id={titleId}
-        className="mb-3 px-3 font-display text-[14px] leading-5 font-medium text-dark-teal lg:mb-3.5"
+        className="mb-3 px-3 font-display text-[14px] leading-5 font-medium text-ink lg:mb-3.5"
       >
         {title}
       </h2>
@@ -139,7 +139,7 @@ const FilterGroup = ({
           aria-expanded={isExpanded}
           onClick={() => setIsExpanded(expanded => !expanded)}
           className={cn(
-            "mt-1 flex cursor-pointer items-center gap-2 px-3 py-2.5 font-display text-[13px] leading-[22px] font-medium text-dark-teal lg:py-1.5",
+            "mt-1 flex cursor-pointer items-center gap-2 px-3 py-2.5 font-display text-[13px] leading-[22px] font-medium text-ink lg:py-1.5",
             focusRing,
           )}
         >
@@ -219,7 +219,7 @@ export const FiltersDialog = ({
 }) => (
   <FullScreenDialog isOpen={isOpen} onClose={onClose} label="Filter articles">
     <div className="flex h-[69px] shrink-0 items-center justify-between border-b-[0.5px] border-hairline px-4 md:px-12">
-      <p className="font-display text-[18px] leading-[1.35] font-medium text-dark-teal">
+      <p className="font-display text-[18px] leading-[1.35] font-medium text-ink">
         Filter articles
       </p>
       <button
