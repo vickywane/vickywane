@@ -29,7 +29,7 @@ pnpm 10 workspaces with Turborepo, on Node 22 (`.nvmrc`). Netlify deploys the fr
 
 | Area | Path | Notes |
 |---|---|---|
-| Next.js 16 App Router app | `apps/frontend/app/` | Routes: `/`, `/blog`, `/blog/[...slug]`, `/blog/category/[...slug]`, `sitemap.ts`, `global-error.tsx`, `not-found.tsx` |
+| Next.js 16 App Router app | `apps/frontend/app/` | Routes: `/`, `/blog`, `/blog/[...slug]`, `sitemap.ts`, `global-error.tsx`, `not-found.tsx` |
 | API route | `apps/frontend/app/api/assistant/route.ts` | OpenAI chat proxy (`gpt-4o-mini`), driven by `src/components/ChatBot` |
 | Components | `apps/frontend/src/components/**` | styled-components 6 **and** Tailwind 4 (`@tailwindcss/postcss`), framer-motion (lazy features in `src/framer/`) |
 | State | `apps/frontend/src/state/` | Redux Toolkit slices/actions **and** zustand (`state/zustand/navigation.ts`) |
