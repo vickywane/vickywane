@@ -2,12 +2,11 @@
 
 import React, { useEffect, useId, useRef, useState } from "react"
 import { flushSync } from "react-dom"
-import Image from "next/image"
 import Link from "next/link"
 import cn from "classnames"
-import { ImageLoader } from "@/utils/Cloudinary"
 import { social_links } from "@/data/static"
 import HeroSectionNav from "@/components/heros/home/HeroSectionNav"
+import BrandCube from "@/assets/svg/icons/brand-cube-44.svg"
 import GithubIcon from "@/assets/svg/icons/github-20.svg"
 import LinkedinIcon from "@/assets/svg/icons/linkedin-20.svg"
 import MenuIcon from "@/assets/svg/icons/menu-24.svg"
@@ -17,6 +16,8 @@ import { announceMenuToggle } from "./menuEvents"
 /*
   Header v2 · H4 (design/portfolio.pen → Components & assets →
   Header v2).
+  Brand: the cube mark and the name. On the home page the cube stands alone, as
+  the hero already opens with the name.
   Desktop: brand on the left, contact (Get in touch, GitHub, LinkedIn) on the
   right. Mobile: brand + menu button; the menu lists the home page sections,
   then the same contact links. The hero has no contact links of its own.
@@ -71,7 +72,12 @@ const ContactLinks = ({
   </div>
 )
 
-const Header = () => {
+interface HeaderProps {
+  /** Show only the cube; the name stays as the link's accessible name. */
+  hideName?: boolean
+}
+
+const Header = ({ hideName = false }: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   // Following a section link closes the menu without the slide, or the page
   // would still be moving when the scroll lands.
@@ -114,17 +120,14 @@ const Header = () => {
             className={cn("flex items-center gap-3", focusRing)}
             onClick={() => setIsMenuOpen(false)}
           >
-            <span className="relative size-11 shrink-0 overflow-hidden rounded-full">
-              <Image
-                loader={ImageLoader}
-                fill
-                sizes="44px"
-                alt=""
-                className="object-cover"
-                src="/personal-portfolio-app/icons/victory-picture.jpg"
-              />
-            </span>
-            <span className="font-display text-[18px] leading-6 font-bold text-ink md:text-[22px] md:leading-7">
+            <BrandCube aria-hidden="true" className="shrink-0" />
+            <span
+              className={
+                hideName
+                  ? "sr-only"
+                  : "font-display text-[18px] leading-6 font-bold text-ink md:text-[22px] md:leading-7"
+              }
+            >
               Victory Nwani
             </span>
           </Link>
