@@ -112,11 +112,11 @@ const FeedbackDialog = ({ isOpen, onClose }: FeedbackDialogProps) => {
               aria-label="Close"
               onClick={close}
               className={cn(
-                "flex size-11 shrink-0 cursor-pointer items-center justify-center border border-semi-transparent-grey transition-colors hover:border-ink",
+                "flex size-9 shrink-0 cursor-pointer items-center justify-center border border-semi-transparent-grey transition-colors hover:border-ink",
                 focusRing,
               )}
             >
-              <FiX aria-hidden size={20} />
+              <FiX aria-hidden size={18} />
             </button>
           </div>
 
@@ -191,7 +191,7 @@ const FeedbackDialog = ({ isOpen, onClose }: FeedbackDialogProps) => {
                   type="submit"
                   aria-disabled={status === "sending"}
                   className={cn(
-                    "h-[52px] w-full cursor-pointer bg-ink px-[26px] font-display text-[16px] font-medium text-white transition-colors hover:bg-ink/85 aria-disabled:cursor-wait aria-disabled:bg-ink/60 md:w-fit",
+                    "h-11 w-full cursor-pointer bg-ink px-5 font-display text-[15px] font-medium text-white transition-colors hover:bg-ink/85 aria-disabled:cursor-wait aria-disabled:bg-ink/60 md:w-fit",
                     focusRing,
                   )}
                 >

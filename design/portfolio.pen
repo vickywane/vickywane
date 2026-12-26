@@ -58484,8 +58484,8 @@
                           "type": "frame",
                           "id": "ofvFD",
                           "name": "Close (×)",
-                          "width": 44,
-                          "height": 44,
+                          "width": 36,
+                          "height": 36,
                           "stroke": "$color/border/subtle",
                           "strokeWidth": 1,
                           "strokeAlignment": "inner",
@@ -58496,8 +58496,8 @@
                               "type": "icon",
                               "id": "T3ZKo",
                               "name": "Icon x",
-                              "width": 20,
-                              "height": 20,
+                              "width": 18,
+                              "height": 18,
                               "library": "feather",
                               "icon": "x",
                               "fill": "$color/brand/ink"
@@ -58748,9 +58748,15 @@
                       },
                       "width": "fit_content",
                       "effect": [],
+                      "height": 44,
+                      "padding": [
+                        0,
+                        20
+                      ],
                       "descendants": {
                         "Jmz53": {
-                          "content": "Submit feedback"
+                          "content": "Submit feedback",
+                          "fontSize": 15
                         },
                         "KUagR": {
                           "enabled": false
@@ -58811,8 +58817,8 @@
                           "type": "frame",
                           "id": "O8ci5",
                           "name": "Close (×)",
-                          "width": 44,
-                          "height": 44,
+                          "width": 36,
+                          "height": 36,
                           "stroke": "$color/border/subtle",
                           "strokeWidth": 1,
                           "strokeAlignment": "inner",
@@ -58823,8 +58829,8 @@
                               "type": "icon",
                               "id": "YxKKL",
                               "name": "Icon x",
-                              "width": 20,
-                              "height": 20,
+                              "width": 18,
+                              "height": 18,
                               "library": "feather",
                               "icon": "x",
                               "fill": "$color/brand/ink"
@@ -58901,8 +58907,8 @@
                           "type": "frame",
                           "id": "V5wbi",
                           "name": "Close (×)",
-                          "width": 44,
-                          "height": 44,
+                          "width": 36,
+                          "height": 36,
                           "stroke": "$color/border/subtle",
                           "strokeWidth": 1,
                           "strokeAlignment": "inner",
@@ -58913,8 +58919,8 @@
                               "type": "icon",
                               "id": "nv4KR",
                               "name": "Icon x",
-                              "width": 20,
-                              "height": 20,
+                              "width": 18,
+                              "height": 18,
                               "library": "feather",
                               "icon": "x",
                               "fill": "$color/brand/ink"
@@ -59165,9 +59171,15 @@
                       },
                       "width": "fill_container",
                       "effect": [],
+                      "height": 44,
+                      "padding": [
+                        0,
+                        20
+                      ],
                       "descendants": {
                         "Jmz53": {
-                          "content": "Submit feedback"
+                          "content": "Submit feedback",
+                          "fontSize": 15
                         },
                         "KUagR": {
                           "enabled": false
@@ -59228,8 +59240,8 @@
                           "type": "frame",
                           "id": "r3UVK4",
                           "name": "Close (×)",
-                          "width": 44,
-                          "height": 44,
+                          "width": 36,
+                          "height": 36,
                           "stroke": "$color/border/subtle",
                           "strokeWidth": 1,
                           "strokeAlignment": "inner",
@@ -59240,8 +59252,8 @@
                               "type": "icon",
                               "id": "oOFOM",
                               "name": "Icon x",
-                              "width": 20,
-                              "height": 20,
+                              "width": 18,
+                              "height": 18,
                               "library": "feather",
                               "icon": "x",
                               "fill": "$color/brand/ink"
@@ -59318,8 +59330,8 @@
                           "type": "frame",
                           "id": "QkU8Q",
                           "name": "Close (×)",
-                          "width": 44,
-                          "height": 44,
+                          "width": 36,
+                          "height": 36,
                           "stroke": "$color/border/subtle",
                           "strokeWidth": 1,
                           "strokeAlignment": "inner",
@@ -59330,8 +59342,8 @@
                               "type": "icon",
                               "id": "Ecvb3",
                               "name": "Icon x",
-                              "width": 20,
-                              "height": 20,
+                              "width": 18,
+                              "height": 18,
                               "library": "feather",
                               "icon": "x",
                               "fill": "$color/brand/ink"
@@ -59603,9 +59615,15 @@
                           "variant": {
                             "Style": "Primary"
                           },
+                          "height": 44,
+                          "padding": [
+                            0,
+                            20
+                          ],
                           "descendants": {
                             "Jmz53": {
-                              "content": "Submit feedback"
+                              "content": "Submit feedback",
+                              "fontSize": 15
                             },
                             "KUagR": {
                               "enabled": false
@@ -59668,8 +59686,8 @@
                           "type": "frame",
                           "id": "NWmzt",
                           "name": "Close (×)",
-                          "width": 44,
-                          "height": 44,
+                          "width": 36,
+                          "height": 36,
                           "stroke": "$color/border/subtle",
                           "strokeWidth": 1,
                           "strokeAlignment": "inner",
@@ -59680,8 +59698,8 @@
                               "type": "icon",
                               "id": "yW3zZ",
                               "name": "Icon x",
-                              "width": 20,
-                              "height": 20,
+                              "width": 18,
+                              "height": 18,
                               "library": "feather",
                               "icon": "x",
                               "fill": "$color/brand/ink"
@@ -59953,9 +59971,15 @@
                           "variant": {
                             "Style": "Primary"
                           },
+                          "height": 44,
+                          "padding": [
+                            0,
+                            20
+                          ],
                           "descendants": {
                             "Jmz53": {
-                              "content": "Submit feedback"
+                              "content": "Submit feedback",
+                              "fontSize": 15
                             },
                             "KUagR": {
                               "enabled": false
